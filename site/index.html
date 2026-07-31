@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMAS Code Interface Panel</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="rail">
+  <div class="rail-inner">
+    <div class="brand">
+      <span class="brand-leds" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="brand-text">
+        <span class="brand-title">IMAS Code Interface Panel</span>
+        <span class="brand-sub">Data Dictionary path routing between simulation codes</span>
+      </div>
+    </div>
+    <nav class="switchboard" role="tablist" aria-label="View">
+      <button class="switch" data-view="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="switch" data-view="search" role="tab" aria-selected="false">Search</button>
+      <button class="switch" data-view="compare" role="tab" aria-selected="false">Compare</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="app"></main>
+
+<footer class="foot">
+  <span>25 codes &middot; generated from the IMAS code interface fact sheets</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+name: STIXREDIST
+url: https://git.iter.org/projects/HEAT/repos/stixredist/browse
+version: develop (edc7f67758114ba338ec318e79ce1813090a6862)
+data_dictionary_version: '3.42'
+interface_source_files:
+- src/IDS/stix_redist_imas2017.f (input)
+- src/IDS/write_ids_distrib.f90 (output)
+input_paths:
+- equilibrium/vacuum_toroidal_field/b0
+- equilibrium/time_slice/boundary/geometric_axis/r
+- equilibrium/time_slice/boundary/minor_radius
+- equilibrium/time_slice/boundary/elongation
+- equilibrium/time_slice/profiles_1d/r_outboard
+- equilibrium/time_slice/profiles_1d/r_inboard
+- equilibrium/time_slice/profiles_1d/rho_tor_norm
+- equilibrium/time_slice/profiles_1d/volume
+- equilibrium/time_slice/profiles_1d/rho_tor
+- equilibrium/time_slice/profiles_1d/elongation
+- core_profiles/profiles_1d/electrons/density
+- core_profiles/profiles_1d/electrons/temperature
+- core_profiles/profiles_1d/ion/multiple_states_flag
+- core_profiles/profiles_1d/ion/element/a
+- core_profiles/profiles_1d/ion/element/z_n
+- core_profiles/profiles_1d/ion/density_thermal
+- core_profiles/profiles_1d/ion/density
+- core_profiles/profiles_1d/ion/temperature
+- core_profiles/profiles_1d/grid/rho_tor_norm
+- ic_antennas/antenna/frequency
+- waves/coherent_wave/global_quantities/frequency
+- waves/coherent_wave/global_quantities/n_phi
+- waves/coherent_wave/profiles_1d/grid/rho_tor
+- waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+- waves/coherent_wave/profiles_1d/electrons/power_inside_thermal
+- waves/coherent_wave/profiles_1d/ion/power_density_thermal
+- waves/coherent_wave/profiles_1d/ion/power_inside_thermal
+- waves/coherent_wave/global_quantities/power
+- waves/coherent_wave/profiles_1d/k_perpendicular
+- waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude
+- waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude
+- waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude
+output_paths:
+- distributions/ids_properties/homogeneous_time
+- distributions/distribution/wave
+- distributions/distribution/species/type
+- distributions/distribution/profiles_1d/grid/rho_tor
+- distributions/distribution/profiles_1d/grid/rho_tor_norm
+- distributions/distribution/profiles_1d/density
+- distributions/distribution/profiles_1d/pressure
+- distributions/distribution/profiles_1d/density_fast
+- distributions/distribution/profiles_1d/pressure_fast
+- distributions/distribution/profiles_1d/source/energy
+- distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+- distributions/distribution/profiles_1d/collisions/ion
+- distributions/distribution/profiles_1d/collisions/ion/power_thermal
+- distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal
+- distributions/distribution/profiles_1d/global_quantities/collisions/ion
+- distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal
+- distributions/distribution/profiles_1d/global_quantities/particles_n
+- distributions/distribution/profiles_1d/global_quantities/energy
+- distributions/distribution/profiles_1d/global_quantities/source/power
+- distributions/distribution/ggd/grid
+- distributions/distribution/ggd/expansion

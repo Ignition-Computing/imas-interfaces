@@ -1,0 +1,56 @@
+name: NBISIM
+url: https://git.iter.org/projects/HEAT/repos/nbisim/browse
+version: develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)
+data_dictionary_version: '3.41'
+interface_source_files:
+- devel/imas_nbisim.f90
+- tools/shared/fluidprofiles/fluidprofiles.f90 (core_profiles input)
+- tools/shared/fluidprofiles/source_1d.f90 (distribution_sources input)
+- devel/imas_distributions_from_nbisim.f90 (output)
+input_paths:
+- core_profiles/profiles_1d/grid/rho_tor
+- core_profiles/profiles_1d/grid/psi
+- core_profiles/profiles_1d/grid/rho_tor_norm
+- core_profiles/profiles_1d/electrons/density
+- core_profiles/profiles_1d/electrons/temperature
+- core_profiles/profiles_1d/ion/element/a
+- core_profiles/profiles_1d/ion/element/z_n
+- core_profiles/profiles_1d/ion/density
+- core_profiles/profiles_1d/ion/temperature
+- distribution_sources/source/profiles_1d/grid/rho_tor
+- distribution_sources/source/profiles_1d/grid/rho_tor_norm
+- distribution_sources/source/profiles_1d/grid/psi
+- distribution_sources/source/profiles_1d/grid/area
+- distribution_sources/source/profiles_1d/grid/volume
+- distribution_sources/source/profiles_1d/power
+- distribution_sources/source/profiles_1d/momentum_tor
+- distribution_sources/source/profiles_1d/particles
+output_paths:
+- distributions/ids_properties/homogeneous_time
+- distributions/distribution/gyro_type
+- distributions/distribution/species/type
+- distributions/distribution/species/ion/z_ion
+- distributions/distribution/species/ion/element/a
+- distributions/distribution/species/ion/element/z_n
+- distributions/distribution/is_delta_f
+- distributions/distribution/profiles_1d/grid/rho_tor
+- distributions/distribution/profiles_1d/grid/volume
+- distributions/distribution/profiles_1d/grid/area
+- distributions/distribution/profiles_1d/grid/psi
+- distributions/distribution/profiles_1d/psi_magnetic_axis
+- distributions/distribution/profiles_1d/psi_boundary
+- distributions/distribution/profiles_1d/density_fast
+- distributions/distribution/profiles_1d/pressure_fast
+- distributions/distribution/profiles_1d/torque_tor_j_radial
+- distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+- distributions/distribution/profiles_1d/collisions/ion/element/a
+- distributions/distribution/profiles_1d/collisions/ion/element/z_n
+- distributions/distribution/profiles_1d/collisions/ion/element/atoms_n
+- distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag
+- distributions/distribution/profiles_1d/collisions/ion/z_ion
+- distributions/distribution/profiles_1d/collisions/ion/label
+- distributions/distribution/profiles_1d/collisions/ion/power_thermal
+- distributions/distribution/global_quantities/particles_fast_n
+- distributions/distribution/global_quantities/energy_fast
+- distributions/distribution/global_quantities/collisions/electrons/power_thermal
+- distributions/distribution/global_quantities/collisions/ion/power_thermal
