@@ -1,0 +1,86 @@
+code_name: NICE
+executable_name: nice_imas_dir
+url: https://gitlab.inria.fr/blfauger/nice 
+code_version: master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)
+schema_version: "0.75"
+dd_version: 4.0.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/dpressure_dpsi
+  - equilibrium/time_slice/profiles_1d/f_df_dpsi
+  - pf_active/coil/current/data
+  - equilibrium/time_slice/ggd/psi/values
+
+  - equilibrium/ids_properties/version_put/data_dictionary
+  
+  - pf_active/ids_properties/version_put/data_dictionary
+  - pf_active/coil/element/turns_with_sign # All coil/elements must have a turns_with_sign value, but only first element needs geometry
+  - pf_active/coil/resistance
+  - pf_active/coil/element(1)/geometry/geometry_type:
+      allowed_values: [1,2]
+  
+  - pf_passive/ids_properties/version_put/data_dictionary
+  - pf_passive/loop/resistance
+  - pf_passive/loop/element(1)/geometry/geometry_type:
+      allowed_values: [1,2,3]
+  
+  - wall/ids_properties/version_put/data_dictionary
+  - wall/description_2d(1)/limiter/unit/outline/r
+  - wall/description_2d(1)/limiter/unit/outline/z
+  - wall/description_2d(1)/mobile/unit/outline(1)/r
+  - wall/description_2d(1)/mobile/unit/outline(1)/z
+  - wall/description_2d(1)/vessel/unit/annular/resistivity
+  
+- all_or_none:
+  - iron_core/ids_properties/version_put/data_dictionary
+  - iron_core/segment/geometry/outline/r
+  - iron_core/segment/geometry/outline/z
+  - iron_core/segment/b_field
+  - iron_core/segment/permeability_relative
+
+- any_of:
+  - all_of:
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/thickness
+  - all_of:
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z
+
+- any_of: # Based on values in geometry_type
+  - all_of:
+    - pf_active/coil/element(1)/geometry/outline/r(1:5)
+    - pf_active/coil/element(1)/geometry/outline/z(1:5)
+  - all_of:
+    - pf_active/coil/element(1)/geometry/rectangle/r
+    - pf_active/coil/element(1)/geometry/rectangle/z
+    - pf_active/coil/element(1)/geometry/rectangle/width
+    - pf_active/coil/element(1)/geometry/rectangle/height
+
+- any_of: # Based on values in geometry_type
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/outline/r
+    - pf_passive/loop/element(1)/geometry/outline/z
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/rectangle/r
+    - pf_passive/loop/element(1)/geometry/rectangle/z
+    - pf_passive/loop/element(1)/geometry/rectangle/width
+    - pf_passive/loop/element(1)/geometry/rectangle/height
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/oblique/r
+    - pf_passive/loop/element(1)/geometry/oblique/z
+    - pf_passive/loop/element(1)/geometry/oblique/alpha
+    - pf_passive/loop/element(1)/geometry/oblique/length_alpha
+    - pf_passive/loop/element(1)/geometry/oblique/beta
+    - pf_passive/loop/element(1)/geometry/oblique/length_beta
+
+
+  

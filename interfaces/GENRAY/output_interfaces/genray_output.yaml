@@ -1,0 +1,31 @@
+code_name: GENRAY
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/genray/browse
+code_version: develop (98fdcff5cb053e22b776e9d1be5b83439b209b0a)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - waves/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - waves/coherent_wave/beam_tracing/beam/length
+  - waves/coherent_wave/beam_tracing/beam/position/r
+  - waves/coherent_wave/beam_tracing/beam/position/phi
+  - waves/coherent_wave/beam_tracing/beam/position/z
+  - waves/coherent_wave/beam_tracing/beam/position/theta
+  - waves/coherent_wave/beam_tracing/beam/position/psi
+  - waves/coherent_wave/beam_tracing/beam/electrons/power
+  - waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel
+  - waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular
+  - waves/coherent_wave/beam_tracing/beam/wave_vector/k_r
+  - waves/coherent_wave/beam_tracing/beam/wave_vector/k_z
+  - waves/coherent_wave/beam_tracing/beam/wave_vector/k_tor
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/global_quantities/current_tor
+  - waves/coherent_wave/global_quantities/power_initial
+  - waves/coherent_wave/profiles_1d/grid/rho_tor_norm
+  - waves/coherent_wave/profiles_1d/current_parallel_density
+  - waves/coherent_wave/profiles_1d/power_density
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal

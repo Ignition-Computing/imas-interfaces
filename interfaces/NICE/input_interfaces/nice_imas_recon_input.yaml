@@ -1,0 +1,103 @@
+code_name: NICE
+executable_name: nice_imas_recon
+url: https://gitlab.inria.fr/blfauger/nice 
+code_version: master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)
+schema_version: "0.75"
+dd_version: 4.0.0
+
+
+paths:
+- all_of:
+  - magnetics/time(1)
+  - magnetics/ip(1)/data
+  - magnetics/b_field_pol_probe/field/data
+  - magnetics/b_field_pol_probe/field/data_error_upper
+  - magnetics/flux_loop/flux/data
+  - magnetics/flux_loop/flux/data_error_upper
+  - tf/b_field_phi_vacuum_r/data
+  - pf_active/coil/current/data
+  - interferometer/channel/line_of_sight/third_point/r
+  - interferometer/channel/n_e_line/validity:
+      value_range: (-2, inf) 
+  - interferometer/channel/n_e_line/data
+  - interferometer/channel/n_e_line/data_error_upper
+  - polarimeter/channel:
+      same_shape_as: interferometer/channel
+  - polarimeter/channel/faraday_angle/data
+  - polarimeter/channel/faraday_angle/data_error_upper
+  - mse/channel/polarization_angle/data
+  - mse/channel/polarization_angle/data_error_upper
+  - core_profiles/profiles_1d/grid/psi
+  - core_profiles/profiles_1d/grid/psi_magnetic_axis
+  - core_profiles/profiles_1d/grid/psi_boundary
+  - core_profiles/profiles_1d/pressure_thermal
+  - magnetics/ip(1)/data
+  - equilibrium/time(1)
+
+  - equilibrium/ids_properties/version_put/data_dictionary
+  - equilibrium/vacuum_toroidal_field/r0
+  
+  - pf_active/ids_properties/version_put/data_dictionary
+  - pf_active/coil/element/turns_with_sign # All coil/elements must have a turns_with_sign value, but only first element needs geometry
+  - pf_active/coil/resistance
+  - pf_active/coil/element(1)/geometry/geometry_type:
+      allowed_values: [1,2]
+  
+  - pf_passive/ids_properties/version_put/data_dictionary
+  - pf_passive/loop/resistance
+  - pf_passive/loop/element(1)/geometry/geometry_type:
+      allowed_values: [1,2,3]
+  
+  - wall/ids_properties/version_put/data_dictionary
+  - wall/description_2d(1)/limiter/unit/outline/r
+  - wall/description_2d(1)/limiter/unit/outline/z
+  - wall/description_2d(1)/mobile/unit/outline(1)/r
+  - wall/description_2d(1)/mobile/unit/outline(1)/z
+  - wall/description_2d(1)/vessel/unit/annular/resistivity
+  
+- all_or_none:
+  - iron_core/ids_properties/version_put/data_dictionary
+  - iron_core/segment/geometry/outline/r
+  - iron_core/segment/geometry/outline/z
+  - iron_core/segment/b_field
+  - iron_core/segment/permeability_relative
+
+- any_of:
+  - all_of:
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/thickness
+  - all_of:
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r
+    - wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z
+
+- any_of: # Based on values in geometry_type
+  - all_of:
+    - pf_active/coil/element(1)/geometry/outline/r(1:5)
+    - pf_active/coil/element(1)/geometry/outline/z(1:5)
+  - all_of:
+    - pf_active/coil/element(1)/geometry/rectangle/r
+    - pf_active/coil/element(1)/geometry/rectangle/z
+    - pf_active/coil/element(1)/geometry/rectangle/width
+    - pf_active/coil/element(1)/geometry/rectangle/height
+
+- any_of: # Based on values in geometry_type
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/outline/r
+    - pf_passive/loop/element(1)/geometry/outline/z
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/rectangle/r
+    - pf_passive/loop/element(1)/geometry/rectangle/z
+    - pf_passive/loop/element(1)/geometry/rectangle/width
+    - pf_passive/loop/element(1)/geometry/rectangle/height
+  - all_of:
+    - pf_passive/loop/element(1)/geometry/oblique/r
+    - pf_passive/loop/element(1)/geometry/oblique/z
+    - pf_passive/loop/element(1)/geometry/oblique/alpha
+    - pf_passive/loop/element(1)/geometry/oblique/length_alpha
+    - pf_passive/loop/element(1)/geometry/oblique/beta
+    - pf_passive/loop/element(1)/geometry/oblique/length_beta
+
+  

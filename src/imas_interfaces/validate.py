@@ -4,6 +4,7 @@ import difflib
 import fnmatch
 from functools import lru_cache
 import logging
+import re
 from pathlib import Path
 from typing import Any
 
@@ -14,33 +15,37 @@ from imas import setup_logging, IDSFactory, dd_zip, util
 setup_logging.logger.setLevel(logging.ERROR)
 
 REQUIRED_KEYS = [
-    "name",
+    "code_name",
     "url",
-    "version",
-    "data_dictionary_version",
-    "interface_source_files",
-    "input_paths",
-    "output_paths",
+    "code_version",
+    "schema_version",
+    "dd_version",
+    "paths",
 ]
 
 OPTIONAL_KEYS = [
-    "notes",
+    "executable_name",
 ]
 
 ALL_KEYS = set(REQUIRED_KEYS + OPTIONAL_KEYS)
 
 EXPECTED_KEY_ORDER = [
-    "name",
+    "code_name",
+    "executable_name",
     "url",
-    "version",
-    "data_dictionary_version",
-    "interface_source_files",
-    "notes",
-    "input_paths",
-    "output_paths",
+    "code_version",
+    "schema_version",
+    "dd_version",
+    "paths",
 ]
 
+GROUPING_KEYS = {"all_of", "any_of", "all_or_none"}
+
+VALID_ANNOTATION_KEYS = {"allowed_values", "value_range", "same_shape_as"}
+
 VALID_DD_VERSIONS = dd_zip.dd_xml_versions()
+
+_INLINE_INDEX_RE = re.compile(r"\(\d+(?::\d+)?\)")
 
 
 def _normalize_dd_version(version_str: str) -> str:
@@ -49,6 +54,11 @@ def _normalize_dd_version(version_str: str) -> str:
     while len(parts) < 3:
         parts.append("0")
     return ".".join(parts)
+
+
+def _strip_inline_indexing(path: str) -> str:
+    """Remove inline indexing like (1) or (1:5) from a path."""
+    return _INLINE_INDEX_RE.sub("", path)
 
 
 @lru_cache(maxsize=None)
@@ -89,53 +99,60 @@ def validate_file(path: Path, *, show_suggestions: bool = False) -> list[str]:
 
     _check_key_order(data, errors)
 
-    if "name" in data:
-        _check_string(data, "name", errors)
+    for key in ("code_name", "url", "code_version"):
+        if key in data:
+            _check_string(data, key, errors)
 
-    if "url" in data:
-        _check_string(data, "url", errors)
+    if "schema_version" in data:
+        _check_string(data, "schema_version", errors)
 
-    if "version" in data:
-        _check_string(data, "version", errors)
+    if "dd_version" in data:
+        _check_dd_version_type(data, errors)
 
-    if "data_dictionary_version" in data:
-        _check_string(data, "data_dictionary_version", errors)
+    if "executable_name" in data:
+        _check_executable_name(data, errors)
 
-    if "notes" in data:
-        _check_string(data, "notes", errors)
-
-    if "interface_source_files" in data:
-        _check_string_or_list_of_strings(data, "interface_source_files", errors)
-
-    if "input_paths" in data:
-        _check_path_list(data, "input_paths", errors)
-
-    if "output_paths" in data:
-        _check_path_list(data, "output_paths", errors)
+    if "paths" in data:
+        _check_paths_structure(data["paths"], errors)
 
     dd_version = _resolve_dd_version(data, errors)
-    if dd_version:
-        for key in ("input_paths", "output_paths"):
-            if key in data and isinstance(data[key], list):
-                _check_ids_paths(
-                    data[key], key, dd_version, errors,
-                    show_suggestions=show_suggestions,
-                )
+    if dd_version and "paths" in data and isinstance(data["paths"], list):
+        all_paths = _collect_paths(data["paths"])
+        _check_ids_paths(
+            all_paths, dd_version, errors,
+            show_suggestions=show_suggestions,
+        )
 
     return errors
 
 
+def _check_dd_version_type(data: dict[str, Any], errors: list[str]) -> None:
+    val = data["dd_version"]
+    if not isinstance(val, str):
+        if isinstance(val, (int, float)):
+            errors.append(
+                f"'dd_version' must be a quoted string, got {type(val).__name__} "
+                f"({val}). Use dd_version: \"{val}\" in the YAML file."
+            )
+        else:
+            errors.append(
+                f"'dd_version' must be a string, got {type(val).__name__}"
+            )
+
+
 def _resolve_dd_version(data: dict[str, Any], errors: list[str]) -> str | None:
-    """Resolve and validate the data_dictionary_version. Returns the normalized
+    """Resolve and validate the dd_version. Returns the normalized
     version string, or None if it cannot be resolved."""
-    raw = data.get("data_dictionary_version")
+    raw = data.get("dd_version")
+    if isinstance(raw, (int, float)):
+        raw = str(raw)
     if not isinstance(raw, str):
         return None
 
     dd_version = _normalize_dd_version(raw)
     if dd_version not in VALID_DD_VERSIONS:
         errors.append(
-            f"'data_dictionary_version': '{raw}' (resolved to {dd_version}) "
+            f"'dd_version': '{raw}' (resolved to {dd_version}) "
             f"is not an available Data Dictionary version"
         )
         return None
@@ -143,23 +160,199 @@ def _resolve_dd_version(data: dict[str, Any], errors: list[str]) -> str | None:
     return dd_version
 
 
+def _check_executable_name(data: dict[str, Any], errors: list[str]) -> None:
+    val = data["executable_name"]
+    if val is None:
+        return
+    if isinstance(val, str):
+        return
+    if isinstance(val, list):
+        for i, item in enumerate(val):
+            if not isinstance(item, str):
+                errors.append(
+                    f"'executable_name[{i}]' must be a string, "
+                    f"got {type(item).__name__}"
+                )
+        return
+    errors.append(
+        f"'executable_name' must be a string, list of strings, or empty, "
+        f"got {type(val).__name__}"
+    )
+
+
+def _check_paths_structure(paths: Any, errors: list[str]) -> None:
+    """Validate the top-level 'paths' structure."""
+    if not isinstance(paths, list):
+        errors.append(f"'paths' must be a list, got {type(paths).__name__}")
+        return
+    if not paths:
+        errors.append("'paths' must not be empty")
+        return
+
+    for i, group in enumerate(paths):
+        _check_group(group, f"paths[{i}]", errors)
+
+
+def _check_group(group: Any, context: str, errors: list[str]) -> None:
+    """Validate a grouping dict (all_of, any_of, all_or_none)."""
+    if not isinstance(group, dict):
+        errors.append(
+            f"'{context}': expected a grouping (all_of, any_of, or all_or_none), "
+            f"got {type(group).__name__}"
+        )
+        return
+
+    keys = set(group.keys())
+    grouping_keys = keys & GROUPING_KEYS
+    if not grouping_keys:
+        errors.append(
+            f"'{context}': expected a grouping key (all_of, any_of, or all_or_none), "
+            f"found: {', '.join(sorted(keys))}"
+        )
+        return
+
+    if len(keys) > 1:
+        errors.append(
+            f"'{context}': grouping must have exactly one key, "
+            f"found: {', '.join(sorted(keys))}"
+        )
+        return
+
+    key = grouping_keys.pop()
+    items = group[key]
+    if not isinstance(items, list):
+        errors.append(
+            f"'{context}.{key}': must be a list, got {type(items).__name__}"
+        )
+        return
+    if not items:
+        errors.append(f"'{context}.{key}': must not be empty")
+        return
+
+    for j, item in enumerate(items):
+        _check_path_item(item, f"{context}.{key}[{j}]", errors)
+
+
+def _check_path_item(item: Any, context: str, errors: list[str]) -> None:
+    """Validate a single item inside a grouping list."""
+    if isinstance(item, str):
+        if "/" not in item:
+            errors.append(f"'{context}': path '{item}' must contain at least one '/'")
+        return
+
+    if isinstance(item, dict):
+        keys = set(item.keys())
+        if keys & GROUPING_KEYS:
+            _check_group(item, context, errors)
+            return
+
+        if len(keys) != 1:
+            errors.append(
+                f"'{context}': annotated path must have exactly one key (the path), "
+                f"found {len(keys)}"
+            )
+            return
+
+        path_key = next(iter(keys))
+        if not isinstance(path_key, str):
+            errors.append(
+                f"'{context}': path key must be a string, "
+                f"got {type(path_key).__name__}"
+            )
+            return
+
+        if "/" not in path_key:
+            errors.append(
+                f"'{context}': path '{path_key}' must contain at least one '/'"
+            )
+
+        annotation = item[path_key]
+        if isinstance(annotation, dict):
+            _check_annotation(annotation, context, errors)
+        elif annotation is not None:
+            errors.append(
+                f"'{context}': annotation for '{path_key}' must be a mapping, "
+                f"got {type(annotation).__name__}"
+            )
+        return
+
+    errors.append(
+        f"'{context}': expected a path string, annotated path, or nested grouping, "
+        f"got {type(item).__name__}"
+    )
+
+
+def _check_annotation(annotation: dict, context: str, errors: list[str]) -> None:
+    """Validate annotation keys on a path."""
+    unknown = set(annotation.keys()) - VALID_ANNOTATION_KEYS
+    if unknown:
+        errors.append(
+            f"'{context}': unknown annotation keys: {', '.join(sorted(unknown))}"
+        )
+
+    if "allowed_values" in annotation:
+        val = annotation["allowed_values"]
+        if not isinstance(val, list):
+            errors.append(
+                f"'{context}': 'allowed_values' must be a list, "
+                f"got {type(val).__name__}"
+            )
+
+    if "value_range" in annotation:
+        val = annotation["value_range"]
+        if not isinstance(val, str):
+            errors.append(
+                f"'{context}': 'value_range' must be a string, "
+                f"got {type(val).__name__}"
+            )
+
+    if "same_shape_as" in annotation:
+        val = annotation["same_shape_as"]
+        if not isinstance(val, str):
+            errors.append(
+                f"'{context}': 'same_shape_as' must be a string, "
+                f"got {type(val).__name__}"
+            )
+
+
+def _collect_paths(paths_structure: list) -> list[str]:
+    """Recursively collect all IDS path strings from the paths structure."""
+    result = []
+    for item in paths_structure:
+        if isinstance(item, str):
+            result.append(item)
+        elif isinstance(item, dict):
+            keys = set(item.keys())
+            if keys & GROUPING_KEYS:
+                key = (keys & GROUPING_KEYS).pop()
+                sub_items = item[key]
+                if isinstance(sub_items, list):
+                    result.extend(_collect_paths(sub_items))
+            else:
+                path_key = next(iter(keys), None)
+                if isinstance(path_key, str):
+                    result.append(path_key)
+    return result
+
+
 def _check_ids_paths(
-    paths: list[Any], key: str, dd_version: str, errors: list[str],
+    paths: list[str], dd_version: str, errors: list[str],
     *, show_suggestions: bool = False,
 ) -> None:
     """Check that each path refers to a valid IDS and a valid path within it."""
     ids_names = _get_ids_names(dd_version)
 
-    for i, full_path in enumerate(paths):
-        if not isinstance(full_path, str) or "/" not in full_path:
+    for full_path in paths:
+        if "/" not in full_path:
             continue
 
-        ids_name = full_path.split("/")[0]
-        ids_path = full_path[len(ids_name) + 1 :]
+        stripped = _strip_inline_indexing(full_path)
+        ids_name = stripped.split("/")[0]
+        ids_path = stripped[len(ids_name) + 1:]
 
         if ids_name not in ids_names:
             errors.append(
-                f"'{key}[{i}]': IDS name '{ids_name}' is not in "
+                f"IDS name '{ids_name}' (from '{full_path}') is not in "
                 f"Data Dictionary version {dd_version}"
             )
             continue
@@ -175,13 +368,16 @@ def _check_ids_paths(
         if path_valid:
             continue
 
-        msg = (
-            f"'{key}[{i}]': path '{full_path}' does not match any path "
-            f"in IDS '{ids_name}' for DD {dd_version}"
-            if is_wildcard
-            else f"'{key}[{i}]': path '{ids_path}' is not in "
-            f"IDS '{ids_name}' for DD {dd_version}"
-        )
+        if is_wildcard:
+            msg = (
+                f"path '{full_path}' does not match any path "
+                f"in IDS '{ids_name}' for DD {dd_version}"
+            )
+        else:
+            msg = (
+                f"path '{full_path}' is not in "
+                f"IDS '{ids_name}' for DD {dd_version}"
+            )
 
         if show_suggestions:
             hint = _path_hint(ids_name, ids_path, dd_version, is_wildcard)
@@ -246,37 +442,3 @@ def _check_key_order(data: dict[str, Any], errors: list[str]) -> None:
 def _check_string(data: dict[str, Any], key: str, errors: list[str]) -> None:
     if not isinstance(data[key], str):
         errors.append(f"'{key}' must be a string, got {type(data[key]).__name__}")
-
-
-def _check_string_or_list_of_strings(
-    data: dict[str, Any], key: str, errors: list[str]
-) -> None:
-    value = data[key]
-    if isinstance(value, str):
-        return
-    if isinstance(value, list):
-        for i, item in enumerate(value):
-            if not isinstance(item, str):
-                errors.append(
-                    f"'{key}[{i}]' must be a string, got {type(item).__name__}"
-                )
-    else:
-        errors.append(
-            f"'{key}' must be a string or list of strings, "
-            f"got {type(value).__name__}"
-        )
-
-
-def _check_path_list(data: dict[str, Any], key: str, errors: list[str]) -> None:
-    value = data[key]
-    if not isinstance(value, list):
-        errors.append(f"'{key}' must be a list, got {type(value).__name__}")
-        return
-    if not value:
-        errors.append(f"'{key}' must not be empty")
-        return
-    for i, item in enumerate(value):
-        if not isinstance(item, str):
-            errors.append(f"'{key}[{i}]' must be a string, got {type(item).__name__}")
-        elif "/" not in item:
-            errors.append(f"'{key}[{i}]': path '{item}' must contain at least one '/'")

@@ -1,0 +1,27 @@
+code_name: NBISIM
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/nbisim/browse
+code_version: develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/psi
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/ion/temperature
+  - distribution_sources/source/profiles_1d/grid/rho_tor
+  - distribution_sources/source/profiles_1d/grid/rho_tor_norm
+  - distribution_sources/source/profiles_1d/grid/psi
+  - distribution_sources/source/profiles_1d/grid/area
+  - distribution_sources/source/profiles_1d/grid/volume
+  - distribution_sources/source/profiles_1d/power
+  - distribution_sources/source/profiles_1d/momentum_tor
+  - distribution_sources/source/profiles_1d/particles

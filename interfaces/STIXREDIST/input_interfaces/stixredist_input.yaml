@@ -1,0 +1,43 @@
+code_name: STIXREDIST
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/stixredist/browse
+code_version: develop (edc7f67758114ba338ec318e79ce1813090a6862)
+schema_version: "0.75"
+dd_version: 3.42.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/boundary/elongation
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/elongation
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/multiple_states_flag # Only reads from ions with multiple_states_flag <= 2
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - ic_antennas/antenna(1)/frequency
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/n_phi(1)
+  - waves/coherent_wave/profiles_1d/grid/rho_tor
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+  - waves/coherent_wave/profiles_1d/electrons/power_inside_thermal
+  - waves/coherent_wave/profiles_1d/ion/power_density_thermal # Assumes ion AoS is exactly the same as the input core_profiles
+  - waves/coherent_wave/profiles_1d/ion/power_inside_thermal # Assumes ion AoS is exactly the same as the input core_profiles
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/profiles_1d/k_perpendicular
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude
+- any_of:
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density

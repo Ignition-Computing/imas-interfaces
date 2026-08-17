@@ -1,0 +1,99 @@
+code_name: ASCOT
+executable_name:
+url: https://git.iter.org/projects/TRAJ/repos/ascot/browse
+code_version: master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_2d/grid_type:
+      allowed_values: [1]
+  - equilibrium/time_slice/profiles_2d/grid/dim1
+  - equilibrium/time_slice/profiles_2d/grid/dim2
+  - equilibrium/time_slice/profiles_2d/psi
+  - equilibrium/time_slice/profiles_2d/b_field_tor
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/boundary/x_point/r
+  - equilibrium/time_slice/boundary/x_point/z
+  - equilibrium/time_slice/global_quantities/psi_axis
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/global_quantities/psi_boundary
+  - equilibrium/time_slice/boundary/outline/r
+  - equilibrium/time_slice/boundary/outline/z
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - core_profiles/profiles_1d/grid/rho_tor
+  - wall/description_2d(1)/limiter/unit(1)/outline/z
+  - wall/description_2d/limiter/unit/outline/r
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/rotation_frequency_tor
+  - core_profiles/profiles_1d/t_i_average
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/neutral/element/a # Data extraction for neutrals is implemented, but disabled (gotCoreNeutrals = .false.)
+# Only reads data for neutral hydrogen and deuterium, other neutrals are ignored
+  - core_profiles/profiles_1d/neutral/element/z_n
+  - core_profiles/profiles_1d/neutral/element/atoms_n
+  - core_profiles/profiles_1d/neutral/density
+  - core_profiles/profiles_1d/neutral/temperature
+  - nbi/unit/power_launched
+  - nbi/unit/energy
+  - nbi/unit/beam_power_fraction
+  - nbi/unit/beam_current_fraction
+  - nbi/unit/beamlets_group/beamlets/power_fractions
+  - nbi/unit/beamlets_group(1)/divergence_component/horizontal
+  - nbi/unit/beamlets_group/divergence_component/vertical
+  - nbi/unit/species/a
+  - nbi/unit/species/z_n
+  - nbi/unit/beamlets_group/beamlets/positions/r
+  - nbi/unit/beamlets_group/beamlets/positions/phi
+  - nbi/unit/beamlets_group/beamlets/positions/z
+  - nbi/unit/beamlets_group/direction
+  - nbi/unit/beamlets_group/beamlets/tangency_radii
+  - nbi/unit/beamlets_group/beamlets/angles
+  - distributions/distribution/ggd/grid/identifier/name # Looks for a known grid name as output by another ASCOT run (non-standard):
+# ASCOT4_4dDistPitchEnergy or ASCOT4_4dDistVpaVpe
+  - distributions/distribution/species/ion/element/z_n
+  - distributions/distribution/species/ion/element/a
+  - distributions/distribution/process
+  - distributions/distribution/ggd/grid # Two 4D grid types supported: R, Z, vpa, vpe; R, Z, pitch, energy
+  - distributions/distribution/ggd/expansion
+  - distribution_sources/source/species/ion/element/atoms_n # Multi-atom species are skipped
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/species/ion/element/a
+  - distribution_sources/source/markers/weights
+  - distribution_sources/source/markers/coordinate_identifier
+  - distribution_sources/source/markers/positions
+  - distribution_sources/source/gyro_type
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/global_quantities/source/power
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal
+  - distributions/distribution/markers/weights
+  - distributions/distribution/markers/coordinate_identifier
+  - distributions/distribution/markers/positions
+  - waves/coherent_wave/identifier/type: # Looks for type=3
+      allowed_values: [3]
+  - waves/coherent_wave/global_quantities/n_tor
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/ion/z_ion
+  - waves/coherent_wave/global_quantities/ion/element/z_n
+  - waves/coherent_wave/profiles_2d/grid/rho_tor
+  - waves/coherent_wave/profiles_2d/grid/rho_tor_norm
+  - waves/coherent_wave/profiles_2d/grid/r
+  - waves/coherent_wave/profiles_2d/grid/z
+  - waves/coherent_wave/profiles_2d/grid/theta_geometric
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase
+  - waves/coherent_wave/global_quantities/ion/power_thermal_n_tor
+  - waves/coherent_wave/global_quantities/ion/power_fast_n_tor

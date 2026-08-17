@@ -1,0 +1,61 @@
+code_name: FOPLA
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/fopla/browse
+code_version: feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)
+schema_version: "0.75"
+dd_version: 3.42.0
+
+
+paths:
+- all_of:
+  - distributions/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distributions/distribution/wave # Copied from input waves IDS: coherent_wave/identifier
+  - distributions/distribution/process/type # Filled with non-standard names (NBI/IC, IC)
+  - distributions/distribution/species/type
+  - distributions/distribution/species/ion/element/a
+  - distributions/distribution/species/ion/element/z_n
+  - distributions/distribution/species/ion/z_ion
+  - distributions/distribution/species/ion/label
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/grid/rho_tor_norm
+  - distributions/distribution/profiles_1d/grid/volume
+  - distributions/distribution/profiles_1d/density
+  - distributions/distribution/profiles_1d/pressure
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/collisions/electrons/power_fast
+  - distributions/distribution/profiles_1d/collisions/ion # Ion species info copied from waves IDS: coherent_wave/profiles_1d/ion
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/power_fast
+  - distributions/distribution/global_quantities/collisions/ion # Ion species info copied from waves IDS: coherent_wave/profiles_1d/ion
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal
+  - distributions/distribution/global_quantities/collisions/ion/power_fast
+  - distributions/distribution/global_quantities/source/energy
+  - distributions/distribution/global_quantities/particles_n
+  - distributions/distribution/global_quantities/energy
+  - distributions/distribution/global_quantities/particles_fast_n
+  - distributions/distribution/global_quantities/source/power
+  - distributions/distribution/global_quantities/source/identifier/wave_index:
+      allowed_values: [3]
+  - distributions/distribution/global_quantities/source/identifier/type # Stores particle identifier, but DD specifies "type of the source term"
+  - distributions/distribution/profiles_1d/source/identifier/wave_index:
+      allowed_values: [3]
+  - distributions/distribution/profiles_1d/source/identifier/type # Stores particle identifier, but DD specifies "type of the source term"
+  - distributions/distribution/ggd/grid # 2D psi/thermal_velocity structured grid
+  - distributions/distribution/ggd/expansion # Two expansion terms filled, second is the Maxwellian distributions
+  - core_sources/source # 10 sources structures are stored
+  - core_sources/source/global_quantities/electrons/particles
+  - core_sources/source/global_quantities/electrons/power
+  - core_sources/source/global_quantities/power
+  - core_sources/source/global_quantities/total_ion_particles
+  - core_sources/source/global_quantities/total_ion_power
+  - core_sources/source/identifier
+  - core_sources/source/profiles_1d/electrons/energy
+  - core_sources/source/profiles_1d/grid/rho_tor
+  - core_sources/source/profiles_1d/grid/rho_tor_norm
+  - core_sources/source/profiles_1d/grid/volume
+  - core_sources/source/profiles_1d/ion/energy
+  - core_sources/source/profiles_1d/total_ion_energy

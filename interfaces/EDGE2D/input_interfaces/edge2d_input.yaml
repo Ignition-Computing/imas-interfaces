@@ -1,0 +1,22 @@
+code_name: EDGE2D
+executable_name:
+url: https://git.iter.org/projects/BND/repos/edge2d/browse
+code_version: 33.0.2
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value # Identifiers aren't verified, probably expects same sequence as output by JETTO
+  - transport_solver_numerics/boundary_conditions_1d/electrons/energy/value
+  - transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value # Doesn't verify ion composition, probably expects same sequence as output by JETTO
+  - transport_solver_numerics/boundary_conditions_1d/ion/particles/value
+  - workflow/time_loop/workflow_cycle/component
+  - workflow/time_loop/component/name
+  - workflow/time_loop/component/execution_mode
+  - workflow/time_loop/component/control_integer(1:4)
+  - workflow/time_loop/component/control_float(1)
+  - workflow/time_loop/component/time_interval
+  - workflow/time
+  - workflow/time_loop/time_end

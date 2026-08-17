@@ -1,0 +1,66 @@
+code_name: EFIT++
+executable_name: efit++IMAS.exe
+url: https://git.iter.org/projects/EQ/repos/efitpp/browse
+code_version: a6506130d15ed5831ec8894b4890a5e37b5e1022
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/b0 # No r0 filled?
+  - equilibrium/time_slice/global_quantities/beta_pol
+  - equilibrium/time_slice/global_quantities/beta_tor
+  - equilibrium/time_slice/global_quantities/beta_normal
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/li_3
+  - equilibrium/time_slice/global_quantities/volume
+  - equilibrium/time_slice/global_quantities/area
+  - equilibrium/time_slice/global_quantities/psi_axis
+  - equilibrium/time_slice/global_quantities/psi_boundary # Same as boundary/psi?
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+  - equilibrium/time_slice/global_quantities/q_axis
+  - equilibrium/time_slice/global_quantities/q_95
+  - equilibrium/time_slice/global_quantities/q_min/value
+  - equilibrium/time_slice/global_quantities/energy_mhd
+  - equilibrium/time_slice/boundary/type
+  - equilibrium/time_slice/boundary/outline/r
+  - equilibrium/time_slice/boundary/outline/z
+  - equilibrium/time_slice/boundary/psi_norm:
+      allowed_values: [1]
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/geometric_axis/z
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/boundary/elongation
+  - equilibrium/time_slice/boundary/triangularity
+  - equilibrium/time_slice/boundary/triangularity_upper
+  - equilibrium/time_slice/boundary/triangularity_lower
+  - equilibrium/time_slice/boundary/x_point/r
+  - equilibrium/time_slice/boundary/x_point/z
+  - equilibrium/time_slice/boundary/strikepoint/r
+  - equilibrium/time_slice/boundary/strikepoint/z
+  - equilibrium/time_slice/boundary/active_limiter_point/r
+  - equilibrium/time_slice/boundary/active_limiter_point/z
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/phi
+  - equilibrium/time_slice/profiles_1d/pressure
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/dpressure_dpsi
+  - equilibrium/time_slice/profiles_1d/f_df_dpsi
+  - equilibrium/time_slice/profiles_1d/j_tor
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/elongation
+  - equilibrium/time_slice/profiles_1d/triangularity_upper
+  - equilibrium/time_slice/profiles_1d/triangularity_lower
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/rho_volume_norm
+  - equilibrium/time_slice/profiles_2d/grid_type:
+      allowed_values: [1]
+  - equilibrium/time_slice/profiles_2d/grid/dim1
+  - equilibrium/time_slice/profiles_2d/grid/dim2
+  - equilibrium/time_slice/profiles_2d/psi
+  - equilibrium/time_slice/profiles_2d/j_tor

@@ -1,0 +1,62 @@
+code_name: LIGKA
+executable_name: LIGKA
+url: https://git.iter.org/projects/STAB/repos/ligka/browse
+code_version: develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)
+schema_version: "0.75"
+dd_version: 3.42.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/psi_axis
+  - equilibrium/time_slice/global_quantities/psi_boundary
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi
+  - equilibrium/time_slice/global_quantities/beta_pol
+  - equilibrium/time_slice/global_quantities/beta_tor
+  - equilibrium/time_slice/global_quantities/volume
+  - equilibrium/time_slice/global_quantities/area
+  - equilibrium/time_slice/global_quantities/q_axis
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/geometric_axis/z
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/profiles_1d/pressure
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/profiles_2d/grid/dim2 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/coordinate_system/grid_type # Interpreted as `cocos_index`, while DD defines a single cocos (11 for DDv3)!
+  - equilibrium/time_slice/coordinate_system/grid/dim1 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/coordinate_system/grid/dim2 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/coordinate_system/r
+  - equilibrium/time_slice/coordinate_system/z
+  - equilibrium/time_slice/coordinate_system/tensor_contravariant
+  - core_profiles/profiles_1d/grid/rho_pol_norm # One of rho_pol_norm, psi, rho_tor_norm is required
+  - core_profiles/profiles_1d/grid/psi # One of rho_pol_norm, psi, rho_tor_norm is required
+  - core_profiles/profiles_1d/grid/rho_tor_norm # One of rho_pol_norm, psi, rho_tor_norm is required
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/element/a # Used to match to one of the LIGKA species (Hydrogen, Deuterium, Tritium, Helium, Beryllium, Carbon, Neon, Tungsten, DT hybrid)
+  - core_profiles/profiles_1d/ion/element/z_n # Used to match to one of the LIGKA species (Hydrogen, Deuterium, Tritium, Helium, Beryllium, Carbon, Neon, Tungsten, DT hybrid)
+  - core_profiles/profiles_1d/ion/density_fast
+  - core_profiles/profiles_1d/ion/pressure_fast_perpendicular
+  - core_profiles/profiles_1d/ion/pressure_fast_parallel
+  - mhd_linear/time
+  - mhd_linear/time_slice(1)/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real
+  - mhd_linear/time_slice/toroidal_mode/ballooning_type
+  - mhd_linear/time_slice/toroidal_mode/perturbation_type
+- any_of:
+  - core_profiles/profiles_1d/electrons/pressure_thermal
+  - core_profiles/profiles_1d/electrons/pressure
+- any_of:
+  - core_profiles/profiles_1d/electrons/density_thermal
+  - core_profiles/profiles_1d/electrons/density
+- any_of:
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/t_i_average
+- any_of:
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density
