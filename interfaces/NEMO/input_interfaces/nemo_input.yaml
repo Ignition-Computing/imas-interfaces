@@ -21,8 +21,6 @@ paths:
   - wall/description_2d(1)/limiter/unit/outline/z
   - wall/description_2d(1)/vessel/unit(1)/element(1)/outline/r
   - wall/description_2d(1)/vessel/unit(1)/element(1)/outline/z
-  - core_profiles/profiles_1d/grid/rho_tor
-  - core_profiles/profiles_1d/grid/rho_tor_norm # Only used if rho_tor not available
   - equilibrium/time_slice/profiles_1d/rho_tor
   - equilibrium/time_slice/profiles_1d/volume
   - core_profiles/profiles_1d/electrons/temperature
@@ -54,3 +52,6 @@ paths:
   - nbi/unit/energy
   - nbi/unit/beam_current_fraction
   - nbi/unit/beam_power_fraction
+- any_of:
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/rho_tor_norm

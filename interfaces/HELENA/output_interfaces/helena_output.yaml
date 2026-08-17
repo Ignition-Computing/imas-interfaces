@@ -1,5 +1,5 @@
 code_name: HELENA
-executable_name:
+executable_name: helena
 url: https://git.iter.org/projects/EQ/repos/helena/browse
 code_version: develop (ded52e77f3bfd9d57804bee519e60d314f163f51)
 schema_version: "0.75"

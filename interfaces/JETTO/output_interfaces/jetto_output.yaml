@@ -171,7 +171,8 @@ paths:
   - equilibrium/time_slice/profiles_1d/gm6
   - equilibrium/time_slice/profiles_1d/gm7
   - equilibrium/time_slice/profiles_1d/gm9
-  - equilibrium/time_slice/profiles_2d/grid_type # Always rectangular R,Z
+  - equilibrium/time_slice/profiles_2d/grid_type/index: # Always rectangular R,Z
+      allowed_values: [1]
   - equilibrium/time_slice/profiles_2d/r
   - equilibrium/time_slice/profiles_2d/z
   - equilibrium/time_slice/profiles_2d/phi

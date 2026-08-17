@@ -26,7 +26,7 @@ paths:
   - waves/coherent_wave/global_quantities/power
   - waves/coherent_wave/global_quantities/electrons/power_thermal
   - waves/coherent_wave/global_quantities/ion/power_thermal
-  - waves/coherent_wave/global_quantities/power_n_tor # Only 1 n_tor
+  - waves/coherent_wave/global_quantities/power_n_tor(1)
   - waves/coherent_wave/profiles_1d/grid/rho_tor
   - waves/coherent_wave/profiles_1d/grid/rho_tor_norm
   - waves/coherent_wave/profiles_1d/power_density

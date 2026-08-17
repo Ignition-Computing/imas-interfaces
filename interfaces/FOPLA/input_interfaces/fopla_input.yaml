@@ -23,13 +23,11 @@ paths:
   - core_profiles/profiles_1d/ion/multiple_states_flag # Only reads from ions with multiple_states_flag <= 2
   - core_profiles/profiles_1d/ion/element/a
   - core_profiles/profiles_1d/ion/element/z_n
-  - core_profiles/profiles_1d/ion/density_thermal
-  - core_profiles/profiles_1d/ion/density # Only used if density_thermal is not filled
   - core_profiles/profiles_1d/ion/temperature
   - core_profiles/profiles_1d/grid/rho_tor_norm
   - ic_antennas/antenna(1)/frequency
   - waves/coherent_wave/global_quantities/frequency
-  - waves/coherent_wave/global_quantities/n_phi # Only reads first n_phi element
+  - waves/coherent_wave/global_quantities/n_phi(1)
   - waves/coherent_wave/profiles_1d/grid/rho_tor
   - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
   - waves/coherent_wave/profiles_1d/electrons/power_inside_thermal
@@ -65,3 +63,6 @@ paths:
   - core_sources/source/profiles_1d/electrons/energy
   - core_sources/source/profiles_1d/total_ion_energy
   - core_sources/source/profiles_1d/ion/particles
+- any_of:
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density

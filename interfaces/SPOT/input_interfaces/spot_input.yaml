@@ -24,8 +24,8 @@ paths:
   - equilibrium/time_slice/global_quantities/ip
   - equilibrium/time_slice/global_quantities/beta_pol
   - equilibrium/time_slice/global_quantities/li_3
-  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumes first profiles_2d uses R,Z grid
-  - equilibrium/time_slice/profiles_2d/grid/dim2 # Assumes first profiles_2d uses R,Z grid
+  - equilibrium/time_slice/profiles_2d(1)/grid/dim1 # Assumes R,Z grid
+  - equilibrium/time_slice/profiles_2d(1)/grid/dim2 # Assumes R,Z grid
   - equilibrium/time_slice/global_quantities/magnetic_axis/r
   - equilibrium/time_slice/global_quantities/magnetic_axis/z
   - equilibrium/time_slice/boundary/geometric_axis/r

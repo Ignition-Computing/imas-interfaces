@@ -29,4 +29,4 @@ paths:
   - distributions/distribution/profiles_1d/global_quantities/energy
   - distributions/distribution/profiles_1d/global_quantities/source/power
   - distributions/distribution/ggd/grid # 2D psi/thermal_velocity structured grid
-  - distributions/distribution/ggd/expansion # First order expansion only
+  - distributions/distribution/ggd/expansion(1)

@@ -19,8 +19,9 @@ paths:
   - em_coupling/mutual_loops_active
   - em_coupling/field_probes_active
   - em_coupling/mutual_passive_active
-  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumed to be R/Z grid
-Assumed constant in time (?)
+  - equilibrium/time_slice/profiles_2d/grid_type/index:
+      allowed_values: [1]
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumed to be R/Z grid, assumed constant in time
   - equilibrium/time_slice/profiles_2d/grid/dim2
   - equilibrium/time_slice/profiles_1d/rho_tor_norm
   - equilibrium/time_slice/global_quantities/ip
@@ -45,8 +46,7 @@ Assumed constant in time (?)
   - core_profiles/profiles_1d/electrons/temperature
   - core_profiles/profiles_1d/t_i_average
   - core_profiles/profiles_1d/electrons/density
-  - core_profiles/profiles_1d/ion/density # Hard-coded to read the density of the first two ion species
-Probably expected to be specific ion species
+  - core_profiles/profiles_1d/ion(1:2)/density
   - core_profiles/profiles_1d/j_bootstrap
   - core_profiles/profiles_1d/conductivity_parallel
   - core_profiles/profiles_1d/j_non_inductive
@@ -56,7 +56,7 @@ Probably expected to be specific ion species
   - pulse_schedule/pf_active/coil/resistance_additional/reference
   - pulse_schedule/pf_active/coil/current/reference
   - pulse_schedule/ec/launcher/power/reference
-  - pulse_schedule/density_control/ion/n_i_volume_average/reference # Hardcoded to read ion indices 1-7
-  - pulse_schedule/density_control/ion/z_n # Only read for ion indices 3-7
+  - pulse_schedule/density_control/ion(1:7)/n_i_volume_average/reference
+  - pulse_schedule/density_control/ion(3:7)/z_n
   - pulse_schedule/ec/power/reference
   - pulse_schedule/ic/power/reference # Assumes same time base as ec/power/reference

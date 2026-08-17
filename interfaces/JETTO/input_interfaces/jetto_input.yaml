@@ -10,8 +10,6 @@ paths:
 - all_of:
   - core_profiles/profiles_1d/grid/rho_tor_norm
   - core_profiles/profiles_1d/q
-  - core_profiles/profiles_1d/electrons/density_thermal
-  - core_profiles/profiles_1d/electrons/density # Only read if density_thermal not available
   - core_profiles/profiles_1d/electrons/temperature
   - core_profiles/profiles_1d/t_i_average
   - core_profiles/profiles_1d/rotation_frequency_tor_sonic
@@ -67,11 +65,14 @@ paths:
   - workflow/time_loop/workflow_cycle/component
   - workflow/time_loop/component/name
   - workflow/time_loop/component/execution_mode
-  - workflow/time_loop/component/control_integer # Reads first four control integers
-  - workflow/time_loop/component/control_float # Reads first control float
+  - workflow/time_loop/component/control_integer(1:4)
+  - workflow/time_loop/component/control_float(1)
   - workflow/time_loop/component/time_interval
   - workflow/time
   - workflow/time_loop/time_end
   - transport_solver_numerics/boundary_conditions_1d/energy_ion_total
   - transport_solver_numerics/boundary_conditions_1d/electrons/energy
   - transport_solver_numerics/boundary_conditions_1d/ion/state/particles
+- any_of:
+  - core_profiles/profiles_1d/electrons/density_thermal
+  - core_profiles/profiles_1d/electrons/density

@@ -86,4 +86,4 @@ paths:
   - distributions/distribution/profiles_1d/pressure_fast
   - distributions/distribution/profiles_1d/pressure_fast_parallel
   - distributions/distribution/ggd/grid # 2D psi/thermal_velocity structured grid
-  - distributions/distribution/ggd/expansion # First order expansion only
+  - distributions/distribution/ggd/expansion(1)

@@ -19,12 +19,6 @@ paths:
   - equilibrium/time_slice/global_quantities/magnetic_axis/r
   - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
   - equilibrium/time_slice/boundary/minor_radius
-  - equilibrium/time_slice/boundary/elongation
-  - equilibrium/time_slice/boundary/elongation_upper # Only used if elongation not filled
-  - equilibrium/time_slice/boundary/elongation_lower # Only used if elongation not filled
-  - equilibrium/time_slice/boundary/triangularity
-  - equilibrium/time_slice/boundary/triangularity_upper # Only used if triangularity not filled
-  - equilibrium/time_slice/boundary/triangularity_lower # Only used if triangularity not filled
   - equilibrium/time_slice/profiles_1d/r_outboard
   - equilibrium/time_slice/profiles_1d/r_inboard
   - equilibrium/time_slice/profiles_1d/elongation
@@ -37,13 +31,9 @@ paths:
   - core_profiles/profiles_1d/ion/multiple_states_flag # Only uses ions with multiple_states_flag <= 2
   - core_profiles/profiles_1d/ion/element/a # Assumes single element ions
   - core_profiles/profiles_1d/ion/element/z_n # Assumes single element ions
-  - core_profiles/profiles_1d/electrons/density
-  - core_profiles/profiles_1d/electrons/density_thermal # Only used when density not available
   - core_profiles/profiles_1d/grid/rho_tor_norm
   - core_profiles/profiles_1d/grid/rho_tor
   - core_profiles/profiles_1d/electrons/temperature
-  - core_profiles/profiles_1d/ion/density_thermal
-  - core_profiles/profiles_1d/ion/density # Only used if density_thermal is not available
   - core_profiles/profiles_1d/ion/temperature
   - ic_antennas/antenna(1)/frequency
   - ic_antennas/antenna/module/strap/outline/r
@@ -73,3 +63,19 @@ paths:
   - core_sources/source/profiles_1d/grid/volume
   - core_sources/source/profiles_1d/grid/rho_tor
   - core_sources/source/profiles_1d/ion/particles
+- any_of:
+  - equilibrium/time_slice/boundary/elongation
+  - all_of:
+    - equilibrium/time_slice/boundary/elongation_upper
+    - equilibrium/time_slice/boundary/elongation_lower
+- any_of:
+  - equilibrium/time_slice/boundary/triangularity
+  - all_of:
+    - equilibrium/time_slice/boundary/triangularity_upper
+    - equilibrium/time_slice/boundary/triangularity_lower
+- any_of:
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/density_thermal
+- any_of:
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density

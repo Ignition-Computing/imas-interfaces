@@ -33,8 +33,6 @@ paths:
   - distribution_sources/source/ggd/grid # Expects 3D structured grid (rho_tor, pitch, energy)
   - core_profiles/profiles_1d/ion/element/a
   - core_profiles/profiles_1d/ion/element/z_n
-  - core_profiles/profiles_1d/grid/rho_tor
-  - core_profiles/profiles_1d/grid/rho_tor_norm # Used if rho_tor not available
   - core_profiles/profiles_1d/electrons/density
   - core_profiles/profiles_1d/electrons/temperature
   - core_profiles/profiles_1d/ion/density
@@ -53,6 +51,9 @@ paths:
   - equilibrium/time_slice/global_quantities/magnetic_axis/r
   - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
   - equilibrium/time_slice/global_quantities/magnetic_axis/z
-  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumes first profiles_2d uses R,Z grid
-  - equilibrium/time_slice/profiles_2d/grid/dim2 # Assumes first profiles_2d uses R,Z grid
+  - equilibrium/time_slice/profiles_2d(1)/grid/dim1 # Assumes R,Z grid
+  - equilibrium/time_slice/profiles_2d(1)/grid/dim2 # Assumes R,Z grid
   - equilibrium/time_slice/global_quantities/ip
+- any_of:
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/rho_tor_norm

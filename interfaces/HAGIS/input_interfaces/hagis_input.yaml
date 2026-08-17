@@ -35,4 +35,5 @@ paths:
   - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary # Expected in LIGKA format
   - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real # Expected in LIGKA format
   - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary # Expected in LIGKA format
-  - equilibrium/ids_properties/provider # Must be "HAGIS1"
+  - equilibrium/ids_properties/provider:
+      allowed_values: ["HAGIS1"]

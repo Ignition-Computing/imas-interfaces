@@ -1,0 +1,73 @@
+code_name: TORAX
+executable_name: run_simulation_main.py
+url: https://github.com/google-deepmind/torax/tree/main 
+code_version: v1.7.3 (4aea2377385ba4dfe37b0ef4396374162af1314b)
+schema_version: "0.75"
+dd_version: 4.0.0
+
+paths:
+- all_of:
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - core_profiles/profiles_1d/time
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/ion/name
+  - core_profiles/profiles_1d/grid/psi
+  - core_profiles/profiles_1d/zeff
+  - core_profiles/global_quantities/ip
+  - core_profiles/global_quantities/v_loop
+  
+  - core_sources/source/identifier/name
+  - core_sources/source/profiles_1d/grid/rho_tor_norm
+  - core_sources/source/profiles_1d/time
+  - core_sources/source/profiles_1d/j_parallel
+  - core_sources/source/profiles_1d/total_ion_energy
+  - core_sources/source/profiles_1d/electrons/energy
+  - core_sources/source/profiles_1d/electrons/particles
+
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/phi
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/j_phi
+  - equilibrium/time_slice/profiles_1d/gm1
+  - equilibrium/time
+  - equilibrium/time_slice/profiles_1d/gm2
+  - equilibrium/time_slice/profiles_1d/gm3
+  - equilibrium/time_slice/profiles_1d/gm4
+  - equilibrium/time_slice/profiles_1d/gm5
+  - equilibrium/time_slice/profiles_1d/gm7
+  - equilibrium/time_slice/profiles_1d/triangularity_upper
+  - equilibrium/time_slice/profiles_1d/triangularity_lower
+  - equilibrium/time_slice/profiles_1d/elongation
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/boundary/type
+
+- any_of:
+  - core_profiles/profiles_1d/t_i_average
+  - core_profiles/profiles_1d/ion/temperature
+
+- any_of:
+  - equilibrium/time_slice/profiles_1d/dvolume_dpsi
+  - equilibrium/time_slice/profiles_1d/volume
+
+- any_of:
+  - equilibrium/time_slice/profiles_1d/dpsi_drho_tor
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/phi
+
+- any_of:
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - equilibrium/time_slice/profiles_1d/phi
+
+- any_of:
+  - equilibrium/time_slice/profiles_1d/gm9
+  - all_of:
+    - equilibrium/time_slice/profiles_1d/r_inboard
+    - equilibrium/time_slice/profiles_1d/r_outboard

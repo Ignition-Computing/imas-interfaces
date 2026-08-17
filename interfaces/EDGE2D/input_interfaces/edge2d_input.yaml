@@ -15,8 +15,8 @@ paths:
   - workflow/time_loop/workflow_cycle/component
   - workflow/time_loop/component/name
   - workflow/time_loop/component/execution_mode
-  - workflow/time_loop/component/control_integer # Reads first four control integers
-  - workflow/time_loop/component/control_float # Reads first control float
+  - workflow/time_loop/component/control_integer(1:4)
+  - workflow/time_loop/component/control_float(1)
   - workflow/time_loop/component/time_interval
   - workflow/time
   - workflow/time_loop/time_end

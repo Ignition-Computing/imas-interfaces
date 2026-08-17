@@ -18,25 +18,12 @@ paths:
   - equilibrium/time_slice/profiles_1d/volume
   - equilibrium/time_slice/profiles_1d/dvolume_drho_tor
   - equilibrium/time_slice/profiles_1d/q
-  - equilibrium/time_slice/profiles_1d/r_inboard
-  - equilibrium/time_slice/profiles_1d/r_outboard
-  - equilibrium/time_slice/global_quantities/magnetic_axis/r # Only used if r_inboard/r_outboard not filled
-  - equilibrium/time_slice/boundary/geometric_axis/r # Only used if r_inboard/r_outboard not filled
-  - equilibrium/time_slice/boundary/minor_radius # Only used if r_inboard/r_outboard not filled
-  - equilibrium/time_slice/profiles_1d/b_field_min
-  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor # Only used if b_field_min/b_field_max not filled
   - equilibrium/time_slice/global_quantities/ip
   - core_profiles/profiles_1d/ion/element/a
   - core_profiles/profiles_1d/ion/element/z_n
-  - core_profiles/profiles_1d/electrons/density
-  - core_profiles/profiles_1d/electrons/density_thermal # Only used if density is not available
   - core_profiles/profiles_1d/electrons/temperature
-  - core_profiles/profiles_1d/grid/rho_pol_norm
-  - core_profiles/profiles_1d/grid/psi # Only used if rho_pol_norm is not available
-  - core_profiles/profiles_1d/ion/density
-  - core_profiles/profiles_1d/ion/density_thermal # Only used if density is not available
   - core_profiles/profiles_1d/ion/temperature
-  - ic_antennas/antenna/frequency # Only reads first time slice of antenna data and assumes it stays constant
+  - ic_antennas/antenna/frequency(1) # Assumes constant in time
   - ic_antennas/antenna/power_launched
   - ic_antennas/antenna/module/strap/width_tor
   - ic_antennas/antenna/module/strap/phase
@@ -51,8 +38,6 @@ paths:
   - nbi/unit/energy # All time points (in the data) arrays are summed, Fortran variable is not properly initialized
   - nbi/unit/species/a
   - nbi/unit/species/z_n
-  - nbi/unit/beam_power_fraction # Only reads first time index
-  - nbi/unit/beam_current_fraction # Optional, will be calculated from the beam_power_fraction if not available
   - nbi/unit/beamlets_group/tangency_radius
   - distribution_sources/source/process/type
   - distribution_sources/source/process/nbi_energy
@@ -66,3 +51,27 @@ paths:
   - distribution_sources/source/profiles_1d/grid/psi
   - distribution_sources/source/profiles_1d/grid/volume
   - distribution_sources/source/profiles_1d/particles
+- any_of:
+  - all_of:
+    - equilibrium/time_slice/profiles_1d/r_inboard
+    - equilibrium/time_slice/profiles_1d/r_outboard
+  - all_of:
+    - equilibrium/time_slice/global_quantities/magnetic_axis/r
+    - equilibrium/time_slice/boundary/geometric_axis/r
+    - equilibrium/time_slice/boundary/minor_radius
+- any_of:
+  - equilibrium/time_slice/profiles_1d/b_field_min
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+- any_of:
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/density_thermal
+- any_of:
+  - core_profiles/profiles_1d/grid/rho_pol_norm
+  - core_profiles/profiles_1d/grid/psi
+- any_of:
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/ion/density_thermal
+
+- any_of:
+  - nbi/unit/beam_power_fraction(1)
+  - nbi/unit/beam_current_fraction

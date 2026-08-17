@@ -1,5 +1,5 @@
 code_name: CHEASE
-executable_name:
+executable_name: chease_imas # TODO: check if 'chease_imas_hdf5' has different interface
 url: https://gitlab.epfl.ch/spc/chease
 code_version: feature/dd4 13/12/2024 (020b780b01126212d8fb364f0357afd42ce512e5)
 schema_version: "0.75"

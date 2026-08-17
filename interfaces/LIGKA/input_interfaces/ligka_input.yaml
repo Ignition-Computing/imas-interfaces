@@ -1,5 +1,5 @@
 code_name: LIGKA
-executable_name:
+executable_name: LIGKA
 url: https://git.iter.org/projects/STAB/repos/ligka/browse
 code_version: develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)
 schema_version: "0.75"
@@ -38,17 +38,9 @@ paths:
   - core_profiles/profiles_1d/grid/rho_pol_norm # One of rho_pol_norm, psi, rho_tor_norm is required
   - core_profiles/profiles_1d/grid/psi # One of rho_pol_norm, psi, rho_tor_norm is required
   - core_profiles/profiles_1d/grid/rho_tor_norm # One of rho_pol_norm, psi, rho_tor_norm is required
-  - core_profiles/profiles_1d/electrons/pressure_thermal
-  - core_profiles/profiles_1d/electrons/pressure # Used when pressure_thermal is not filled
   - core_profiles/profiles_1d/electrons/temperature
-  - core_profiles/profiles_1d/electrons/density_thermal
-  - core_profiles/profiles_1d/electrons/density # Used when density_thermal is not filled
   - core_profiles/profiles_1d/ion/element/a # Used to match to one of the LIGKA species (Hydrogen, Deuterium, Tritium, Helium, Beryllium, Carbon, Neon, Tungsten, DT hybrid)
   - core_profiles/profiles_1d/ion/element/z_n # Used to match to one of the LIGKA species (Hydrogen, Deuterium, Tritium, Helium, Beryllium, Carbon, Neon, Tungsten, DT hybrid)
-  - core_profiles/profiles_1d/ion/temperature
-  - core_profiles/profiles_1d/t_i_average # Used when ion/temperature not available
-  - core_profiles/profiles_1d/ion/density_thermal
-  - core_profiles/profiles_1d/ion/density # Used when density_thermal is not filled
   - core_profiles/profiles_1d/ion/density_fast
   - core_profiles/profiles_1d/ion/pressure_fast_perpendicular
   - core_profiles/profiles_1d/ion/pressure_fast_parallel
@@ -56,3 +48,15 @@ paths:
   - mhd_linear/time_slice(1)/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real
   - mhd_linear/time_slice/toroidal_mode/ballooning_type
   - mhd_linear/time_slice/toroidal_mode/perturbation_type
+- any_of:
+  - core_profiles/profiles_1d/electrons/pressure_thermal
+  - core_profiles/profiles_1d/electrons/pressure
+- any_of:
+  - core_profiles/profiles_1d/electrons/density_thermal
+  - core_profiles/profiles_1d/electrons/density
+- any_of:
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/t_i_average
+- any_of:
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density
