@@ -45,9 +45,9 @@ def validate(files: tuple[str, ...], show_suggestions: bool):
 @click.argument("dataset", type=click.Path(exists=True, path_type=Path))
 @click.argument("interface", type=click.Path(exists=True, path_type=Path))
 def check_dataset_cmd(dataset: Path, interface: Path):
-    """Check whether a dataset contains the input paths of an interface.
+    """Check whether a dataset contains the paths of an interface.
 
-    Example: imas-interfaces check_dataset iter-105027_4.1.0.nc interfaces/EFIT++.yaml
+    Example: imas-interfaces check_dataset iter-105027_4.1.0.nc interfaces/TORAX/input_interfaces/torax_input.yaml
     """
     errors = validate_file(interface)
     if errors:
@@ -60,14 +60,14 @@ def check_dataset_cmd(dataset: Path, interface: Path):
 
     if missing:
         click.secho(
-            f"Dataset is missing {len(missing)} input path(s) "
-            f"required by {interface.name}:",
+            f"Dataset does not satisfy {len(missing)} requirement(s) "
+            f"of {interface.name}:",
             fg="red", bold=True,
         )
-        for path in missing:
-            click.echo(f"  - {path}")
+        for msg in missing:
+            click.echo(f"  - {msg}")
         raise SystemExit(1)
     else:
         click.secho(
-            f"Dataset contains all input paths of {interface.name}", fg="green"
+            f"Dataset satisfies all paths of {interface.name}", fg="green"
         )

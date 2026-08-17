@@ -1,5 +1,5 @@
 code_name: EFIT++
-executable_name: 
+executable_name: efit++IMAS.exe
 url: https://git.iter.org/projects/EQ/repos/efitpp/browse
 code_version: a6506130d15ed5831ec8894b4890a5e37b5e1022
 schema_version: "0.75"
@@ -31,7 +31,6 @@ paths:
   - magnetics/ip/data_error_upper
   - magnetics/diamagnetic_flux/data
   - magnetics/diamagnetic_flux/data_error_upper
-  - magnetics/diamagnetic_flux/time # or time, depends on ids_properties.homogeneous_time
   - pf_passive/loop/name
   - pf_passive/loop/element/geometry/geometry_type:
       allowed_values: [2, 3, 5, 6]
@@ -55,7 +54,7 @@ paths:
   - equilibrium/time_slice/constraints/pf_passive_current/source # Custom string parsing, not conforming to DD
   - equilibrium/time_slice/constraints/pf_current/weight
   - equilibrium/time_slice/constraints/pf_passive_current/weight
-  - equilibrium/time_slice/constraints/b_field_pol_probe/weight
+  - equilibrium/time_slice/constraints/bpol_probe/weight
   - equilibrium/time_slice/constraints/flux_loop/weight
   - equilibrium/time_slice/constraints/ip/weight
   - equilibrium/time_slice/constraints/diamagnetic_flux/weight
@@ -66,6 +65,7 @@ paths:
     - magnetics/b_field_pol_probe/field/time 
     - magnetics/flux_loop/flux/time 
     - magnetics/ip/time 
+    - magnetics/diamagnetic_flux/time
 
 - any_of:
   - pf_passive/time

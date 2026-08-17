@@ -1,5 +1,8 @@
 code_name: DINA
 executable_name:
+- dina_green.a
+- dina_imas.a
+- kmc.a
 url: https://git.iter.org/projects/SCEN/repos/dina/browse
 code_version: develop (07a042802cb828710f6cc38f49883903243e7fef)
 schema_version: "0.75"
