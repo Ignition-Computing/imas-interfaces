@@ -49,13 +49,12 @@ input_paths:
 - pf_active/coil/current/time
 - tf/b_field_tor_vacuum_r/data
 - tf/b_field_tor_vacuum_r/time
-- wall/description_2d/limiter/unit/outline.r
-- wall/description_2d/limiter/unit/outline.z
+- wall/description_2d/limiter/unit/outline/r
+- wall/description_2d/limiter/unit/outline/z
 - equilibrium/time_slice/constraints/pf_current/source
 - equilibrium/time_slice/constraints/pf_passive_current/source
 - equilibrium/time_slice/constraints/pf_current/weight
 - equilibrium/time_slice/constraints/pf_passive_current/weight
-- equilibrium/time_slice/constraints/b_field_pol_probe/weight
 - equilibrium/time_slice/constraints/flux_loop/weight
 - equilibrium/time_slice/constraints/ip/weight
 - equilibrium/time_slice/constraints/diamagnetic_flux/weight
@@ -90,8 +89,8 @@ output_paths:
 - equilibrium/time_slice/boundary/triangularity_lower
 - equilibrium/time_slice/boundary/x_point/r
 - equilibrium/time_slice/boundary/x_point/z
-- equilibrium/time_slice/boundary/strikepoint/r
-- equilibrium/time_slice/boundary/strikepoint/z
+- equilibrium/time_slice/boundary/strike_point/r
+- equilibrium/time_slice/boundary/strike_point/z
 - equilibrium/time_slice/boundary/active_limiter_point/r
 - equilibrium/time_slice/boundary/active_limiter_point/z
 - equilibrium/time_slice/profiles_1d/psi
