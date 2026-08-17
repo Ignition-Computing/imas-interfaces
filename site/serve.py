@@ -28,23 +28,23 @@ class Handler(SimpleHTTPRequestHandler):
         body = json.loads(self.rfile.read(length))
 
         dataset_path = Path(body.get("dataset_path", ""))
-        interface_id = body.get("interface_id", "")
+        interface_rel_path = body.get("interface_rel_path", "")
 
         if not dataset_path.is_file():
             return self._json_response(
                 {"error": f"Dataset not found: {dataset_path}"}, 400
             )
 
-        interface_path = INTERFACES_DIR / f"{interface_id}.yaml"
+        interface_path = INTERFACES_DIR / interface_rel_path
         if not interface_path.is_file():
             return self._json_response(
-                {"error": f"Interface not found: {interface_id}"}, 400
+                {"error": f"Interface not found: {interface_rel_path}"}, 400
             )
 
         errors = validate_file(interface_path)
         if errors:
             return self._json_response(
-                {"error": f"Interface {interface_id}.yaml has syntax issues"},
+                {"error": f"Interface {interface_rel_path} has validation issues"},
                 400,
             )
 

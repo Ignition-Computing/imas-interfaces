@@ -2,30 +2,420 @@
 const CODES = [
   {
     "id": "ASCOT",
-    "name": "ASCOT",
+    "code_name": "ASCOT",
     "url": "https://git.iter.org/projects/TRAJ/repos/ascot/browse",
-    "version": "master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "ids/ids2plasmaEqWallSimu.F90",
-      "ids/ids2fieldbkg.F90 (equilibrium input)",
-      "ids/ids2wallbkg.F90 (wall input)",
-      "ids/ids2plasmabkg.F90 (core_profiles input)",
-      "ids/idsBbnbi.F90 (BBNBI in/output)",
-      "ids/idsAfsi.F90 (AFSI in/output)",
-      "ids/ids2distribution2ids.F90 (distributions input / output)",
-      "ids/afsi2ids.F90 (AFSI distribution_sources output)",
-      "ids/idsAscot.F90 (ASCOT in/output)",
-      "ids/idsRfofAscot.F90 (ASCOT4RFOF in/output)",
-      "ids/idsHelpers.F90",
-      "interface_to_RFOF.F90",
-      "rfof/src/RFOF_input.f90",
-      "rfof/waves/src/RFOFWAVES_main.F90",
-      "rfof/waves/src/RFOFWAVES_appender_ids.f90",
-      "rfof/src/RFOF_waves_ids.F90"
+    "code_version": "master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "ascot_input.yaml",
+        "rel_path": "ASCOT/input_interfaces/ascot_input.yaml",
+        "executable_name": null,
+        "code_name": "ASCOT",
+        "url": "https://git.iter.org/projects/TRAJ/repos/ascot/browse",
+        "code_version": "master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/boundary/x_point/r",
+              "equilibrium/time_slice/boundary/x_point/z",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "wall/description_2d(1)/limiter/unit(1)/outline/z",
+              "wall/description_2d/limiter/unit/outline/r",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/rotation_frequency_tor",
+              "core_profiles/profiles_1d/t_i_average",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/neutral/element/a",
+              "core_profiles/profiles_1d/neutral/element/z_n",
+              "core_profiles/profiles_1d/neutral/element/atoms_n",
+              "core_profiles/profiles_1d/neutral/density",
+              "core_profiles/profiles_1d/neutral/temperature",
+              "nbi/unit/power_launched",
+              "nbi/unit/energy",
+              "nbi/unit/beam_power_fraction",
+              "nbi/unit/beam_current_fraction",
+              "nbi/unit/beamlets_group/beamlets/power_fractions",
+              "nbi/unit/beamlets_group(1)/divergence_component/horizontal",
+              "nbi/unit/beamlets_group/divergence_component/vertical",
+              "nbi/unit/species/a",
+              "nbi/unit/species/z_n",
+              "nbi/unit/beamlets_group/beamlets/positions/r",
+              "nbi/unit/beamlets_group/beamlets/positions/phi",
+              "nbi/unit/beamlets_group/beamlets/positions/z",
+              "nbi/unit/beamlets_group/direction",
+              "nbi/unit/beamlets_group/beamlets/tangency_radii",
+              "nbi/unit/beamlets_group/beamlets/angles",
+              "distributions/distribution/ggd/grid/identifier/name",
+              "distributions/distribution/species/ion/element/z_n",
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/process",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion",
+              "distribution_sources/source/species/ion/element/atoms_n",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/markers/weights",
+              "distribution_sources/source/markers/coordinate_identifier",
+              "distribution_sources/source/markers/positions",
+              "distribution_sources/source/gyro_type",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/global_quantities/source/power",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/markers/weights",
+              "distributions/distribution/markers/coordinate_identifier",
+              "distributions/distribution/markers/positions",
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/n_tor",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/ion/z_ion",
+              "waves/coherent_wave/global_quantities/ion/element/z_n",
+              "waves/coherent_wave/profiles_2d/grid/rho_tor",
+              "waves/coherent_wave/profiles_2d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_2d/grid/r",
+              "waves/coherent_wave/profiles_2d/grid/z",
+              "waves/coherent_wave/profiles_2d/grid/theta_geometric",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase",
+              "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor",
+              "waves/coherent_wave/global_quantities/ion/power_fast_n_tor"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/boundary/x_point/r",
+          "equilibrium/time_slice/boundary/x_point/z",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "wall/description_2d(1)/limiter/unit(1)/outline/z",
+          "wall/description_2d/limiter/unit/outline/r",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/rotation_frequency_tor",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/neutral/element/a",
+          "core_profiles/profiles_1d/neutral/element/z_n",
+          "core_profiles/profiles_1d/neutral/element/atoms_n",
+          "core_profiles/profiles_1d/neutral/density",
+          "core_profiles/profiles_1d/neutral/temperature",
+          "nbi/unit/power_launched",
+          "nbi/unit/energy",
+          "nbi/unit/beam_power_fraction",
+          "nbi/unit/beam_current_fraction",
+          "nbi/unit/beamlets_group/beamlets/power_fractions",
+          "nbi/unit/beamlets_group(1)/divergence_component/horizontal",
+          "nbi/unit/beamlets_group/divergence_component/vertical",
+          "nbi/unit/species/a",
+          "nbi/unit/species/z_n",
+          "nbi/unit/beamlets_group/beamlets/positions/r",
+          "nbi/unit/beamlets_group/beamlets/positions/phi",
+          "nbi/unit/beamlets_group/beamlets/positions/z",
+          "nbi/unit/beamlets_group/direction",
+          "nbi/unit/beamlets_group/beamlets/tangency_radii",
+          "nbi/unit/beamlets_group/beamlets/angles",
+          "distributions/distribution/ggd/grid/identifier/name",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/process",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion",
+          "distribution_sources/source/species/ion/element/atoms_n",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/markers/weights",
+          "distribution_sources/source/markers/coordinate_identifier",
+          "distribution_sources/source/markers/positions",
+          "distribution_sources/source/gyro_type",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/global_quantities/source/power",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/markers/weights",
+          "distributions/distribution/markers/coordinate_identifier",
+          "distributions/distribution/markers/positions",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/ion/z_ion",
+          "waves/coherent_wave/global_quantities/ion/element/z_n",
+          "waves/coherent_wave/profiles_2d/grid/rho_tor",
+          "waves/coherent_wave/profiles_2d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_2d/grid/r",
+          "waves/coherent_wave/profiles_2d/grid/z",
+          "waves/coherent_wave/profiles_2d/grid/theta_geometric",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase",
+          "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor",
+          "waves/coherent_wave/global_quantities/ion/power_fast_n_tor"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "ascot_output.yaml",
+        "rel_path": "ASCOT/output_interfaces/ascot_output.yaml",
+        "executable_name": null,
+        "code_name": "ASCOT",
+        "url": "https://git.iter.org/projects/TRAJ/repos/ascot/browse",
+        "code_version": "master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distribution_sources/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/species/ion/z_ion",
+              {
+                "distribution_sources/source/species/type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "distribution_sources/source/process/type",
+              "distribution_sources/source/process/nbi_unit",
+              {
+                "distribution_sources/source/gyro_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distribution_sources/source/markers(1)/coordinate_identifier",
+              "distribution_sources/source/markers/positions",
+              "distribution_sources/source/markers/weights",
+              "distribution_sources/source/profiles_1d/grid/psi",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+              "distribution_sources/source/profiles_1d/grid/volume",
+              "distribution_sources/source/profiles_1d/grid/area",
+              "distribution_sources/source/profiles_1d/energy",
+              "distribution_sources/source/profiles_1d/particles",
+              "distribution_sources/source/global_quantitites/power",
+              "distribution_sources/source/global_quantitites/particles",
+              "distribution_sources/source/global_quantitites/shinethrough/power",
+              "distribution_sources/source/process/reactant_energy",
+              "distribution_sources/source/global_quantities/power",
+              "distribution_sources/source/global_quantities/particles",
+              "distribution_sources/source/ggd/grid",
+              "distribution_sources/source/ggd/particles",
+              {
+                "distributions/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/species",
+              "distributions/distribution/process",
+              "distributions/distribution/gyro_type",
+              {
+                "distributions/distribution/is_delta_f": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/grid/psi",
+              "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/volume",
+              "distributions/distribution/profiles_1d/grid/area",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/pressure_fast_parallel",
+              "distributions/distribution/profiles_1d/current_fast_tor",
+              "distributions/distribution/profiles_1d/current_tor",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor",
+              "distributions/distribution/profiles_1d/collisions/ion/torque_thermal_tor",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/element/a",
+              "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+              {
+                "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+              "distributions/distribution/profiles_1d/torque_tor_j_radial",
+              "distributions/distribution/profiles_1d/thermalisation/particles",
+              "distributions/distribution/profiles_1d/thermalisation/energy",
+              "distributions/distribution/profiles_1d/thermalisation/momentum_tor",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/global_quantities/energy_fast_parallel",
+              "distributions/distribution/global_quantities/current_tor",
+              "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/global_quantities/collisions/electrons/torque_thermal_tor",
+              "distributions/distribution/global_quantities/collisions/ion/element/a",
+              "distributions/distribution/global_quantities/collisions/ion/element/z_n",
+              {
+                "distributions/distribution/global_quantities/collisions/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/global_quantities/collisions/ion/z_ion",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
+              "distributions/distribution/global_quantities/torque_tor_j_radial",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distribution_sources/ids_properties/homogeneous_time",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/species/ion/z_ion",
+          "distribution_sources/source/species/type",
+          "distribution_sources/source/process/type",
+          "distribution_sources/source/process/nbi_unit",
+          "distribution_sources/source/gyro_type",
+          "distribution_sources/source/markers(1)/coordinate_identifier",
+          "distribution_sources/source/markers/positions",
+          "distribution_sources/source/markers/weights",
+          "distribution_sources/source/profiles_1d/grid/psi",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+          "distribution_sources/source/profiles_1d/grid/volume",
+          "distribution_sources/source/profiles_1d/grid/area",
+          "distribution_sources/source/profiles_1d/energy",
+          "distribution_sources/source/profiles_1d/particles",
+          "distribution_sources/source/global_quantitites/power",
+          "distribution_sources/source/global_quantitites/particles",
+          "distribution_sources/source/global_quantitites/shinethrough/power",
+          "distribution_sources/source/process/reactant_energy",
+          "distribution_sources/source/global_quantities/power",
+          "distribution_sources/source/global_quantities/particles",
+          "distribution_sources/source/ggd/grid",
+          "distribution_sources/source/ggd/particles",
+          "distributions/ids_properties/homogeneous_time",
+          "distributions/distribution/species",
+          "distributions/distribution/process",
+          "distributions/distribution/gyro_type",
+          "distributions/distribution/is_delta_f",
+          "distributions/distribution/profiles_1d/grid/psi",
+          "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/volume",
+          "distributions/distribution/profiles_1d/grid/area",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/pressure_fast_parallel",
+          "distributions/distribution/profiles_1d/current_fast_tor",
+          "distributions/distribution/profiles_1d/current_tor",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor",
+          "distributions/distribution/profiles_1d/collisions/ion/torque_thermal_tor",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/element/a",
+          "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+          "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n",
+          "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+          "distributions/distribution/profiles_1d/torque_tor_j_radial",
+          "distributions/distribution/profiles_1d/thermalisation/particles",
+          "distributions/distribution/profiles_1d/thermalisation/energy",
+          "distributions/distribution/profiles_1d/thermalisation/momentum_tor",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/global_quantities/energy_fast_parallel",
+          "distributions/distribution/global_quantities/current_tor",
+          "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/global_quantities/collisions/electrons/torque_thermal_tor",
+          "distributions/distribution/global_quantities/collisions/ion/element/a",
+          "distributions/distribution/global_quantities/collisions/ion/element/z_n",
+          "distributions/distribution/global_quantities/collisions/ion/element/atoms_n",
+          "distributions/distribution/global_quantities/collisions/ion/z_ion",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
+          "distributions/distribution/global_quantities/torque_tor_j_radial",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion"
+        ],
+        "invalid_paths": [
+          "distribution_sources/source/global_quantitites/particles",
+          "distribution_sources/source/global_quantitites/power",
+          "distribution_sources/source/global_quantitites/shinethrough/power"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_2d/grid_type",
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
@@ -44,7 +434,7 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/rho_tor",
       "equilibrium/time_slice/profiles_1d/rho_tor_norm",
       "core_profiles/profiles_1d/grid/rho_tor",
-      "wall/description_2d/limiter/unit/outline/z",
+      "wall/description_2d(1)/limiter/unit(1)/outline/z",
       "wall/description_2d/limiter/unit/outline/r",
       "core_profiles/profiles_1d/ion/element/z_n",
       "core_profiles/profiles_1d/ion/element/a",
@@ -64,7 +454,7 @@ const CODES = [
       "nbi/unit/beam_power_fraction",
       "nbi/unit/beam_current_fraction",
       "nbi/unit/beamlets_group/beamlets/power_fractions",
-      "nbi/unit/beamlets_group/divergence_component/horizontal",
+      "nbi/unit/beamlets_group(1)/divergence_component/horizontal",
       "nbi/unit/beamlets_group/divergence_component/vertical",
       "nbi/unit/species/a",
       "nbi/unit/species/z_n",
@@ -112,7 +502,7 @@ const CODES = [
       "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor",
       "waves/coherent_wave/global_quantities/ion/power_fast_n_tor"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distribution_sources/ids_properties/homogeneous_time",
       "distribution_sources/source/species/ion/element/a",
       "distribution_sources/source/species/ion/element/z_n",
@@ -121,7 +511,7 @@ const CODES = [
       "distribution_sources/source/process/type",
       "distribution_sources/source/process/nbi_unit",
       "distribution_sources/source/gyro_type",
-      "distribution_sources/source/markers/coordinate_identifier",
+      "distribution_sources/source/markers(1)/coordinate_identifier",
       "distribution_sources/source/markers/positions",
       "distribution_sources/source/markers/weights",
       "distribution_sources/source/profiles_1d/grid/psi",
@@ -181,26 +571,436 @@ const CODES = [
       "distributions/distribution/global_quantities/torque_tor_j_radial",
       "distributions/distribution/ggd/grid",
       "distributions/distribution/ggd/expansion"
-    ],
-    "invalid_paths": [
-      "distribution_sources/source/global_quantitites/particles",
-      "distribution_sources/source/global_quantitites/power",
-      "distribution_sources/source/global_quantitites/shinethrough/power"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "CHEASE",
-    "name": "CHEASE",
+    "code_name": "CHEASE",
     "url": "https://gitlab.epfl.ch/spc/chease",
-    "version": "feature/dd4 13/12/2024 (020b780b01126212d8fb364f0357afd42ce512e5)",
-    "data_dictionary_version": "4.0",
-    "interface_source_files": [
-      "src-f90/copy_ids_vDD3.5.3_PUAL3.3.8_to_itm_v4_10b_equilibrium.f90 (input)",
-      "src-f90/copy_itm_v4_10b_to_ids_v3.39.0-4.11.6-2020b_equilibrium.f90 (output)"
+    "code_version": "feature/dd4 13/12/2024 (020b780b01126212d8fb364f0357afd42ce512e5)",
+    "dd_version": "4.0.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "chease_input.yaml",
+        "rel_path": "CHEASE/input_interfaces/chease_input.yaml",
+        "executable_name": "chease_imas",
+        "code_name": "CHEASE",
+        "url": "https://gitlab.epfl.ch/spc/chease",
+        "code_version": "feature/dd4 13/12/2024 (020b780b01126212d8fb364f0357afd42ce512e5)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_tor_norm",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_95",
+              "equilibrium/time_slice/global_quantities/q_min/value",
+              "equilibrium/time_slice/boundary/type",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/j_phi",
+              "equilibrium/time_slice/profiles_1d/j_parallel",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/magnetic_shear",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/darea_dpsi",
+              "equilibrium/time_slice/profiles_1d/surface",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm6",
+              "equilibrium/time_slice/profiles_1d/gm7",
+              "equilibrium/time_slice/profiles_1d/gm8",
+              "equilibrium/time_slice/profiles_1d/gm9",
+              "equilibrium/time_slice/profiles_1d/b_field_average",
+              "equilibrium/time_slice/profiles_1d/b_field_min",
+              "equilibrium/time_slice/profiles_1d/b_field_max",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/grid_type",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/theta",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "equilibrium/time_slice/profiles_2d/j_phi",
+              "equilibrium/time_slice/profiles_2d/j_parallel",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_phi",
+              "equilibrium/time_slice/coordinate_system/grid_type",
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/coordinate_system/jacobian",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+              "equilibrium/code/output_flag",
+              "equilibrium/code/name",
+              "equilibrium/code/version",
+              "equilibrium/code/parameters",
+              "equilibrium/time_slice/time"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_tor_norm",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_95",
+          "equilibrium/time_slice/global_quantities/q_min/value",
+          "equilibrium/time_slice/boundary/type",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/j_phi",
+          "equilibrium/time_slice/profiles_1d/j_parallel",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/magnetic_shear",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/darea_dpsi",
+          "equilibrium/time_slice/profiles_1d/surface",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm6",
+          "equilibrium/time_slice/profiles_1d/gm7",
+          "equilibrium/time_slice/profiles_1d/gm8",
+          "equilibrium/time_slice/profiles_1d/gm9",
+          "equilibrium/time_slice/profiles_1d/b_field_average",
+          "equilibrium/time_slice/profiles_1d/b_field_min",
+          "equilibrium/time_slice/profiles_1d/b_field_max",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/theta",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "equilibrium/time_slice/profiles_2d/j_phi",
+          "equilibrium/time_slice/profiles_2d/j_parallel",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_phi",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/coordinate_system/jacobian",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+          "equilibrium/code/output_flag",
+          "equilibrium/code/name",
+          "equilibrium/code/version",
+          "equilibrium/code/parameters",
+          "equilibrium/time_slice/time"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Most data listed under input data seems optional, all data that can be read is listed",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "chease_output.yaml",
+        "rel_path": "CHEASE/output_interfaces/chease_output.yaml",
+        "executable_name": "chease_imas",
+        "code_name": "CHEASE",
+        "url": "https://gitlab.epfl.ch/spc/chease",
+        "code_version": "feature/dd4 13/12/2024 (020b780b01126212d8fb364f0357afd42ce512e5)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "equilibrium/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_tor_norm",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/surface",
+              "equilibrium/time_slice/global_quantities/length_pol",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_95",
+              "equilibrium/time_slice/global_quantities/q_min/value",
+              "equilibrium/time_slice/global_quantities/energy_mhd",
+              "equilibrium/time_slice/boundary/type",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/boundary/psi_norm",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/j_phi",
+              "equilibrium/time_slice/profiles_1d/j_parallel",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/magnetic_shear",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+              "equilibrium/time_slice/profiles_1d/geometric_axis/r",
+              "equilibrium/time_slice/profiles_1d/geometric_axis/z",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/darea_dpsi",
+              "equilibrium/time_slice/profiles_1d/surface",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm6",
+              "equilibrium/time_slice/profiles_1d/gm7",
+              "equilibrium/time_slice/profiles_1d/gm8",
+              "equilibrium/time_slice/profiles_1d/gm9",
+              "equilibrium/time_slice/profiles_1d/b_field_average",
+              "equilibrium/time_slice/profiles_1d/b_field_min",
+              "equilibrium/time_slice/profiles_1d/b_field_max",
+              "equilibrium/time_slice/profiles_1d/beta_pol",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/grid_type",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/theta",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "equilibrium/time_slice/profiles_2d/j_phi",
+              "equilibrium/time_slice/profiles_2d/j_parallel",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_phi",
+              "equilibrium/time_slice/coordinate_system/grid_type",
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/coordinate_system/jacobian",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+              "equilibrium/code/output_flag",
+              "equilibrium/code/name",
+              "equilibrium/code/version",
+              "equilibrium/code/parameters",
+              "equilibrium/time_slice/time"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/ids_properties/homogeneous_time",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_tor_norm",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/surface",
+          "equilibrium/time_slice/global_quantities/length_pol",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_95",
+          "equilibrium/time_slice/global_quantities/q_min/value",
+          "equilibrium/time_slice/global_quantities/energy_mhd",
+          "equilibrium/time_slice/boundary/type",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/boundary/psi_norm",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/j_phi",
+          "equilibrium/time_slice/profiles_1d/j_parallel",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/magnetic_shear",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+          "equilibrium/time_slice/profiles_1d/geometric_axis/r",
+          "equilibrium/time_slice/profiles_1d/geometric_axis/z",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/darea_dpsi",
+          "equilibrium/time_slice/profiles_1d/surface",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm6",
+          "equilibrium/time_slice/profiles_1d/gm7",
+          "equilibrium/time_slice/profiles_1d/gm8",
+          "equilibrium/time_slice/profiles_1d/gm9",
+          "equilibrium/time_slice/profiles_1d/b_field_average",
+          "equilibrium/time_slice/profiles_1d/b_field_min",
+          "equilibrium/time_slice/profiles_1d/b_field_max",
+          "equilibrium/time_slice/profiles_1d/beta_pol",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/theta",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "equilibrium/time_slice/profiles_2d/j_phi",
+          "equilibrium/time_slice/profiles_2d/j_parallel",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_phi",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/coordinate_system/jacobian",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+          "equilibrium/code/output_flag",
+          "equilibrium/code/name",
+          "equilibrium/code/version",
+          "equilibrium/code/parameters",
+          "equilibrium/time_slice/time"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/vacuum_toroidal_field/r0",
       "equilibrium/time_slice/global_quantities/beta_pol",
@@ -290,7 +1090,7 @@ const CODES = [
       "equilibrium/code/parameters",
       "equilibrium/time_slice/time"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/ids_properties/homogeneous_time",
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/vacuum_toroidal_field/r0",
@@ -388,25 +1188,410 @@ const CODES = [
       "equilibrium/code/version",
       "equilibrium/code/parameters",
       "equilibrium/time_slice/time"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "CYRANO",
-    "name": "CYRANO",
+    "code_name": "CYRANO",
     "url": "https://git.iter.org/projects/HEAT/repos/cyrano/browse",
-    "version": "develop (8f47e52bf33a57c10118525758a87cfc287eaf35)",
-    "data_dictionary_version": "3.42",
-    "interface_source_files": [
-      "src/IDS/Cyrano_imas.f90 (equilibrium, core_profiles, waves, core_sources input)",
-      "src/IDS/read_distribution_imas.f90 (distributions input)",
-      "src/IDS/read_distsource_imas.f90 (distribution_sources input)",
-      "src/IDS/read_coresource_imas.f90 (core_sources input)",
-      "src/IDS/write_waves_cyrano_imas.f90 (waves output)"
+    "code_version": "develop (8f47e52bf33a57c10118525758a87cfc287eaf35)",
+    "dd_version": "3.42.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "cyrano_input.yaml",
+        "rel_path": "CYRANO/input_interfaces/cyrano_input.yaml",
+        "executable_name": null,
+        "code_name": "CYRANO",
+        "url": "https://git.iter.org/projects/HEAT/repos/cyrano/browse",
+        "code_version": "develop (8f47e52bf33a57c10118525758a87cfc287eaf35)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "core_profiles/profiles_1d/ion/multiple_states_flag",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/temperature",
+              "ic_antennas/antenna(1)/frequency",
+              "ic_antennas/antenna/module/strap/outline/r",
+              "ic_antennas/antenna/power_launched",
+              "waves/coherent_wave(1)/global_quantities/n_phi",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/power",
+              "distributions/distribution/process(1)/type/description",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/species/ion/element/z_n",
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distribution_sources/source/process(1)/type",
+              "distribution_sources/source/global_quantities/particles",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/profiles_1d/particles",
+              "distribution_sources/source/profiles_1d/energy",
+              "distribution_sources/source/global_quantities/power",
+              {
+                "core_sources/source/identifier/name": {
+                  "allowed_values": [
+                    "ic"
+                  ]
+                }
+              },
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/grid/volume",
+              "core_sources/source/profiles_1d/grid/rho_tor",
+              "core_sources/source/profiles_1d/ion/particles"
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/boundary/elongation",
+              {
+                "all_of": [
+                  "equilibrium/time_slice/boundary/elongation_upper",
+                  "equilibrium/time_slice/boundary/elongation_lower"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/boundary/triangularity",
+              {
+                "all_of": [
+                  "equilibrium/time_slice/boundary/triangularity_upper",
+                  "equilibrium/time_slice/boundary/triangularity_lower"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/density_thermal"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/ion/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "core_profiles/profiles_1d/ion/multiple_states_flag",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/temperature",
+          "ic_antennas/antenna(1)/frequency",
+          "ic_antennas/antenna/module/strap/outline/r",
+          "ic_antennas/antenna/power_launched",
+          "waves/coherent_wave(1)/global_quantities/n_phi",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/power",
+          "distributions/distribution/process(1)/type/description",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distribution_sources/source/process(1)/type",
+          "distribution_sources/source/global_quantities/particles",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/profiles_1d/particles",
+          "distribution_sources/source/profiles_1d/energy",
+          "distribution_sources/source/global_quantities/power",
+          "core_sources/source/identifier/name",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/grid/volume",
+          "core_sources/source/profiles_1d/grid/rho_tor",
+          "core_sources/source/profiles_1d/ion/particles",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/elongation_upper",
+          "equilibrium/time_slice/boundary/elongation_lower",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/density_thermal",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/ion/density"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Only analyzed the single-time slice version (cyrano_wrapper_imas.f90)",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "cyrano_output.yaml",
+        "rel_path": "CYRANO/output_interfaces/cyrano_output.yaml",
+        "executable_name": null,
+        "code_name": "CYRANO",
+        "url": "https://git.iter.org/projects/HEAT/repos/cyrano/browse",
+        "code_version": "develop (8f47e52bf33a57c10118525758a87cfc287eaf35)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/index_in_antenna": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/identifier/antenna_name",
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_phi",
+              {
+                "waves/coherent_wave/global_quantities/electrons/distribution_assumption": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/ion/label",
+              "waves/coherent_wave/global_quantities/ion/element/a",
+              "waves/coherent_wave/global_quantities/ion/element/z_n",
+              "waves/coherent_wave/global_quantities/ion/z_ion",
+              {
+                "waves/coherent_wave/global_quantities/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/ion/power_thermal",
+              "waves/coherent_wave/global_quantities/current_phi",
+              "waves/coherent_wave/global_quantities/current_phi_n_phi",
+              "waves/coherent_wave/global_quantities/power_n_phi",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal_n_phi",
+              "waves/coherent_wave/global_quantities/ion/power_thermal_n_phi",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/grid/psi",
+              "waves/coherent_wave/profiles_1d/grid/area",
+              "waves/coherent_wave/profiles_1d/grid/volume",
+              "waves/coherent_wave/profiles_1d/n_phi",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/power_density_n_phi",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_phi",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_phi",
+              "waves/coherent_wave/profiles_1d/power_inside",
+              "waves/coherent_wave/profiles_1d/power_inside_n_phi",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_phi",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_phi",
+              "waves/coherent_wave/profiles_1d/ion/label",
+              "waves/coherent_wave/profiles_1d/ion/element/a",
+              "waves/coherent_wave/profiles_1d/ion/element/z_n",
+              "waves/coherent_wave/profiles_1d/ion/z_ion",
+              "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
+              "waves/coherent_wave/profiles_1d/current_parallel_density",
+              "waves/coherent_wave/profiles_1d/current_parallel_density_n_phi",
+              "waves/coherent_wave/profiles_1d/current_phi_inside",
+              "waves/coherent_wave/profiles_1d/current_phi_inside_n_phi",
+              "waves/coherent_wave/profiles_1d/k_perpendicular",
+              "waves/coherent_wave/profiles_2d/grid/r",
+              "waves/coherent_wave/profiles_2d/grid/z",
+              "waves/coherent_wave/profiles_2d/grid/rho_tor",
+              "waves/coherent_wave/profiles_2d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_2d/grid/theta_geometric",
+              "waves/coherent_wave/profiles_2d/power_density",
+              "waves/coherent_wave/profiles_2d/power_density_n_phi",
+              "waves/coherent_wave/profiles_2d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_2d/electrons/power_density_thermal_n_phi",
+              "waves/coherent_wave/profiles_2d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_2d/ion/power_density_thermal_n_phi",
+              "waves/coherent_wave/profiles_2d/n_phi",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/plus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/plus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/minus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/minus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/parallel/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_phi/parallel/phase",
+              "waves/coherent_wave/profiles_2d/ion/label",
+              "waves/coherent_wave/profiles_2d/ion/element/a",
+              "waves/coherent_wave/profiles_2d/ion/element/z_n",
+              "waves/coherent_wave/profiles_2d/ion/z_ion",
+              "waves/coherent_wave/profiles_2d/ion/multiple_states_flag",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/phase",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/phase",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/phase"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_phi",
+          "waves/coherent_wave/global_quantities/electrons/distribution_assumption",
+          "waves/coherent_wave/global_quantities/ion/label",
+          "waves/coherent_wave/global_quantities/ion/element/a",
+          "waves/coherent_wave/global_quantities/ion/element/z_n",
+          "waves/coherent_wave/global_quantities/ion/z_ion",
+          "waves/coherent_wave/global_quantities/ion/multiple_states_flag",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/ion/power_thermal",
+          "waves/coherent_wave/global_quantities/current_phi",
+          "waves/coherent_wave/global_quantities/current_phi_n_phi",
+          "waves/coherent_wave/global_quantities/power_n_phi",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal_n_phi",
+          "waves/coherent_wave/global_quantities/ion/power_thermal_n_phi",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/grid/psi",
+          "waves/coherent_wave/profiles_1d/grid/area",
+          "waves/coherent_wave/profiles_1d/grid/volume",
+          "waves/coherent_wave/profiles_1d/n_phi",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/power_density_n_phi",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_phi",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_phi",
+          "waves/coherent_wave/profiles_1d/power_inside",
+          "waves/coherent_wave/profiles_1d/power_inside_n_phi",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_phi",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_phi",
+          "waves/coherent_wave/profiles_1d/ion/label",
+          "waves/coherent_wave/profiles_1d/ion/element/a",
+          "waves/coherent_wave/profiles_1d/ion/element/z_n",
+          "waves/coherent_wave/profiles_1d/ion/z_ion",
+          "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
+          "waves/coherent_wave/profiles_1d/current_parallel_density",
+          "waves/coherent_wave/profiles_1d/current_parallel_density_n_phi",
+          "waves/coherent_wave/profiles_1d/current_phi_inside",
+          "waves/coherent_wave/profiles_1d/current_phi_inside_n_phi",
+          "waves/coherent_wave/profiles_1d/k_perpendicular",
+          "waves/coherent_wave/profiles_2d/grid/r",
+          "waves/coherent_wave/profiles_2d/grid/z",
+          "waves/coherent_wave/profiles_2d/grid/rho_tor",
+          "waves/coherent_wave/profiles_2d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_2d/grid/theta_geometric",
+          "waves/coherent_wave/profiles_2d/power_density",
+          "waves/coherent_wave/profiles_2d/power_density_n_phi",
+          "waves/coherent_wave/profiles_2d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_2d/electrons/power_density_thermal_n_phi",
+          "waves/coherent_wave/profiles_2d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_2d/ion/power_density_thermal_n_phi",
+          "waves/coherent_wave/profiles_2d/n_phi",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/plus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/plus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/minus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/minus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/parallel/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_phi/parallel/phase",
+          "waves/coherent_wave/profiles_2d/ion/label",
+          "waves/coherent_wave/profiles_2d/ion/element/a",
+          "waves/coherent_wave/profiles_2d/ion/element/z_n",
+          "waves/coherent_wave/profiles_2d/ion/z_ion",
+          "waves/coherent_wave/profiles_2d/ion/multiple_states_flag",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/phase",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/phase",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/phase"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_1d/rho_tor_norm",
       "equilibrium/time_slice/profiles_1d/rho_tor",
       "equilibrium/time_slice/boundary/outline/r",
@@ -418,12 +1603,6 @@ const CODES = [
       "equilibrium/time_slice/global_quantities/magnetic_axis/r",
       "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
       "equilibrium/time_slice/boundary/minor_radius",
-      "equilibrium/time_slice/boundary/elongation",
-      "equilibrium/time_slice/boundary/elongation_upper",
-      "equilibrium/time_slice/boundary/elongation_lower",
-      "equilibrium/time_slice/boundary/triangularity",
-      "equilibrium/time_slice/boundary/triangularity_upper",
-      "equilibrium/time_slice/boundary/triangularity_lower",
       "equilibrium/time_slice/profiles_1d/r_outboard",
       "equilibrium/time_slice/profiles_1d/r_inboard",
       "equilibrium/time_slice/profiles_1d/elongation",
@@ -436,28 +1615,24 @@ const CODES = [
       "core_profiles/profiles_1d/ion/multiple_states_flag",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/electrons/density",
-      "core_profiles/profiles_1d/electrons/density_thermal",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
       "core_profiles/profiles_1d/grid/rho_tor",
       "core_profiles/profiles_1d/electrons/temperature",
-      "core_profiles/profiles_1d/ion/density_thermal",
-      "core_profiles/profiles_1d/ion/density",
       "core_profiles/profiles_1d/ion/temperature",
-      "ic_antennas/antenna/frequency",
+      "ic_antennas/antenna(1)/frequency",
       "ic_antennas/antenna/module/strap/outline/r",
       "ic_antennas/antenna/power_launched",
-      "waves/coherent_wave/global_quantities/n_phi",
+      "waves/coherent_wave(1)/global_quantities/n_phi",
       "waves/coherent_wave/global_quantities/frequency",
       "waves/coherent_wave/global_quantities/power",
-      "distributions/distribution/process/type/description",
+      "distributions/distribution/process(1)/type/description",
       "distributions/distribution/global_quantities/particles_fast_n",
       "distributions/distribution/profiles_1d/grid/rho_tor",
       "distributions/distribution/species/ion/element/z_n",
       "distributions/distribution/species/ion/element/a",
       "distributions/distribution/profiles_1d/density_fast",
       "distributions/distribution/profiles_1d/pressure_fast",
-      "distribution_sources/source/process/type",
+      "distribution_sources/source/process(1)/type",
       "distribution_sources/source/global_quantities/particles",
       "distribution_sources/source/species/ion/element/z_n",
       "distribution_sources/source/species/ion/element/a",
@@ -470,9 +1645,19 @@ const CODES = [
       "core_sources/source/profiles_1d/total_ion_energy",
       "core_sources/source/profiles_1d/grid/volume",
       "core_sources/source/profiles_1d/grid/rho_tor",
-      "core_sources/source/profiles_1d/ion/particles"
+      "core_sources/source/profiles_1d/ion/particles",
+      "equilibrium/time_slice/boundary/elongation",
+      "equilibrium/time_slice/boundary/elongation_upper",
+      "equilibrium/time_slice/boundary/elongation_lower",
+      "equilibrium/time_slice/boundary/triangularity",
+      "equilibrium/time_slice/boundary/triangularity_upper",
+      "equilibrium/time_slice/boundary/triangularity_lower",
+      "core_profiles/profiles_1d/electrons/density",
+      "core_profiles/profiles_1d/electrons/density_thermal",
+      "core_profiles/profiles_1d/ion/density_thermal",
+      "core_profiles/profiles_1d/ion/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/coherent_wave/identifier/type",
       "waves/coherent_wave/identifier/index_in_antenna",
@@ -551,22 +1736,640 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/phase",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/phase"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "DINA",
-    "name": "DINA",
+    "code_name": "DINA",
     "url": "https://git.iter.org/projects/SCEN/repos/dina/browse",
-    "version": "develop (07a042802cb828710f6cc38f49883903243e7fef)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "imas/interface/dina_imas.f90 (input)",
-      "imas/interface/params_imas.f90 (pulse_schedule input)"
+    "code_version": "develop (07a042802cb828710f6cc38f49883903243e7fef)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "dina_input.yaml",
+        "rel_path": "DINA/input_interfaces/dina_input.yaml",
+        "executable_name": [
+          "dina_green.a",
+          "dina_imas.a",
+          "kmc.a"
+        ],
+        "code_name": "DINA",
+        "url": "https://git.iter.org/projects/SCEN/repos/dina/browse",
+        "code_version": "develop (07a042802cb828710f6cc38f49883903243e7fef)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "em_coupling/mutual_grid_active",
+              "em_coupling/mutual_grid_passive",
+              "em_coupling/mutual_loops_grid",
+              "em_coupling/field_probes_grid",
+              "em_coupling/mutual_loops_passive",
+              "em_coupling/field_probes_passive",
+              "em_coupling/mutual_passive_passive",
+              "em_coupling/mutual_active_active",
+              "em_coupling/mutual_loops_active",
+              "em_coupling/field_probes_active",
+              "em_coupling/mutual_passive_active",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type/index": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "magnetics/flux_loop",
+              "magnetics/b_field_pol_probe",
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/coil/resistance",
+              "pf_active/coil/current",
+              "pf_active/coil/voltage",
+              "pf_passive/loop/resistance",
+              "pf_passive/loop/current",
+              "wall/description_2d/limiter/unit/outline/r",
+              "wall/description_2d/limiter/unit/outline/z",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/vacuum_toroidal_field/b0",
+              "core_profiles/vacuum_toroidal_field/r0",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/t_i_average",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/ion(1:2)/density",
+              "core_profiles/profiles_1d/j_bootstrap",
+              "core_profiles/profiles_1d/conductivity_parallel",
+              "core_profiles/profiles_1d/j_non_inductive",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "transport_solver_numerics/solver_1d/equation/boundary_condition/value",
+              "pulse_schedule/pf_active/coil/resistance_additional/reference",
+              "pulse_schedule/pf_active/coil/current/reference",
+              "pulse_schedule/ec/launcher/power/reference",
+              "pulse_schedule/density_control/ion(1:7)/n_i_volume_average/reference",
+              "pulse_schedule/density_control/ion(3:7)/z_n",
+              "pulse_schedule/ec/power/reference",
+              "pulse_schedule/ic/power/reference"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "em_coupling/mutual_grid_active",
+          "em_coupling/mutual_grid_passive",
+          "em_coupling/mutual_loops_grid",
+          "em_coupling/field_probes_grid",
+          "em_coupling/mutual_loops_passive",
+          "em_coupling/field_probes_passive",
+          "em_coupling/mutual_passive_passive",
+          "em_coupling/mutual_active_active",
+          "em_coupling/mutual_loops_active",
+          "em_coupling/field_probes_active",
+          "em_coupling/mutual_passive_active",
+          "equilibrium/time_slice/profiles_2d/grid_type/index",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "magnetics/flux_loop",
+          "magnetics/b_field_pol_probe",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/coil/resistance",
+          "pf_active/coil/current",
+          "pf_active/coil/voltage",
+          "pf_passive/loop/resistance",
+          "pf_passive/loop/current",
+          "wall/description_2d/limiter/unit/outline/r",
+          "wall/description_2d/limiter/unit/outline/z",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/vacuum_toroidal_field/b0",
+          "core_profiles/vacuum_toroidal_field/r0",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/ion(1:2)/density",
+          "core_profiles/profiles_1d/j_bootstrap",
+          "core_profiles/profiles_1d/conductivity_parallel",
+          "core_profiles/profiles_1d/j_non_inductive",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "transport_solver_numerics/solver_1d/equation/boundary_condition/value",
+          "pulse_schedule/pf_active/coil/resistance_additional/reference",
+          "pulse_schedule/pf_active/coil/current/reference",
+          "pulse_schedule/ec/launcher/power/reference",
+          "pulse_schedule/density_control/ion(1:7)/n_i_volume_average/reference",
+          "pulse_schedule/density_control/ion(3:7)/z_n",
+          "pulse_schedule/ec/power/reference",
+          "pulse_schedule/ic/power/reference"
+        ],
+        "invalid_paths": [
+          "em_coupling/field_probes_active",
+          "em_coupling/field_probes_grid",
+          "em_coupling/field_probes_passive",
+          "em_coupling/mutual_grid_active",
+          "em_coupling/mutual_grid_passive",
+          "em_coupling/mutual_loops_grid",
+          "pulse_schedule/density_control/ion(3:7)/z_n",
+          "pulse_schedule/ec/launcher/power/reference",
+          "pulse_schedule/ec/power/reference"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": "DINA won't compile with DD3.41, since it uses some quantities that were removed after 3.39.0. Noted as 3.41 so the DD docs links (mostly) work.",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "dina_output.yaml",
+        "rel_path": "DINA/output_interfaces/dina_output.yaml",
+        "executable_name": null,
+        "code_name": "DINA",
+        "url": "https://git.iter.org/projects/SCEN/repos/dina/browse",
+        "code_version": "develop (07a042802cb828710f6cc38f49883903243e7fef)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "equilibrium/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_normal",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/surface",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/current_centre/r",
+              "equilibrium/time_slice/global_quantities/current_centre/z",
+              "equilibrium/time_slice/global_quantities/current_centre/velocity_z",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_95",
+              "equilibrium/time_slice/global_quantities/energy_mhd",
+              "equilibrium/time_slice/global_quantities/psi_external_average",
+              "equilibrium/time_slice/global_quantities/plasma_inductance",
+              "equilibrium/time_slice/global_quantities/plasma_resistance",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/boundary/type",
+              "equilibrium/time_slice/boundary/psi",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/boundary_separatrix/psi",
+              "equilibrium/time_slice/boundary_separatrix/type",
+              "equilibrium/time_slice/boundary_separatrix/outline/r",
+              "equilibrium/time_slice/boundary_separatrix/outline/z",
+              "equilibrium/time_slice/boundary_separatrix/active_limiter_point/r",
+              "equilibrium/time_slice/boundary_separatrix/active_limiter_point/z",
+              "equilibrium/time_slice/boundary/active_limiter_point/r",
+              "equilibrium/time_slice/boundary_separatrix/x_point/r",
+              "equilibrium/time_slice/boundary_separatrix/x_point/z",
+              "equilibrium/time_slice/boundary_separatrix/closest_wall_point/distance",
+              "equilibrium/time_slice/boundary_separatrix/closest_wall_point/r",
+              "equilibrium/time_slice/boundary_separatrix/closest_wall_point/z",
+              "equilibrium/time_slice/boundary_separatrix/gap/value",
+              "equilibrium/time_slice/boundary_secondary_separatrix/psi",
+              "equilibrium/time_slice/boundary_secondary_separatrix/distance_inner_outer",
+              "equilibrium/time_slice/boundary_secondary_separatrix/outline/r",
+              "equilibrium/time_slice/boundary_secondary_separatrix/outline/z",
+              "equilibrium/time_slice/boundary_secondary_separatrix/x_point/r",
+              "equilibrium/time_slice/boundary_secondary_separatrix/x_point/z",
+              "equilibrium/time_slice/boundary_secondary_separatrix/strike_point/r",
+              "equilibrium/time_slice/boundary_secondary_separatrix/strike_point/z",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/surface",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/j_tor",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "core_profiles/global_quantities/resistive_psi_losses",
+              "core_profiles/global_quantities/ejima",
+              "core_profiles/global_quantities/ip",
+              "core_profiles/global_quantities/beta_pol",
+              "core_profiles/global_quantities/beta_tor",
+              "core_profiles/global_quantities/beta_tor_norm",
+              "core_profiles/global_quantities/li_3",
+              "core_profiles/global_quantities/v_loop",
+              "core_profiles/vacuum_toroidal_field/r0",
+              "core_profiles/vacuum_toroidal_field/b0",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/volume",
+              "core_profiles/profiles_1d/grid/area",
+              "core_profiles/profiles_1d/grid/surface",
+              "core_profiles/profiles_1d/grid/psi_magnetic_axis",
+              "core_profiles/profiles_1d/grid/psi_boundary",
+              "core_profiles/profiles_1d/j_tor",
+              "core_profiles/profiles_1d/q",
+              "core_profiles/profiles_1d/zeff",
+              "core_profiles/profiles_1d/pressure_thermal",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/global_quantities/t_e_volume_average",
+              "core_profiles/global_quantities/n_e_volume_average",
+              "core_profiles/global_quantities/t_e_peaking",
+              "core_profiles/profiles_1d/t_i_average",
+              "core_profiles/global_quantities/t_i_average_peaking",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/ion/z_ion",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/element/atoms_n",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/global_quantities/ion/t_i_volume_average",
+              "core_profiles/profiles_1d/j_bootstrap",
+              "core_profiles/profiles_1d/conductivity_parallel",
+              "core_profiles/profiles_1d/j_non_inductive",
+              {
+                "core_sources/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_sources/vacuum_toroidal_field/r0",
+              "core_sources/vacuum_toroidal_field/b0",
+              "core_sources/source/identifier/index",
+              "core_sources/source/profiles_1d/grid/rho_tor_norm",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/j_parallel",
+              "core_sources/source/global_quantities/power",
+              "core_sources/source/species/ion/label",
+              "core_sources/source/species/ion/element/a",
+              "core_sources/source/species/ion/element/z_n",
+              {
+                "core_sources/source/species/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_sources/source/species/ion/z_ion",
+              "core_sources/source/species/type/index",
+              {
+                "core_transport/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_transport/model/profiles_1d/grid_d/rho_tor_norm",
+              "core_transport/model/profiles_1d/electrons/energy/flux",
+              "core_transport/model/profiles_1d/total_ion_energy/flux",
+              "core_transport/model/profiles_1d/ion/element/a",
+              "core_transport/model/profiles_1d/ion/element/z_n",
+              "core_transport/model/profiles_1d/ion/z_ion",
+              "core_transport/model/profiles_1d/ion/particles/flux",
+              "magnetics/flux_loop/flux",
+              "magnetics/b_field_pol_probe/field",
+              "pf_active/coil/current",
+              "pf_passive/loop/current",
+              {
+                "summary/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "summary/global_quantities/ip/value",
+              "summary/global_quantities/v_loop/value",
+              "summary/global_quantities/li/value",
+              "summary/global_quantities/resistance/value",
+              "summary/global_quantities/psi_external_average/value",
+              "summary/global_quantities/greenwald_fraction/value",
+              "summary/global_quantities/beta_pol/value",
+              "summary/global_quantities/beta_tor/value",
+              "summary/global_quantities/beta_tor_norm/value",
+              "summary/global_quantities/energy_thermal/value",
+              "summary/global_quantities/energy_b_field_pol/value",
+              "summary/global_quantities/tau_energy/value",
+              "summary/global_quantities/tau_energy_98/value",
+              "summary/global_quantities/tau_resistive/value",
+              "summary/global_quantities/fusion_gain/value",
+              "summary/global_quantities/fusion_fluence/value",
+              "summary/global_quantities/volume/value",
+              "summary/global_quantities/h_mode/value",
+              "summary/global_quantities/r0/value = rs0",
+              "summary/global_quantities/b0/value",
+              "summary/global_quantities/q_95/value",
+              "summary/global_quantities/power_ohm/value",
+              "summary/global_quantities/power_radiated_inside_lcfs/value",
+              "summary/global_quantities/power_bremsstrahlung/value",
+              "summary/global_quantities/power_loss/value",
+              "summary/local/magnetic_axis/position/r",
+              "summary/local/magnetic_axis/position/z",
+              "summary/local/magnetic_axis/position/psi",
+              "summary/local/magnetic_axis/position/rho_tor_norm",
+              "summary/local/magnetic_axis/b_field/value",
+              "summary/local/magnetic_axis/q/value",
+              "summary/local/magnetic_axis/zeff/value",
+              "summary/local/magnetic_axis/t_e/value",
+              "summary/local/magnetic_axis/t_i_average/value",
+              "summary/local/magnetic_axis/n_e/value",
+              "summary/local/magnetic_axis/n_i/deuterium/value",
+              "summary/local/magnetic_axis/n_i/tritium/value",
+              "summary/local/magnetic_axis/n_i/helium_4/value",
+              "summary/local/magnetic_axis/n_i/beryllium/value",
+              "summary/local/magnetic_axis/n_i/tungsten/value",
+              "summary/local/magnetic_axis/n_i/argon/value",
+              "summary/local/magnetic_axis/n_i/neon/value",
+              "summary/local/separatrix/position/psi",
+              "summary/local/separatrix/position/rho_tor_norm",
+              "summary/local/separatrix/q/value",
+              "summary/local/separatrix/zeff/value",
+              "summary/local/separatrix/t_e/value",
+              "summary/local/separatrix/t_i_average/value",
+              "summary/local/separatrix/n_e/value",
+              "summary/local/separatrix/n_i/deuterium/value",
+              "summary/local/separatrix/n_i/tritium/value",
+              "summary/local/separatrix/n_i/helium_4/value",
+              "summary/local/separatrix/n_i/beryllium/value",
+              "summary/local/separatrix/n_i/tungsten/value",
+              "summary/local/separatrix/n_i/argon/value",
+              "summary/local/separatrix/n_i/neon/value",
+              "summary/boundary/type/value",
+              "summary/boundary/gap_limiter_wall/value",
+              "summary/boundary/magnetic_axis_r/value",
+              "summary/boundary/magnetic_axis_z/value",
+              "summary/boundary/geometric_axis_r/value",
+              "summary/boundary/minor_radius/value",
+              "summary/boundary/elongation/value",
+              "summary/boundary/distance_inner_outer_separatrices/value",
+              "summary/boundary/x_point_main/r",
+              "summary/boundary/x_point_main/z",
+              "summary/volume_average/zeff/value",
+              "summary/volume_average/t_e/value",
+              "summary/volume_average/t_i_average/value",
+              "summary/volume_average/n_e/value",
+              "summary/volume_average/n_i_total/value",
+              "summary/volume_average/n_i/helium_4/value",
+              "summary/volume_average/n_i/beryllium/value",
+              "summary/volume_average/n_i/tungsten/value",
+              "summary/volume_average/n_i/argon/value",
+              "summary/volume_average/n_i/neon/value",
+              "summary/fusion/power/value",
+              "summary/heating_current_drive/power_additional/value"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/ids_properties/homogeneous_time",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_normal",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/surface",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/current_centre/r",
+          "equilibrium/time_slice/global_quantities/current_centre/z",
+          "equilibrium/time_slice/global_quantities/current_centre/velocity_z",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_95",
+          "equilibrium/time_slice/global_quantities/energy_mhd",
+          "equilibrium/time_slice/global_quantities/psi_external_average",
+          "equilibrium/time_slice/global_quantities/plasma_inductance",
+          "equilibrium/time_slice/global_quantities/plasma_resistance",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/boundary/type",
+          "equilibrium/time_slice/boundary/psi",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary_separatrix/psi",
+          "equilibrium/time_slice/boundary_separatrix/type",
+          "equilibrium/time_slice/boundary_separatrix/outline/r",
+          "equilibrium/time_slice/boundary_separatrix/outline/z",
+          "equilibrium/time_slice/boundary_separatrix/active_limiter_point/r",
+          "equilibrium/time_slice/boundary_separatrix/active_limiter_point/z",
+          "equilibrium/time_slice/boundary/active_limiter_point/r",
+          "equilibrium/time_slice/boundary_separatrix/x_point/r",
+          "equilibrium/time_slice/boundary_separatrix/x_point/z",
+          "equilibrium/time_slice/boundary_separatrix/closest_wall_point/distance",
+          "equilibrium/time_slice/boundary_separatrix/closest_wall_point/r",
+          "equilibrium/time_slice/boundary_separatrix/closest_wall_point/z",
+          "equilibrium/time_slice/boundary_separatrix/gap/value",
+          "equilibrium/time_slice/boundary_secondary_separatrix/psi",
+          "equilibrium/time_slice/boundary_secondary_separatrix/distance_inner_outer",
+          "equilibrium/time_slice/boundary_secondary_separatrix/outline/r",
+          "equilibrium/time_slice/boundary_secondary_separatrix/outline/z",
+          "equilibrium/time_slice/boundary_secondary_separatrix/x_point/r",
+          "equilibrium/time_slice/boundary_secondary_separatrix/x_point/z",
+          "equilibrium/time_slice/boundary_secondary_separatrix/strike_point/r",
+          "equilibrium/time_slice/boundary_secondary_separatrix/strike_point/z",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/surface",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/j_tor",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "core_profiles/global_quantities/resistive_psi_losses",
+          "core_profiles/global_quantities/ejima",
+          "core_profiles/global_quantities/ip",
+          "core_profiles/global_quantities/beta_pol",
+          "core_profiles/global_quantities/beta_tor",
+          "core_profiles/global_quantities/beta_tor_norm",
+          "core_profiles/global_quantities/li_3",
+          "core_profiles/global_quantities/v_loop",
+          "core_profiles/vacuum_toroidal_field/r0",
+          "core_profiles/vacuum_toroidal_field/b0",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/volume",
+          "core_profiles/profiles_1d/grid/area",
+          "core_profiles/profiles_1d/grid/surface",
+          "core_profiles/profiles_1d/grid/psi_magnetic_axis",
+          "core_profiles/profiles_1d/grid/psi_boundary",
+          "core_profiles/profiles_1d/j_tor",
+          "core_profiles/profiles_1d/q",
+          "core_profiles/profiles_1d/zeff",
+          "core_profiles/profiles_1d/pressure_thermal",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/global_quantities/t_e_volume_average",
+          "core_profiles/global_quantities/n_e_volume_average",
+          "core_profiles/global_quantities/t_e_peaking",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/global_quantities/t_i_average_peaking",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/ion/z_ion",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/element/atoms_n",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/global_quantities/ion/t_i_volume_average",
+          "core_profiles/profiles_1d/j_bootstrap",
+          "core_profiles/profiles_1d/conductivity_parallel",
+          "core_profiles/profiles_1d/j_non_inductive",
+          "core_sources/ids_properties/homogeneous_time",
+          "core_sources/vacuum_toroidal_field/r0",
+          "core_sources/vacuum_toroidal_field/b0",
+          "core_sources/source/identifier/index",
+          "core_sources/source/profiles_1d/grid/rho_tor_norm",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/j_parallel",
+          "core_sources/source/global_quantities/power",
+          "core_sources/source/species/ion/label",
+          "core_sources/source/species/ion/element/a",
+          "core_sources/source/species/ion/element/z_n",
+          "core_sources/source/species/ion/element/atoms_n",
+          "core_sources/source/species/ion/z_ion",
+          "core_sources/source/species/type/index",
+          "core_transport/ids_properties/homogeneous_time",
+          "core_transport/model/profiles_1d/grid_d/rho_tor_norm",
+          "core_transport/model/profiles_1d/electrons/energy/flux",
+          "core_transport/model/profiles_1d/total_ion_energy/flux",
+          "core_transport/model/profiles_1d/ion/element/a",
+          "core_transport/model/profiles_1d/ion/element/z_n",
+          "core_transport/model/profiles_1d/ion/z_ion",
+          "core_transport/model/profiles_1d/ion/particles/flux",
+          "magnetics/flux_loop/flux",
+          "magnetics/b_field_pol_probe/field",
+          "pf_active/coil/current",
+          "pf_passive/loop/current",
+          "summary/ids_properties/homogeneous_time",
+          "summary/global_quantities/ip/value",
+          "summary/global_quantities/v_loop/value",
+          "summary/global_quantities/li/value",
+          "summary/global_quantities/resistance/value",
+          "summary/global_quantities/psi_external_average/value",
+          "summary/global_quantities/greenwald_fraction/value",
+          "summary/global_quantities/beta_pol/value",
+          "summary/global_quantities/beta_tor/value",
+          "summary/global_quantities/beta_tor_norm/value",
+          "summary/global_quantities/energy_thermal/value",
+          "summary/global_quantities/energy_b_field_pol/value",
+          "summary/global_quantities/tau_energy/value",
+          "summary/global_quantities/tau_energy_98/value",
+          "summary/global_quantities/tau_resistive/value",
+          "summary/global_quantities/fusion_gain/value",
+          "summary/global_quantities/fusion_fluence/value",
+          "summary/global_quantities/volume/value",
+          "summary/global_quantities/h_mode/value",
+          "summary/global_quantities/r0/value = rs0",
+          "summary/global_quantities/b0/value",
+          "summary/global_quantities/q_95/value",
+          "summary/global_quantities/power_ohm/value",
+          "summary/global_quantities/power_radiated_inside_lcfs/value",
+          "summary/global_quantities/power_bremsstrahlung/value",
+          "summary/global_quantities/power_loss/value",
+          "summary/local/magnetic_axis/position/r",
+          "summary/local/magnetic_axis/position/z",
+          "summary/local/magnetic_axis/position/psi",
+          "summary/local/magnetic_axis/position/rho_tor_norm",
+          "summary/local/magnetic_axis/b_field/value",
+          "summary/local/magnetic_axis/q/value",
+          "summary/local/magnetic_axis/zeff/value",
+          "summary/local/magnetic_axis/t_e/value",
+          "summary/local/magnetic_axis/t_i_average/value",
+          "summary/local/magnetic_axis/n_e/value",
+          "summary/local/magnetic_axis/n_i/deuterium/value",
+          "summary/local/magnetic_axis/n_i/tritium/value",
+          "summary/local/magnetic_axis/n_i/helium_4/value",
+          "summary/local/magnetic_axis/n_i/beryllium/value",
+          "summary/local/magnetic_axis/n_i/tungsten/value",
+          "summary/local/magnetic_axis/n_i/argon/value",
+          "summary/local/magnetic_axis/n_i/neon/value",
+          "summary/local/separatrix/position/psi",
+          "summary/local/separatrix/position/rho_tor_norm",
+          "summary/local/separatrix/q/value",
+          "summary/local/separatrix/zeff/value",
+          "summary/local/separatrix/t_e/value",
+          "summary/local/separatrix/t_i_average/value",
+          "summary/local/separatrix/n_e/value",
+          "summary/local/separatrix/n_i/deuterium/value",
+          "summary/local/separatrix/n_i/tritium/value",
+          "summary/local/separatrix/n_i/helium_4/value",
+          "summary/local/separatrix/n_i/beryllium/value",
+          "summary/local/separatrix/n_i/tungsten/value",
+          "summary/local/separatrix/n_i/argon/value",
+          "summary/local/separatrix/n_i/neon/value",
+          "summary/boundary/type/value",
+          "summary/boundary/gap_limiter_wall/value",
+          "summary/boundary/magnetic_axis_r/value",
+          "summary/boundary/magnetic_axis_z/value",
+          "summary/boundary/geometric_axis_r/value",
+          "summary/boundary/minor_radius/value",
+          "summary/boundary/elongation/value",
+          "summary/boundary/distance_inner_outer_separatrices/value",
+          "summary/boundary/x_point_main/r",
+          "summary/boundary/x_point_main/z",
+          "summary/volume_average/zeff/value",
+          "summary/volume_average/t_e/value",
+          "summary/volume_average/t_i_average/value",
+          "summary/volume_average/n_e/value",
+          "summary/volume_average/n_i_total/value",
+          "summary/volume_average/n_i/helium_4/value",
+          "summary/volume_average/n_i/beryllium/value",
+          "summary/volume_average/n_i/tungsten/value",
+          "summary/volume_average/n_i/argon/value",
+          "summary/volume_average/n_i/neon/value",
+          "summary/fusion/power/value",
+          "summary/heating_current_drive/power_additional/value"
+        ],
+        "invalid_paths": [
+          "summary/global_quantities/r0/value = rs0"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "em_coupling/mutual_grid_active",
       "em_coupling/mutual_grid_passive",
       "em_coupling/mutual_loops_grid",
@@ -578,6 +2381,7 @@ const CODES = [
       "em_coupling/mutual_loops_active",
       "em_coupling/field_probes_active",
       "em_coupling/mutual_passive_active",
+      "equilibrium/time_slice/profiles_2d/grid_type/index",
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/profiles_1d/rho_tor_norm",
@@ -603,7 +2407,7 @@ const CODES = [
       "core_profiles/profiles_1d/electrons/temperature",
       "core_profiles/profiles_1d/t_i_average",
       "core_profiles/profiles_1d/electrons/density",
-      "core_profiles/profiles_1d/ion/density",
+      "core_profiles/profiles_1d/ion(1:2)/density",
       "core_profiles/profiles_1d/j_bootstrap",
       "core_profiles/profiles_1d/conductivity_parallel",
       "core_profiles/profiles_1d/j_non_inductive",
@@ -613,12 +2417,12 @@ const CODES = [
       "pulse_schedule/pf_active/coil/resistance_additional/reference",
       "pulse_schedule/pf_active/coil/current/reference",
       "pulse_schedule/ec/launcher/power/reference",
-      "pulse_schedule/density_control/ion/n_i_volume_average/reference",
-      "pulse_schedule/density_control/ion/z_n",
+      "pulse_schedule/density_control/ion(1:7)/n_i_volume_average/reference",
+      "pulse_schedule/density_control/ion(3:7)/z_n",
       "pulse_schedule/ec/power/reference",
       "pulse_schedule/ic/power/reference"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/ids_properties/homogeneous_time",
       "equilibrium/time_slice/global_quantities/ip",
       "equilibrium/time_slice/global_quantities/li_3",
@@ -832,32 +2636,85 @@ const CODES = [
       "summary/volume_average/n_i/neon/value",
       "summary/fusion/power/value",
       "summary/heating_current_drive/power_additional/value"
-    ],
-    "invalid_paths": [
-      "em_coupling/field_probes_active",
-      "em_coupling/field_probes_grid",
-      "em_coupling/field_probes_passive",
-      "em_coupling/mutual_grid_active",
-      "em_coupling/mutual_grid_passive",
-      "em_coupling/mutual_loops_grid",
-      "pulse_schedule/density_control/ion/z_n",
-      "pulse_schedule/ec/launcher/power/reference",
-      "pulse_schedule/ec/power/reference",
-      "summary/global_quantities/r0/value = rs0"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "EDGE2D",
-    "name": "EDGE2D",
+    "code_name": "EDGE2D",
     "url": "https://git.iter.org/projects/BND/repos/edge2d/browse",
-    "version": "33.0.2",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "imas_interface/edge2d_imas_*.f90"
+    "code_version": "33.0.2",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "edge2d_input.yaml",
+        "rel_path": "EDGE2D/input_interfaces/edge2d_input.yaml",
+        "executable_name": null,
+        "code_name": "EDGE2D",
+        "url": "https://git.iter.org/projects/BND/repos/edge2d/browse",
+        "code_version": "33.0.2",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
+              "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
+              "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
+              "transport_solver_numerics/boundary_conditions_1d/ion/particles/value",
+              "workflow/time_loop/workflow_cycle/component",
+              "workflow/time_loop/component/name",
+              "workflow/time_loop/component/execution_mode",
+              "workflow/time_loop/component/control_integer(1:4)",
+              "workflow/time_loop/component/control_float(1)",
+              "workflow/time_loop/component/time_interval",
+              "workflow/time",
+              "workflow/time_loop/time_end"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
+          "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
+          "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
+          "transport_solver_numerics/boundary_conditions_1d/ion/particles/value",
+          "workflow/time_loop/workflow_cycle/component",
+          "workflow/time_loop/component/name",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/control_integer(1:4)",
+          "workflow/time_loop/component/control_float(1)",
+          "workflow/time_loop/component/time_interval",
+          "workflow/time",
+          "workflow/time_loop/time_end"
+        ],
+        "invalid_paths": [
+          "workflow/time_loop/component/control_float(1)",
+          "workflow/time_loop/component/control_integer(1:4)",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/time_interval"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": "All input/output is for a single time slice\ntransport_solver_numerics interface doesn't adhere to DD conventions, is JINTRAC-specific",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "edge2d_output.yaml",
+        "rel_path": "EDGE2D/output_interfaces/edge2d_output.yaml",
+        "executable_name": null,
+        "code_name": null,
+        "url": null,
+        "code_version": null,
+        "dd_version": null,
+        "schema_version": null,
+        "paths_structure": [],
+        "flat_paths": [],
+        "invalid_paths": [],
+        "structural_errors": [
+          "Invalid YAML: while scanning a simple key\n  in \"/home/alan/projects/imas-interfaces/site/../interfaces/EDGE2D/output_interfaces/edge2d_output.yaml\", line 64, column 1\ncould not find expected ':'\n  in \"/home/alan/projects/imas-interfaces/site/../interfaces/EDGE2D/output_interfaces/edge2d_output.yaml\", line 65, column 37"
+        ]
+      }
+    ],
+    "all_input_paths": [
       "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
       "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
       "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
@@ -865,132 +2722,345 @@ const CODES = [
       "workflow/time_loop/workflow_cycle/component",
       "workflow/time_loop/component/name",
       "workflow/time_loop/component/execution_mode",
-      "workflow/time_loop/component/control_integer",
-      "workflow/time_loop/component/control_float",
+      "workflow/time_loop/component/control_integer(1:4)",
+      "workflow/time_loop/component/control_float(1)",
       "workflow/time_loop/component/time_interval",
       "workflow/time",
       "workflow/time_loop/time_end"
     ],
-    "output_paths": [
-      "edge_profiles/ids_properties/homogeneous_time",
-      "edge_profiles/grid_ggd",
-      "edge_profiles/ggd/ion/element/a",
-      "edge_profiles/ggd/ion/element/z_n",
-      "edge_profiles/ggd/ion/element/atoms_n",
-      "edge_profiles/ggd/ion/label",
-      "edge_profiles/ggd/ion/multiple_states_flag",
-      "edge_profiles/ggd/ion/neutral_index",
-      "edge_profiles/ggd/ion/state/z_min",
-      "edge_profiles/ggd/ion/state/z_max",
-      "edge_profiles/ggd/ion/state/label",
-      "edge_profiles/ggd/neutral/element/a",
-      "edge_profiles/ggd/neutral/element/z_n",
-      "edge_profiles/ggd/neutral/element/atoms_n",
-      "edge_profiles/ggd/neutral/label",
-      "edge_profiles/ggd/neutral/multiple_states_flag",
-      "edge_profiles/ggd/neutral/ion_index",
-      "edge_profiles/ggd_fast/ion/element/a",
-      "edge_profiles/ggd_fast/ion/element/z_n",
-      "edge_profiles/ggd_fast/ion/element/atoms_n",
-      "edge_profiles/ggd_fast/ion/label",
-      "edge_profiles/midplane",
-      "edge_profiles/ggd/zeff",
-      "edge_profiles/ggd/e_field",
-      "edge_profiles/ggd/phi_potential",
-      "edge_profiles/ggd/ion/density",
-      "edge_profiles/ggd/ion/velocity",
-      "edge_profiles/ggd/t_i_average",
-      "edge_profiles/ggd/ion/z_ion",
-      "edge_profiles/ggd/ion/state/density",
-      "edge_profiles/ggd/ion/state/velocity",
-      "edge_profiles/ggd/ion/state/z_average",
-      "edge_profiles/ggd/ion/state/z_square_average",
-      "edge_profiles/ggd/electrons/density",
-      "edge_profiles/ggd/electrons/velocity",
-      "edge_profiles/ggd/electrons/temperature",
-      "edge_profiles/ggd/n_i_total_over_n_e",
-      "edge_profiles/ggd/neutral/density",
-      "edge_profiles/ggd/neutral/velocity",
-      "edge_profiles/ggd/neutral/temperature",
-      "edge_profiles/ggd_fast/ion/density",
-      "edge_profiles/ggd_fast/ion/temperature",
-      "edge_profiles/ggd_fast/electrons/density",
-      "edge_profiles/ggd_fast/electrons/temperature",
-      "edge_profiles/ggd_fast/energy_thermal",
-      "edge_sources/ids_properties/homogeneous_time",
-      "edge_sources/grid_ggd",
-      "edge_sources/source/identifier",
-      "edge_sources/source/ggd/ion",
-      "edge_sources/source/ggd/neutral",
-      "edge_sources/source/ggd_fast/ion",
-      "edge_sources/midplane",
-      "edge_sources/source/ggd/ion/particles",
-      "edge_sources/source/ggd/total_ion_energy",
-      "edge_sources/source/ggd/electrons/energy",
-      "edge_sources/source/ggd_fast/ion/power",
-      "edge_transport/ids_properties/homogeneous_time",
-      "edge_transport/grid_ggd",
-      "edge_transport/model/identifier",
-      "edge_transport/model/flux_multiplier",
-      "edge_transport/model/ggd/ion",
-      "edge_transport/model/ggd/neutral",
-      "edge_transport/model/ggd_fast/ion",
-      "edge_transport/midplane",
-      "edge_transport/model/ggd/ion/particles/d",
-      "edge_transport/model/ggd/ion/particles/v",
-      "edge_transport/model/ggd/ion/momentum/d",
-      "edge_transport/ggd/total_ion_energy/d",
-      "edge_transport/ggd/electrons/energy/d",
-      "edge_transport/ggd_fast/ion/particle_flux_integrated",
-      "edge_transport/ggd_fast/power_ion_total",
-      "edge_transport/ggd_fast/electrons/power",
-      "edge_transport/ggd_fast/neutral/particle_flux_integrated",
-      "transport_solver_numerics/ids_properties/homogeneous_time",
-      "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/identifier",
-      "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
-      "transport_solver_numerics/boundary_conditions_1d/electrons/energy/identifier",
-      "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
-      "transport_solver_numerics/boundary_conditions_1d/ion/a",
-      "transport_solver_numerics/boundary_conditions_1d/ion/z_n",
-      "transport_solver_numerics/boundary_conditions_1d/ion/label",
-      "transport_solver_numerics/boundary_conditions_1d/ion/multiple_states_flag",
-      "transport_solver_numerics/boundary_conditions_1d/ion/state/is_neutral",
-      "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/identifier",
-      "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
-      "workflow/ids_properties/homogeneous_time",
-      "workflow/time_loop/component/name",
-      "workflow/time_loop/component/index",
-      "workflow/time_loop/component/execution_mode",
-      "workflow/time_loop/component/control_integer",
-      "workflow/time_loop/component/control_float",
-      "workflow/time_loop/component/time_interval"
-    ],
-    "invalid_paths": [
-      "edge_transport/ggd/electrons/energy/d",
-      "edge_transport/ggd/total_ion_energy/d",
-      "edge_transport/ggd_fast/electrons/power",
-      "edge_transport/ggd_fast/ion/particle_flux_integrated",
-      "edge_transport/ggd_fast/neutral/particle_flux_integrated",
-      "edge_transport/ggd_fast/power_ion_total",
-      "workflow/time_loop/component/control_float",
-      "workflow/time_loop/component/control_integer",
-      "workflow/time_loop/component/execution_mode",
-      "workflow/time_loop/component/index",
-      "workflow/time_loop/component/time_interval"
-    ],
-    "structural_errors": []
+    "all_output_paths": []
   },
   {
     "id": "EFIT++",
-    "name": "EFIT++",
+    "code_name": "EFIT++",
     "url": "https://git.iter.org/projects/EQ/repos/efitpp/browse",
-    "version": "a6506130d15ed5831ec8894b4890a5e37b5e1022",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src/imas.cpp"
+    "code_version": "a6506130d15ed5831ec8894b4890a5e37b5e1022",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "efitpp_input.yaml",
+        "rel_path": "EFIT++/input_interfaces/efitpp_input.yaml",
+        "executable_name": "efit++IMAS.exe",
+        "code_name": "EFIT++",
+        "url": "https://git.iter.org/projects/EQ/repos/efitpp/browse",
+        "code_version": "a6506130d15ed5831ec8894b4890a5e37b5e1022",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "magnetics/b_field_pol_probe/name",
+              "magnetics/b_field_pol_probe/identifier",
+              "magnetics/b_field_pol_probe/position/r",
+              "magnetics/b_field_pol_probe/position/z",
+              "magnetics/b_field_pol_probe/position/phi",
+              "magnetics/b_field_pol_probe/poloidal_angle",
+              "magnetics/b_field_pol_probe/toroidal_angle",
+              "magnetics/b_field_pol_probe/area",
+              "magnetics/b_field_pol_probe/length",
+              "magnetics/b_field_pol_probe/turns",
+              "magnetics/b_field_pol_probe/field/data",
+              "magnetics/b_field_pol_probe/field/data_error_upper",
+              "magnetics/flux_loop/name",
+              "magnetics/flux_loop/identifier",
+              "magnetics/flux_loop/position/r",
+              "magnetics/flux_loop/position/z",
+              "magnetics/flux_loop/position/phi",
+              "magnetics/flux_loop/flux/data",
+              "magnetics/flux_loop/flux/data_error_upper",
+              "magnetics/ip(1)/data",
+              "magnetics/ip/data_error_upper",
+              "magnetics/diamagnetic_flux/data",
+              "magnetics/diamagnetic_flux/data_error_upper",
+              "pf_passive/loop/name",
+              {
+                "pf_passive/loop/element/geometry/geometry_type": {
+                  "allowed_values": [
+                    2,
+                    3,
+                    5,
+                    6
+                  ]
+                }
+              },
+              "pf_passive/loop/element/turns_with_sign",
+              "pf_passive/loop/current",
+              "pf_passive/loop/current_error_upper",
+              "pf_active/coil/name",
+              "pf_active/coil/identifier",
+              {
+                "pf_active/coil/element/geometry/geometry_type": {
+                  "allowed_values": [
+                    2,
+                    3,
+                    5,
+                    6
+                  ]
+                }
+              },
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/supply/name",
+              "pf_active/supply/identifier",
+              "pf_active/circuit/connections",
+              "pf_active/coil/current/data",
+              "pf_active/coil/current/data_error_upper",
+              "tf/b_field_tor_vacuum_r/data",
+              "wall/description_2d/limiter/unit/outline/r",
+              "wall/description_2d/limiter/unit/outline/z",
+              "equilibrium/time_slice/constraints/pf_current/source",
+              "equilibrium/time_slice/constraints/pf_passive_current/source",
+              "equilibrium/time_slice/constraints/pf_current/weight",
+              "equilibrium/time_slice/constraints/pf_passive_current/weight",
+              "equilibrium/time_slice/constraints/bpol_probe/weight",
+              "equilibrium/time_slice/constraints/flux_loop/weight",
+              "equilibrium/time_slice/constraints/ip/weight",
+              "equilibrium/time_slice/constraints/diamagnetic_flux/weight"
+            ]
+          },
+          {
+            "any_of": [
+              "magnetics/time",
+              {
+                "all_of": [
+                  "magnetics/b_field_pol_probe/field/time",
+                  "magnetics/flux_loop/flux/time",
+                  "magnetics/ip/time",
+                  "magnetics/diamagnetic_flux/time"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              "pf_passive/time",
+              "pf_passive/loop/time"
+            ]
+          },
+          {
+            "any_of": [
+              "pf_active/time",
+              "pf_active/coil/current/time"
+            ]
+          },
+          {
+            "any_of": [
+              "tf/time",
+              "tf/b_field_tor_vacuum_r/time"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "magnetics/b_field_pol_probe/name",
+          "magnetics/b_field_pol_probe/identifier",
+          "magnetics/b_field_pol_probe/position/r",
+          "magnetics/b_field_pol_probe/position/z",
+          "magnetics/b_field_pol_probe/position/phi",
+          "magnetics/b_field_pol_probe/poloidal_angle",
+          "magnetics/b_field_pol_probe/toroidal_angle",
+          "magnetics/b_field_pol_probe/area",
+          "magnetics/b_field_pol_probe/length",
+          "magnetics/b_field_pol_probe/turns",
+          "magnetics/b_field_pol_probe/field/data",
+          "magnetics/b_field_pol_probe/field/data_error_upper",
+          "magnetics/flux_loop/name",
+          "magnetics/flux_loop/identifier",
+          "magnetics/flux_loop/position/r",
+          "magnetics/flux_loop/position/z",
+          "magnetics/flux_loop/position/phi",
+          "magnetics/flux_loop/flux/data",
+          "magnetics/flux_loop/flux/data_error_upper",
+          "magnetics/ip(1)/data",
+          "magnetics/ip/data_error_upper",
+          "magnetics/diamagnetic_flux/data",
+          "magnetics/diamagnetic_flux/data_error_upper",
+          "pf_passive/loop/name",
+          "pf_passive/loop/element/geometry/geometry_type",
+          "pf_passive/loop/element/turns_with_sign",
+          "pf_passive/loop/current",
+          "pf_passive/loop/current_error_upper",
+          "pf_active/coil/name",
+          "pf_active/coil/identifier",
+          "pf_active/coil/element/geometry/geometry_type",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/supply/name",
+          "pf_active/supply/identifier",
+          "pf_active/circuit/connections",
+          "pf_active/coil/current/data",
+          "pf_active/coil/current/data_error_upper",
+          "tf/b_field_tor_vacuum_r/data",
+          "wall/description_2d/limiter/unit/outline/r",
+          "wall/description_2d/limiter/unit/outline/z",
+          "equilibrium/time_slice/constraints/pf_current/source",
+          "equilibrium/time_slice/constraints/pf_passive_current/source",
+          "equilibrium/time_slice/constraints/pf_current/weight",
+          "equilibrium/time_slice/constraints/pf_passive_current/weight",
+          "equilibrium/time_slice/constraints/bpol_probe/weight",
+          "equilibrium/time_slice/constraints/flux_loop/weight",
+          "equilibrium/time_slice/constraints/ip/weight",
+          "equilibrium/time_slice/constraints/diamagnetic_flux/weight",
+          "magnetics/time",
+          "magnetics/b_field_pol_probe/field/time",
+          "magnetics/flux_loop/flux/time",
+          "magnetics/ip/time",
+          "magnetics/diamagnetic_flux/time",
+          "pf_passive/time",
+          "pf_passive/loop/time",
+          "pf_active/time",
+          "pf_active/coil/current/time",
+          "tf/time",
+          "tf/b_field_tor_vacuum_r/time"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "efitpp_output.yaml",
+        "rel_path": "EFIT++/output_interfaces/efitpp_output.yaml",
+        "executable_name": "efit++IMAS.exe",
+        "code_name": "EFIT++",
+        "url": "https://git.iter.org/projects/EQ/repos/efitpp/browse",
+        "code_version": "a6506130d15ed5831ec8894b4890a5e37b5e1022",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_normal",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_95",
+              "equilibrium/time_slice/global_quantities/q_min/value",
+              "equilibrium/time_slice/global_quantities/energy_mhd",
+              "equilibrium/time_slice/boundary/type",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              {
+                "equilibrium/time_slice/boundary/psi_norm": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/boundary/x_point/r",
+              "equilibrium/time_slice/boundary/x_point/z",
+              "equilibrium/time_slice/boundary/strikepoint/r",
+              "equilibrium/time_slice/boundary/strikepoint/z",
+              "equilibrium/time_slice/boundary/active_limiter_point/r",
+              "equilibrium/time_slice/boundary/active_limiter_point/z",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/rho_volume_norm",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/j_tor"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_normal",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_95",
+          "equilibrium/time_slice/global_quantities/q_min/value",
+          "equilibrium/time_slice/global_quantities/energy_mhd",
+          "equilibrium/time_slice/boundary/type",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary/psi_norm",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/boundary/x_point/r",
+          "equilibrium/time_slice/boundary/x_point/z",
+          "equilibrium/time_slice/boundary/strikepoint/r",
+          "equilibrium/time_slice/boundary/strikepoint/z",
+          "equilibrium/time_slice/boundary/active_limiter_point/r",
+          "equilibrium/time_slice/boundary/active_limiter_point/z",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/rho_volume_norm",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/j_tor"
+        ],
+        "invalid_paths": [
+          "equilibrium/time_slice/boundary/strikepoint/r",
+          "equilibrium/time_slice/boundary/strikepoint/z"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "magnetics/b_field_pol_probe/name",
       "magnetics/b_field_pol_probe/identifier",
       "magnetics/b_field_pol_probe/position/r",
@@ -1003,7 +3073,6 @@ const CODES = [
       "magnetics/b_field_pol_probe/turns",
       "magnetics/b_field_pol_probe/field/data",
       "magnetics/b_field_pol_probe/field/data_error_upper",
-      "magnetics/b_field_pol_probe/field/time",
       "magnetics/flux_loop/name",
       "magnetics/flux_loop/identifier",
       "magnetics/flux_loop/position/r",
@@ -1011,42 +3080,48 @@ const CODES = [
       "magnetics/flux_loop/position/phi",
       "magnetics/flux_loop/flux/data",
       "magnetics/flux_loop/flux/data_error_upper",
-      "magnetics/flux_loop/flux/time",
-      "magnetics/ip/data",
+      "magnetics/ip(1)/data",
       "magnetics/ip/data_error_upper",
-      "magnetics/ip/time",
       "magnetics/diamagnetic_flux/data",
       "magnetics/diamagnetic_flux/data_error_upper",
-      "magnetics/diamagnetic_flux/time",
       "pf_passive/loop/name",
-      "pf_passive/loop/element/geometry/*",
+      "pf_passive/loop/element/geometry/geometry_type",
       "pf_passive/loop/element/turns_with_sign",
       "pf_passive/loop/current",
       "pf_passive/loop/current_error_upper",
-      "pf_passive/loop/time",
       "pf_active/coil/name",
       "pf_active/coil/identifier",
-      "pf_active/coil/element/geometry/*",
+      "pf_active/coil/element/geometry/geometry_type",
       "pf_active/coil/element/turns_with_sign",
       "pf_active/supply/name",
       "pf_active/supply/identifier",
       "pf_active/circuit/connections",
       "pf_active/coil/current/data",
       "pf_active/coil/current/data_error_upper",
-      "pf_active/coil/current/time",
       "tf/b_field_tor_vacuum_r/data",
-      "tf/b_field_tor_vacuum_r/time",
       "wall/description_2d/limiter/unit/outline/r",
       "wall/description_2d/limiter/unit/outline/z",
       "equilibrium/time_slice/constraints/pf_current/source",
       "equilibrium/time_slice/constraints/pf_passive_current/source",
       "equilibrium/time_slice/constraints/pf_current/weight",
       "equilibrium/time_slice/constraints/pf_passive_current/weight",
+      "equilibrium/time_slice/constraints/bpol_probe/weight",
       "equilibrium/time_slice/constraints/flux_loop/weight",
       "equilibrium/time_slice/constraints/ip/weight",
-      "equilibrium/time_slice/constraints/diamagnetic_flux/weight"
+      "equilibrium/time_slice/constraints/diamagnetic_flux/weight",
+      "magnetics/time",
+      "magnetics/b_field_pol_probe/field/time",
+      "magnetics/flux_loop/flux/time",
+      "magnetics/ip/time",
+      "magnetics/diamagnetic_flux/time",
+      "pf_passive/time",
+      "pf_passive/loop/time",
+      "pf_active/time",
+      "pf_active/coil/current/time",
+      "tf/time",
+      "tf/b_field_tor_vacuum_r/time"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/time_slice/global_quantities/beta_pol",
       "equilibrium/time_slice/global_quantities/beta_tor",
@@ -1077,8 +3152,8 @@ const CODES = [
       "equilibrium/time_slice/boundary/triangularity_lower",
       "equilibrium/time_slice/boundary/x_point/r",
       "equilibrium/time_slice/boundary/x_point/z",
-      "equilibrium/time_slice/boundary/strike_point/r",
-      "equilibrium/time_slice/boundary/strike_point/z",
+      "equilibrium/time_slice/boundary/strikepoint/r",
+      "equilibrium/time_slice/boundary/strikepoint/z",
       "equilibrium/time_slice/boundary/active_limiter_point/r",
       "equilibrium/time_slice/boundary/active_limiter_point/z",
       "equilibrium/time_slice/profiles_1d/psi",
@@ -1101,25 +3176,298 @@ const CODES = [
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/profiles_2d/psi",
       "equilibrium/time_slice/profiles_2d/j_tor"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "FOPLA",
-    "name": "FOPLA",
+    "code_name": "FOPLA",
     "url": "https://git.iter.org/projects/HEAT/repos/fopla/browse",
-    "version": "feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)",
-    "data_dictionary_version": "3.42",
-    "interface_source_files": [
-      "src/IDS/FoPla_icrh_imas.f (equilibrium, core_profiles, ic_antennas. waves input, core_sources output)",
-      "src/IDS/read_nbiparam_imas*.f90 (nbi input)",
-      "src/IDS/read_distsource_imas*.f90 (distribution_sources input)",
-      "src/IDS/read_distribution_imas*.f90 (distributions input)",
-      "src/IDS/write_ids_distrib.f90 (output)"
+    "code_version": "feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)",
+    "dd_version": "3.42.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "fopla_input.yaml",
+        "rel_path": "FOPLA/input_interfaces/fopla_input.yaml",
+        "executable_name": null,
+        "code_name": "FOPLA",
+        "url": "https://git.iter.org/projects/HEAT/repos/fopla/browse",
+        "code_version": "feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/multiple_states_flag",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "ic_antennas/antenna(1)/frequency",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_phi(1)",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/profiles_1d/k_perpendicular",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+              "nbi/unit/power_launched",
+              "nbi/unit/energy",
+              "distribution_sources/source/process/type",
+              "distribution_sources/source/global_quantities/particles",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/profiles_1d/profiles_1d/particles",
+              "distribution_sources/source/profiles_1d/profiles_1d/energy",
+              "distribution_sources/source/global_quantities/power",
+              "distributions/distribution/process(1)/type",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/species/ion/element/z_n",
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "core_sources/source/profiles_1d/grid/rho_tor",
+              "core_sources/source/profiles_1d/grid/volume",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/ion/particles"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/ion/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/multiple_states_flag",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "ic_antennas/antenna(1)/frequency",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_phi(1)",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/profiles_1d/k_perpendicular",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+          "nbi/unit/power_launched",
+          "nbi/unit/energy",
+          "distribution_sources/source/process/type",
+          "distribution_sources/source/global_quantities/particles",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/profiles_1d/profiles_1d/particles",
+          "distribution_sources/source/profiles_1d/profiles_1d/energy",
+          "distribution_sources/source/global_quantities/power",
+          "distributions/distribution/process(1)/type",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "core_sources/source/profiles_1d/grid/rho_tor",
+          "core_sources/source/profiles_1d/grid/volume",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/ion/particles",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/ion/density"
+        ],
+        "invalid_paths": [
+          "distribution_sources/source/profiles_1d/profiles_1d/energy",
+          "distribution_sources/source/profiles_1d/profiles_1d/particles"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "fopla_output.yaml",
+        "rel_path": "FOPLA/output_interfaces/fopla_output.yaml",
+        "executable_name": null,
+        "code_name": "FOPLA",
+        "url": "https://git.iter.org/projects/HEAT/repos/fopla/browse",
+        "code_version": "feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distributions/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/wave",
+              "distributions/distribution/process/type",
+              "distributions/distribution/species/type",
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/species/ion/element/z_n",
+              "distributions/distribution/species/ion/z_ion",
+              "distributions/distribution/species/ion/label",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+              "distributions/distribution/profiles_1d/grid/volume",
+              "distributions/distribution/profiles_1d/density",
+              "distributions/distribution/profiles_1d/pressure",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_fast",
+              "distributions/distribution/profiles_1d/collisions/ion",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/power_fast",
+              "distributions/distribution/global_quantities/collisions/ion",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/power_fast",
+              "distributions/distribution/global_quantities/source/energy",
+              "distributions/distribution/global_quantities/particles_n",
+              "distributions/distribution/global_quantities/energy",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/global_quantities/source/power",
+              {
+                "distributions/distribution/global_quantities/source/identifier/wave_index": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              "distributions/distribution/global_quantities/source/identifier/type",
+              {
+                "distributions/distribution/profiles_1d/source/identifier/wave_index": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/source/identifier/type",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion",
+              "core_sources/source",
+              "core_sources/source/global_quantities/electrons/particles",
+              "core_sources/source/global_quantities/electrons/power",
+              "core_sources/source/global_quantities/power",
+              "core_sources/source/global_quantities/total_ion_particles",
+              "core_sources/source/global_quantities/total_ion_power",
+              "core_sources/source/identifier",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/grid/rho_tor",
+              "core_sources/source/profiles_1d/grid/rho_tor_norm",
+              "core_sources/source/profiles_1d/grid/volume",
+              "core_sources/source/profiles_1d/ion/energy",
+              "core_sources/source/profiles_1d/total_ion_energy"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distributions/ids_properties/homogeneous_time",
+          "distributions/distribution/wave",
+          "distributions/distribution/process/type",
+          "distributions/distribution/species/type",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/species/ion/z_ion",
+          "distributions/distribution/species/ion/label",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+          "distributions/distribution/profiles_1d/grid/volume",
+          "distributions/distribution/profiles_1d/density",
+          "distributions/distribution/profiles_1d/pressure",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_fast",
+          "distributions/distribution/profiles_1d/collisions/ion",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/power_fast",
+          "distributions/distribution/global_quantities/collisions/ion",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/power_fast",
+          "distributions/distribution/global_quantities/source/energy",
+          "distributions/distribution/global_quantities/particles_n",
+          "distributions/distribution/global_quantities/energy",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/global_quantities/source/power",
+          "distributions/distribution/global_quantities/source/identifier/wave_index",
+          "distributions/distribution/global_quantities/source/identifier/type",
+          "distributions/distribution/profiles_1d/source/identifier/wave_index",
+          "distributions/distribution/profiles_1d/source/identifier/type",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion",
+          "core_sources/source",
+          "core_sources/source/global_quantities/electrons/particles",
+          "core_sources/source/global_quantities/electrons/power",
+          "core_sources/source/global_quantities/power",
+          "core_sources/source/global_quantities/total_ion_particles",
+          "core_sources/source/global_quantities/total_ion_power",
+          "core_sources/source/identifier",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/grid/rho_tor",
+          "core_sources/source/profiles_1d/grid/rho_tor_norm",
+          "core_sources/source/profiles_1d/grid/volume",
+          "core_sources/source/profiles_1d/ion/energy",
+          "core_sources/source/profiles_1d/total_ion_energy"
+        ],
+        "invalid_paths": [
+          "distributions/distribution/global_quantities/source/energy",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/time_slice/boundary/geometric_axis/r",
       "equilibrium/time_slice/boundary/minor_radius",
@@ -1135,13 +3483,11 @@ const CODES = [
       "core_profiles/profiles_1d/ion/multiple_states_flag",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/ion/density_thermal",
-      "core_profiles/profiles_1d/ion/density",
       "core_profiles/profiles_1d/ion/temperature",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
-      "ic_antennas/antenna/frequency",
+      "ic_antennas/antenna(1)/frequency",
       "waves/coherent_wave/global_quantities/frequency",
-      "waves/coherent_wave/global_quantities/n_phi",
+      "waves/coherent_wave/global_quantities/n_phi(1)",
       "waves/coherent_wave/profiles_1d/grid/rho_tor",
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
       "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
@@ -1162,7 +3508,7 @@ const CODES = [
       "distribution_sources/source/profiles_1d/profiles_1d/particles",
       "distribution_sources/source/profiles_1d/profiles_1d/energy",
       "distribution_sources/source/global_quantities/power",
-      "distributions/distribution/process/type",
+      "distributions/distribution/process(1)/type",
       "distributions/distribution/global_quantities/particles_fast_n",
       "distributions/distribution/species/ion/element/z_n",
       "distributions/distribution/species/ion/element/a",
@@ -1176,9 +3522,11 @@ const CODES = [
       "core_sources/source/profiles_1d/grid/volume",
       "core_sources/source/profiles_1d/electrons/energy",
       "core_sources/source/profiles_1d/total_ion_energy",
-      "core_sources/source/profiles_1d/ion/particles"
+      "core_sources/source/profiles_1d/ion/particles",
+      "core_profiles/profiles_1d/ion/density_thermal",
+      "core_profiles/profiles_1d/ion/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distributions/ids_properties/homogeneous_time",
       "distributions/distribution/wave",
       "distributions/distribution/process/type",
@@ -1227,27 +3575,110 @@ const CODES = [
       "core_sources/source/profiles_1d/grid/volume",
       "core_sources/source/profiles_1d/ion/energy",
       "core_sources/source/profiles_1d/total_ion_energy"
-    ],
-    "invalid_paths": [
-      "distribution_sources/source/profiles_1d/profiles_1d/energy",
-      "distribution_sources/source/profiles_1d/profiles_1d/particles",
-      "distributions/distribution/global_quantities/source/energy",
-      "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "FPSIM",
-    "name": "FPSIM",
+    "code_name": "FPSIM",
     "url": "https://git.iter.org/projects/HEAT/repos/fpsim/browse",
-    "version": "develop (8464a2903541cd1dc758573fe8e35967e351ba48)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "tools/iccoup/ids_to_internal.f90 (equilibrium, ic_antennas input)",
-      "tools/iccoup/ids_coupling_to_waves.f90 (waves output)"
+    "code_version": "develop (8464a2903541cd1dc758573fe8e35967e351ba48)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "fpsim_input.yaml",
+        "rel_path": "FPSIM/input_interfaces/fpsim_input.yaml",
+        "executable_name": null,
+        "code_name": "FPSIM",
+        "url": "https://git.iter.org/projects/HEAT/repos/fpsim/browse",
+        "code_version": "develop (8464a2903541cd1dc758573fe8e35967e351ba48)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "ic_antennas/antenna/name",
+              "ic_antennas/antenna/frequency",
+              "ic_antennas/antenna/power_launched",
+              "ic_antennas/antenna/module/strap/outline/phi",
+              "ic_antennas/antenna/module/strap/outline/r",
+              "ic_antennas/antenna/module/strap/phase",
+              "ic_antennas/antenna/module/strap/width_tor"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "ic_antennas/antenna/name",
+          "ic_antennas/antenna/frequency",
+          "ic_antennas/antenna/power_launched",
+          "ic_antennas/antenna/module/strap/outline/phi",
+          "ic_antennas/antenna/module/strap/outline/r",
+          "ic_antennas/antenna/module/strap/phase",
+          "ic_antennas/antenna/module/strap/width_tor"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Input IDSs must use the same homogeneous time base",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "fpsim_output.yaml",
+        "rel_path": "FPSIM/output_interfaces/fpsim_output.yaml",
+        "executable_name": null,
+        "code_name": "FPSIM",
+        "url": "https://git.iter.org/projects/HEAT/repos/fpsim/browse",
+        "code_version": "develop (8464a2903541cd1dc758573fe8e35967e351ba48)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              "waves/coherent_wave/identifier/antenna_name",
+              {
+                "waves/coherent_wave/identifier/index_in_antenna": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/n_tor",
+              "waves/coherent_wave/global_quantities/power_n_tor"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/power_n_tor"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_1d/r_outboard",
       "ic_antennas/antenna/name",
       "ic_antennas/antenna/frequency",
@@ -1257,7 +3688,7 @@ const CODES = [
       "ic_antennas/antenna/module/strap/phase",
       "ic_antennas/antenna/module/strap/width_tor"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/coherent_wave/identifier/type",
       "waves/coherent_wave/identifier/antenna_name",
@@ -1266,23 +3697,172 @@ const CODES = [
       "waves/coherent_wave/global_quantities/power",
       "waves/coherent_wave/global_quantities/n_tor",
       "waves/coherent_wave/global_quantities/power_n_tor"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "GENRAY",
-    "name": "GENRAY",
+    "code_name": "GENRAY",
     "url": "https://git.iter.org/projects/HEAT/repos/genray/browse",
-    "version": "develop (98fdcff5cb053e22b776e9d1be5b83439b209b0a)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "equilib.f (equilibrium input)",
-      "read_write_genray_input.f (core_profiles, ec_launchers input)",
-      "write2imas.f (waves output)"
+    "code_version": "develop (98fdcff5cb053e22b776e9d1be5b83439b209b0a)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "genray_input.yaml",
+        "rel_path": "GENRAY/input_interfaces/genray_input.yaml",
+        "executable_name": null,
+        "code_name": "GENRAY",
+        "url": "https://git.iter.org/projects/HEAT/repos/genray/browse",
+        "code_version": "develop (98fdcff5cb053e22b776e9d1be5b83439b209b0a)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/zeff",
+              "ec_launchers/beam/frequency",
+              "ec_launchers/beam(1)/mode",
+              "ec_launchers/beam/power_launched",
+              "ec_launchers/beam/launching_position/z",
+              "ec_launchers/beam/launching_position/r",
+              "ec_launchers/beam/launching_position/phi",
+              "ec_launchers/beam/steering_angle_pol",
+              "ec_launchers/beam/steering_angle_tor",
+              "ec_launchers/beam/spot/size"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/zeff",
+          "ec_launchers/beam/frequency",
+          "ec_launchers/beam(1)/mode",
+          "ec_launchers/beam/power_launched",
+          "ec_launchers/beam/launching_position/z",
+          "ec_launchers/beam/launching_position/r",
+          "ec_launchers/beam/launching_position/phi",
+          "ec_launchers/beam/steering_angle_pol",
+          "ec_launchers/beam/steering_angle_tor",
+          "ec_launchers/beam/spot/size"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "First time slice only",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "genray_output.yaml",
+        "rel_path": "GENRAY/output_interfaces/genray_output.yaml",
+        "executable_name": null,
+        "code_name": "GENRAY",
+        "url": "https://git.iter.org/projects/HEAT/repos/genray/browse",
+        "code_version": "develop (98fdcff5cb053e22b776e9d1be5b83439b209b0a)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/beam_tracing/beam/length",
+              "waves/coherent_wave/beam_tracing/beam/position/r",
+              "waves/coherent_wave/beam_tracing/beam/position/phi",
+              "waves/coherent_wave/beam_tracing/beam/position/z",
+              "waves/coherent_wave/beam_tracing/beam/position/theta",
+              "waves/coherent_wave/beam_tracing/beam/position/psi",
+              "waves/coherent_wave/beam_tracing/beam/electrons/power",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/k_r",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/k_z",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/k_tor",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/current_tor",
+              "waves/coherent_wave/global_quantities/power_initial",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/current_parallel_density",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/coherent_wave/beam_tracing/beam/length",
+          "waves/coherent_wave/beam_tracing/beam/position/r",
+          "waves/coherent_wave/beam_tracing/beam/position/phi",
+          "waves/coherent_wave/beam_tracing/beam/position/z",
+          "waves/coherent_wave/beam_tracing/beam/position/theta",
+          "waves/coherent_wave/beam_tracing/beam/position/psi",
+          "waves/coherent_wave/beam_tracing/beam/electrons/power",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/k_r",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/k_z",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/k_tor",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/current_tor",
+          "waves/coherent_wave/global_quantities/power_initial",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/current_parallel_density",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal"
+        ],
+        "invalid_paths": [
+          "waves/coherent_wave/global_quantities/power_initial"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/boundary/geometric_axis/r",
@@ -1307,7 +3887,7 @@ const CODES = [
       "core_profiles/profiles_1d/electrons/temperature",
       "core_profiles/profiles_1d/zeff",
       "ec_launchers/beam/frequency",
-      "ec_launchers/beam/mode",
+      "ec_launchers/beam(1)/mode",
       "ec_launchers/beam/power_launched",
       "ec_launchers/beam/launching_position/z",
       "ec_launchers/beam/launching_position/r",
@@ -1316,7 +3896,7 @@ const CODES = [
       "ec_launchers/beam/steering_angle_tor",
       "ec_launchers/beam/spot/size"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/coherent_wave/beam_tracing/beam/length",
       "waves/coherent_wave/beam_tracing/beam/position/r",
@@ -1337,23 +3917,234 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/current_parallel_density",
       "waves/coherent_wave/profiles_1d/power_density",
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal"
-    ],
-    "invalid_paths": [
-      "waves/coherent_wave/global_quantities/power_initial"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "GRAY",
-    "name": "GRAY",
+    "code_name": "GRAY",
     "url": "https://git.iter.org/projects/HEAT/repos/gray/browse",
-    "version": "develop (3ad7b290c578898f558eec48c1af6e52c8d8a60d)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src/src-ids/gray_itm.f90"
+    "code_version": "develop (3ad7b290c578898f558eec48c1af6e52c8d8a60d)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "gray_input.yaml",
+        "rel_path": "GRAY/input_interfaces/gray_input.yaml",
+        "executable_name": null,
+        "code_name": "GRAY",
+        "url": "https://git.iter.org/projects/HEAT/repos/gray/browse",
+        "code_version": "develop (3ad7b290c578898f558eec48c1af6e52c8d8a60d)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_2d/grid_type",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/zeff",
+              "ec_launchers/beam/power_launched",
+              "ec_launchers/beam/mode",
+              "ec_launchers/beam/frequency",
+              "ec_launchers/beam/steering_angle_tor",
+              "ec_launchers/beam/steering_angle_pol",
+              "ec_launchers/beam/launching_position/r",
+              "ec_launchers/beam/launching_position/phi",
+              "ec_launchers/beam/launching_position/z",
+              "ec_launchers/beam/spot/angle",
+              "ec_launchers/beam/spot/size",
+              "ec_launchers/beam/phase/curvature",
+              "ec_launchers/beam/phase/angle"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/zeff",
+          "ec_launchers/beam/power_launched",
+          "ec_launchers/beam/mode",
+          "ec_launchers/beam/frequency",
+          "ec_launchers/beam/steering_angle_tor",
+          "ec_launchers/beam/steering_angle_pol",
+          "ec_launchers/beam/launching_position/r",
+          "ec_launchers/beam/launching_position/phi",
+          "ec_launchers/beam/launching_position/z",
+          "ec_launchers/beam/spot/angle",
+          "ec_launchers/beam/spot/size",
+          "ec_launchers/beam/phase/curvature",
+          "ec_launchers/beam/phase/angle"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Input data only reads the data of the first time slice in each IDS",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "gray_output.yaml",
+        "rel_path": "GRAY/output_interfaces/gray_output.yaml",
+        "executable_name": null,
+        "code_name": "GRAY",
+        "url": "https://git.iter.org/projects/HEAT/repos/gray/browse",
+        "code_version": "develop (3ad7b290c578898f558eec48c1af6e52c8d8a60d)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/vacuum_toroidal_field/b0",
+              "waves/coherent_wave/identifier/antenna_name",
+              "waves/coherent_wave/identifier/type",
+              "waves/coherent_wave/identifier/index_in_antenna",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              {
+                "waves/coherent_wave/global_quantities/electrons/distribution_assumption": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/current_tor",
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/profiles_1d/grid/psi",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/power_inside",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/current_parallel_density",
+              "waves/coherent_wave/profiles_1d/current_tor_inside",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/grid/area",
+              "waves/coherent_wave/profiles_1d/grid/volume",
+              "waves/coherent_wave/beam_tracing/beam/position/r",
+              "waves/coherent_wave/beam_tracing/beam/position/z",
+              "waves/coherent_wave/beam_tracing/beam/position/phi",
+              "waves/coherent_wave/beam_tracing/beam/position/psi",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/k_r",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/k_z",
+              "waves/coherent_wave/beam_tracing/beam/electrons/power",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
+              "waves/coherent_wave/beam_tracing/beam/wave_vector/n_tor",
+              {
+                "waves/coherent_wave/beam_tracing/beam/wave_vector/varying_n_tor": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/beam_tracing/beam/length",
+              "waves/coherent_wave/beam_tracing/beam/power_initial",
+              "waves/coherent_wave/beam_tracing/beam/e_field/plus/real",
+              "waves/coherent_wave/beam_tracing/beam/e_field/minus/real",
+              "waves/coherent_wave/beam_tracing/beam/e_field/parallel/real",
+              "waves/coherent_wave/beam_tracing/beam/power_flow_norm/perpendicular",
+              "waves/coherent_wave/beam_tracing/beam/power_flow_norm/parallel"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/vacuum_toroidal_field/b0",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/electrons/distribution_assumption",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/current_tor",
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/profiles_1d/grid/psi",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/power_inside",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/current_parallel_density",
+          "waves/coherent_wave/profiles_1d/current_tor_inside",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/grid/area",
+          "waves/coherent_wave/profiles_1d/grid/volume",
+          "waves/coherent_wave/beam_tracing/beam/position/r",
+          "waves/coherent_wave/beam_tracing/beam/position/z",
+          "waves/coherent_wave/beam_tracing/beam/position/phi",
+          "waves/coherent_wave/beam_tracing/beam/position/psi",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/k_r",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/k_z",
+          "waves/coherent_wave/beam_tracing/beam/electrons/power",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/n_tor",
+          "waves/coherent_wave/beam_tracing/beam/wave_vector/varying_n_tor",
+          "waves/coherent_wave/beam_tracing/beam/length",
+          "waves/coherent_wave/beam_tracing/beam/power_initial",
+          "waves/coherent_wave/beam_tracing/beam/e_field/plus/real",
+          "waves/coherent_wave/beam_tracing/beam/e_field/minus/real",
+          "waves/coherent_wave/beam_tracing/beam/e_field/parallel/real",
+          "waves/coherent_wave/beam_tracing/beam/power_flow_norm/perpendicular",
+          "waves/coherent_wave/beam_tracing/beam/power_flow_norm/parallel"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_2d/grid_type",
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
@@ -1390,7 +4181,7 @@ const CODES = [
       "ec_launchers/beam/phase/curvature",
       "ec_launchers/beam/phase/angle"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/vacuum_toroidal_field/b0",
       "waves/coherent_wave/identifier/antenna_name",
@@ -1431,21 +4222,110 @@ const CODES = [
       "waves/coherent_wave/beam_tracing/beam/e_field/parallel/real",
       "waves/coherent_wave/beam_tracing/beam/power_flow_norm/perpendicular",
       "waves/coherent_wave/beam_tracing/beam/power_flow_norm/parallel"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "GRAYSCALE",
-    "name": "GRAYSCALE",
+    "code_name": "GRAYSCALE",
     "url": "https://git.iter.org/projects/HEAT/repos/grayscale/browse",
-    "version": "develop (89b416c9819b54156c2a92624b0f6424e06f7eec)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "grayscale.f90"
+    "code_version": "develop (89b416c9819b54156c2a92624b0f6424e06f7eec)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "grayscale_input.yaml",
+        "rel_path": "GRAYSCALE/input_interfaces/grayscale_input.yaml",
+        "executable_name": null,
+        "code_name": "GRAYSCALE",
+        "url": "https://git.iter.org/projects/HEAT/repos/grayscale/browse",
+        "code_version": "develop (89b416c9819b54156c2a92624b0f6424e06f7eec)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/volume",
+              "core_profiles/profiles_1d/grid/area",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/volume",
+          "core_profiles/profiles_1d/grid/area",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Input data only reads the data of the first time slice in each IDS",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "grayscale_output.yaml",
+        "rel_path": "GRAYSCALE/output_interfaces/grayscale_output.yaml",
+        "executable_name": null,
+        "code_name": "GRAYSCALE",
+        "url": "https://git.iter.org/projects/HEAT/repos/grayscale/browse",
+        "code_version": "develop (89b416c9819b54156c2a92624b0f6424e06f7eec)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/identifier/antenna_name",
+              "waves/coherent_wave/identifier/type",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/electrons/power_fast",
+              "waves/coherent_wave/global_quantities/current_tor",
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_fast",
+              "waves/coherent_wave/profiles_1d/current_parallel_density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/electrons/power_fast",
+          "waves/coherent_wave/global_quantities/current_tor",
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_fast",
+          "waves/coherent_wave/profiles_1d/current_parallel_density"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "core_profiles/profiles_1d/grid/rho_tor_norm",
       "core_profiles/profiles_1d/grid/rho_tor",
       "core_profiles/profiles_1d/grid/volume",
@@ -1453,7 +4333,7 @@ const CODES = [
       "core_profiles/profiles_1d/electrons/temperature",
       "core_profiles/profiles_1d/electrons/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/coherent_wave/identifier/antenna_name",
       "waves/coherent_wave/identifier/type",
@@ -1467,27 +4347,202 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
       "waves/coherent_wave/profiles_1d/electrons/power_density_fast",
       "waves/coherent_wave/profiles_1d/current_parallel_density"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "HAGIS",
-    "name": "HAGIS",
+    "code_name": "HAGIS",
     "url": "https://git.iter.org/projects/STAB/repos/hagis/browse",
-    "version": "23.07",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src/hagis1/readin.F90 (equilibrium input)",
-      "src/hagis1/readev.F90 (mhd_linear input)",
-      "src/hagis1/writt.F90 (equilibrium output)",
-      "src/hagis1/comalp.F90 (mhd_linear output)",
-      "src/hagis2/readeq.F90 (equilibrium input)",
-      "src/hagis2/readev.F90 (mhd_linear input)",
-      "src/hagis2/sub_ids_out.F90 (distributions and mhd_linear output)"
+    "code_version": "23.07",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "hagis_input.yaml",
+        "rel_path": "HAGIS/input_interfaces/hagis_input.yaml",
+        "executable_name": null,
+        "code_name": "HAGIS",
+        "url": "https://git.iter.org/projects/STAB/repos/hagis/browse",
+        "code_version": "23.07",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/mass_density",
+              "equilibrium/time_slice/profiles_2d/grid_type",
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real",
+              "mhd_linear/time_slice/toroidal_mode/n_tor",
+              "mhd_linear/time_slice/toroidal_mode/frequency",
+              "mhd_linear/time_slice/toroidal_mode/growth_rate",
+              "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+              "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary",
+              {
+                "equilibrium/ids_properties/provider": {
+                  "allowed_values": [
+                    "HAGIS1"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/mass_density",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real",
+          "mhd_linear/time_slice/toroidal_mode/n_tor",
+          "mhd_linear/time_slice/toroidal_mode/frequency",
+          "mhd_linear/time_slice/toroidal_mode/growth_rate",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary",
+          "equilibrium/ids_properties/provider"
+        ],
+        "invalid_paths": [
+          "mhd_linear/time_slice/toroidal_mode/growth_rate"
+        ],
+        "structural_errors": [
+          "'code_version' must be a string, got float"
+        ]
+      }
     ],
-    "notes": "HAGIS1 and HAGIS2 have different source trees and expect different data. Both are documented on this sheet.",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "hagis_output.yaml",
+        "rel_path": "HAGIS/output_interfaces/hagis_output.yaml",
+        "executable_name": null,
+        "code_name": "HAGIS",
+        "url": "https://git.iter.org/projects/STAB/repos/hagis/browse",
+        "code_version": "23.07",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/boundary/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm6",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_2d(1:4)/phi",
+              "equilibrium/time_slice/profiles_2d/theta",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              {
+                "equilibrium/time_slice/coordinate_system/grid_type": {
+                  "allowed_values": [
+                    -21
+                  ]
+                }
+              },
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/tensor_covariant",
+              {
+                "mhd_linear/time_slice/toroidal_mode/plasma/grid_type": {
+                  "allowed_values": [
+                    24
+                  ]
+                }
+              },
+              "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary",
+              "mhd_linear/time_slice/toroidal_mode/amplitude_multiplier",
+              "distributions/distribution/markers/coordinate_identifier",
+              "distributions/distribution/markers/positions",
+              "distributions/distribution/markers/weights"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/boundary/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm6",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_2d(1:4)/phi",
+          "equilibrium/time_slice/profiles_2d/theta",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/tensor_covariant",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid_type",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary",
+          "mhd_linear/time_slice/toroidal_mode/amplitude_multiplier",
+          "distributions/distribution/markers/coordinate_identifier",
+          "distributions/distribution/markers/positions",
+          "distributions/distribution/markers/weights"
+        ],
+        "invalid_paths": [],
+        "structural_errors": [
+          "'code_version' must be a string, got float"
+        ]
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/time_slice/global_quantities/magnetic_axis/r",
       "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
@@ -1517,7 +4572,7 @@ const CODES = [
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary",
       "equilibrium/ids_properties/provider"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/time_slice/boundary/psi",
       "equilibrium/time_slice/profiles_1d/phi",
       "equilibrium/time_slice/profiles_1d/f",
@@ -1531,7 +4586,7 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/gm6",
       "equilibrium/time_slice/profiles_2d/r",
       "equilibrium/time_slice/profiles_2d/z",
-      "equilibrium/time_slice/profiles_2d/phi",
+      "equilibrium/time_slice/profiles_2d(1:4)/phi",
       "equilibrium/time_slice/profiles_2d/theta",
       "equilibrium/time_slice/profiles_2d/b_field_r",
       "equilibrium/time_slice/profiles_2d/b_field_z",
@@ -1549,24 +4604,242 @@ const CODES = [
       "distributions/distribution/markers/coordinate_identifier",
       "distributions/distribution/markers/positions",
       "distributions/distribution/markers/weights"
-    ],
-    "invalid_paths": [
-      "mhd_linear/time_slice/toroidal_mode/growth_rate"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "HELENA",
-    "name": "HELENA",
+    "code_name": "HELENA",
     "url": "https://git.iter.org/projects/EQ/repos/helena/browse",
-    "version": "develop (ded52e77f3bfd9d57804bee519e60d314f163f51)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src/ids/ids_to_helana.f90 (input)",
-      "src/ids/helena_to_ids.f90 (output)"
+    "code_version": "develop (ded52e77f3bfd9d57804bee519e60d314f163f51)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "helena_input.yaml",
+        "rel_path": "HELENA/input_interfaces/helena_input.yaml",
+        "executable_name": "helena",
+        "code_name": "HELENA",
+        "url": "https://git.iter.org/projects/EQ/repos/helena/browse",
+        "code_version": "develop (ded52e77f3bfd9d57804bee519e60d314f163f51)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_2d/grid_type/index",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/q",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type/index": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/psi"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_2d/grid_type/index",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_2d/grid_type/index",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/psi"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "helena_output.yaml",
+        "rel_path": "HELENA/output_interfaces/helena_output.yaml",
+        "executable_name": "helena",
+        "code_name": "HELENA",
+        "url": "https://git.iter.org/projects/EQ/repos/helena/browse",
+        "code_version": "develop (ded52e77f3bfd9d57804bee519e60d314f163f51)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "equilibrium/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_normal",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_tor",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_min/value",
+              "equilibrium/time_slice/global_quantities/w_mhd",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/lcfs/r",
+              "equilibrium/time_slice/boundary/lcfs/z",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/darea_dpsi",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type": {
+                  "allowed_values": [
+                    21
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/theta",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              {
+                "equilibrium/time_slice/coordinate_system/grid_type": {
+                  "allowed_values": [
+                    21
+                  ]
+                }
+              },
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/coordinate_system/jacobian",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/ids_properties/homogeneous_time",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_normal",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_tor",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_min/value",
+          "equilibrium/time_slice/global_quantities/w_mhd",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/lcfs/r",
+          "equilibrium/time_slice/boundary/lcfs/z",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/darea_dpsi",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/theta",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/coordinate_system/jacobian",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_2d/grid_type/index",
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/vacuum_toroidal_field/r0",
@@ -1585,11 +4858,12 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
       "equilibrium/time_slice/profiles_1d/f_df_dpsi",
       "equilibrium/time_slice/profiles_1d/q",
+      "equilibrium/time_slice/profiles_2d/grid_type/index",
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/profiles_2d/psi"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/ids_properties/homogeneous_time",
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/time_slice/global_quantities/beta_pol",
@@ -1647,25 +4921,786 @@ const CODES = [
       "equilibrium/time_slice/coordinate_system/z",
       "equilibrium/time_slice/coordinate_system/jacobian",
       "equilibrium/time_slice/coordinate_system/tensor_contravariant"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "JETTO",
-    "name": "JETTO",
+    "code_name": "JETTO",
     "url": "https://git.iter.org/projects/SCEN/repos/jetto/browse",
-    "version": "33.0.2",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "imas_interface/jetto_imas_*.f90"
+    "code_version": "33.0.2",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "jetto_input.yaml",
+        "rel_path": "JETTO/input_interfaces/jetto_input.yaml",
+        "executable_name": null,
+        "code_name": "JETTO",
+        "url": "https://git.iter.org/projects/SCEN/repos/jetto/browse",
+        "code_version": "33.0.2",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/q",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/t_i_average",
+              "core_profiles/profiles_1d/rotation_frequency_tor_sonic",
+              "core_profiles/profiles_1d/zeff",
+              "core_transport/model/profiles_1d/grid_d/rho_tor_norm",
+              "core_sources/source/identifier",
+              "core_sources/source/profiles_1d/grid/rho_tor_norm",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/j_parallel",
+              "core_sources/source/profiles_1d/ion/element/atoms_n",
+              "core_sources/source/profiles_1d/ion/element/z_n",
+              "core_sources/source/profiles_1d/ion/particles",
+              "nbi/unit/beamlets_group/tangency_radius",
+              "nbi/unit/beamlets_group/position/r",
+              "nbi/unit/beamlets_group/angle",
+              "nbi/unit/beamlets_group/position/z",
+              "nbi/unit/beamlets_group/position/phi",
+              "nbi/unit/beamlets_group/width_horizontal",
+              "nbi/unit/beamlets_group/width_vertical",
+              "nbi/unit/beamlets_group/divergence_component/particles_fraction",
+              "nbi/unit/beamlets_group/divergence_component/horizontal",
+              "nbi/unit/beamlets_group/divergence_component/vertical",
+              "nbi/unit/species/a",
+              "nbi/unit/species/z_n",
+              "nbi/unit/energy",
+              "nbi/unit/beam_power_fraction",
+              "pellets/time_slice/pellet(1)/path_geometry/first_point/r",
+              "pellets/time_slice/pellet/path_geometry/first_point/z",
+              "pellets/time_slice/pellet/path_geometry/first_point/phi",
+              "pellets/time_slice/pellet/path_geometry/second_point/r",
+              "pellets/time_slice/pellet/path_geometry/second_point/z",
+              "pellets/time_slice/pellet/path_geometry/second_point/phi",
+              "pellets/time_slice/pellet/species/fraction",
+              "pellets/time_slice/pellet/species/a",
+              "pellets/time_slice/pellet/species/z_n",
+              "pellets/time_slice/pellet/shape/size",
+              "pellets/time_slice/pellet/velocity_initial",
+              "pulse_schedule/nbi/unit/power/reference",
+              "pulse_schedule/ec/launcher/power/reference",
+              "pulse_schedule/ec/launcher/steering_angle_pol/reference",
+              "pulse_schedule/ec/launcher/steering_angle_tor/reference",
+              "pulse_schedule/lh/antenna(1)/power/reference",
+              "pulse_schedule/ic/antenna/power/reference",
+              "pulse_schedule/tf/b_field_tor_vacuum_r/reference",
+              "pulse_schedule/flux_control/i_plasma/reference",
+              "pulse_schedule/density_control/n_e_line/reference",
+              "pulse_schedule/pf_active/coil/current/reference",
+              "controllers/linear_controller/output_names",
+              "controllers/linear_controller/outputs/data",
+              "summary/global_quantities/ip",
+              "workflow/time_loop/workflow_cycle/component",
+              "workflow/time_loop/component/name",
+              "workflow/time_loop/component/execution_mode",
+              "workflow/time_loop/component/control_integer(1:4)",
+              "workflow/time_loop/component/control_float(1)",
+              "workflow/time_loop/component/time_interval",
+              "workflow/time",
+              "workflow/time_loop/time_end",
+              "transport_solver_numerics/boundary_conditions_1d/energy_ion_total",
+              "transport_solver_numerics/boundary_conditions_1d/electrons/energy",
+              "transport_solver_numerics/boundary_conditions_1d/ion/state/particles"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/electrons/density_thermal",
+              "core_profiles/profiles_1d/electrons/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/q",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/profiles_1d/rotation_frequency_tor_sonic",
+          "core_profiles/profiles_1d/zeff",
+          "core_transport/model/profiles_1d/grid_d/rho_tor_norm",
+          "core_sources/source/identifier",
+          "core_sources/source/profiles_1d/grid/rho_tor_norm",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/j_parallel",
+          "core_sources/source/profiles_1d/ion/element/atoms_n",
+          "core_sources/source/profiles_1d/ion/element/z_n",
+          "core_sources/source/profiles_1d/ion/particles",
+          "nbi/unit/beamlets_group/tangency_radius",
+          "nbi/unit/beamlets_group/position/r",
+          "nbi/unit/beamlets_group/angle",
+          "nbi/unit/beamlets_group/position/z",
+          "nbi/unit/beamlets_group/position/phi",
+          "nbi/unit/beamlets_group/width_horizontal",
+          "nbi/unit/beamlets_group/width_vertical",
+          "nbi/unit/beamlets_group/divergence_component/particles_fraction",
+          "nbi/unit/beamlets_group/divergence_component/horizontal",
+          "nbi/unit/beamlets_group/divergence_component/vertical",
+          "nbi/unit/species/a",
+          "nbi/unit/species/z_n",
+          "nbi/unit/energy",
+          "nbi/unit/beam_power_fraction",
+          "pellets/time_slice/pellet(1)/path_geometry/first_point/r",
+          "pellets/time_slice/pellet/path_geometry/first_point/z",
+          "pellets/time_slice/pellet/path_geometry/first_point/phi",
+          "pellets/time_slice/pellet/path_geometry/second_point/r",
+          "pellets/time_slice/pellet/path_geometry/second_point/z",
+          "pellets/time_slice/pellet/path_geometry/second_point/phi",
+          "pellets/time_slice/pellet/species/fraction",
+          "pellets/time_slice/pellet/species/a",
+          "pellets/time_slice/pellet/species/z_n",
+          "pellets/time_slice/pellet/shape/size",
+          "pellets/time_slice/pellet/velocity_initial",
+          "pulse_schedule/nbi/unit/power/reference",
+          "pulse_schedule/ec/launcher/power/reference",
+          "pulse_schedule/ec/launcher/steering_angle_pol/reference",
+          "pulse_schedule/ec/launcher/steering_angle_tor/reference",
+          "pulse_schedule/lh/antenna(1)/power/reference",
+          "pulse_schedule/ic/antenna/power/reference",
+          "pulse_schedule/tf/b_field_tor_vacuum_r/reference",
+          "pulse_schedule/flux_control/i_plasma/reference",
+          "pulse_schedule/density_control/n_e_line/reference",
+          "pulse_schedule/pf_active/coil/current/reference",
+          "controllers/linear_controller/output_names",
+          "controllers/linear_controller/outputs/data",
+          "summary/global_quantities/ip",
+          "workflow/time_loop/workflow_cycle/component",
+          "workflow/time_loop/component/name",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/control_integer(1:4)",
+          "workflow/time_loop/component/control_float(1)",
+          "workflow/time_loop/component/time_interval",
+          "workflow/time",
+          "workflow/time_loop/time_end",
+          "transport_solver_numerics/boundary_conditions_1d/energy_ion_total",
+          "transport_solver_numerics/boundary_conditions_1d/electrons/energy",
+          "transport_solver_numerics/boundary_conditions_1d/ion/state/particles",
+          "core_profiles/profiles_1d/electrons/density_thermal",
+          "core_profiles/profiles_1d/electrons/density"
+        ],
+        "invalid_paths": [
+          "pulse_schedule/ec/launcher/power/reference",
+          "pulse_schedule/ec/launcher/steering_angle_pol/reference",
+          "pulse_schedule/ec/launcher/steering_angle_tor/reference",
+          "workflow/time_loop/component/control_float(1)",
+          "workflow/time_loop/component/control_integer(1:4)",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/time_interval"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": "All input/output is for a single time slice\ntransport_solver_numerics interface doesn't adhere to DD conventions, is JINTRAC-specific",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "jetto_output.yaml",
+        "rel_path": "JETTO/output_interfaces/jetto_output.yaml",
+        "executable_name": null,
+        "code_name": "JETTO",
+        "url": "https://git.iter.org/projects/SCEN/repos/jetto/browse",
+        "code_version": "33.0.2",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "core_profiles/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_profiles/vacuum_toroidal_field/r0",
+              "core_profiles/vacuum_toroidal_field/b0",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              {
+                "core_profiles/profiles_1d/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_profiles/profiles_1d/ion/label",
+              "core_profiles/profiles_1d/ion/multiple_states_flag",
+              "core_profiles/profiles_1d/ion/neutral_index",
+              "core_profiles/profiles_1d/neutral/element/a",
+              "core_profiles/profiles_1d/neutral/element/z_n",
+              {
+                "core_profiles/profiles_1d/neutral/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_profiles/profiles_1d/neutral/label",
+              "core_profiles/profiles_1d/neutral/multiple_states_flag",
+              "core_profiles/profiles_1d/neutral/ion_index",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/grid/volume",
+              "core_profiles/profiles_1d/grid/area",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/electrons/pressure_thermal",
+              "core_profiles/profiles_1d/ion/pressure_thermal",
+              "core_profiles/profiles_1d/pressure_thermal",
+              "core_profiles/profiles_1d/pressure_ion_thermal",
+              "core_profiles/profiles_1d/electrons/density_thermal",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/n_i_thermal_total",
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/state/density_thermal",
+              "core_profiles/profiles_1d/ion/state/z_average_1d",
+              "core_profiles/profiles_1d/ion/z_ion",
+              "core_profiles/profiles_1d/ion/z_ion_1d",
+              "core_profiles/profiles_1d/ion/z_ion_square_1d",
+              "core_profiles/profiles_1d/zeff",
+              "core_profiles/profiles_1d/neutral/density",
+              "core_profiles/profiles_1d/neutral/temperature",
+              "core_profiles/profiles_1d/momentum_tor",
+              "core_profiles/profiles_1d/rotation_frequency_tor_sonic",
+              "core_profiles/profiles_1d/ion/velocity/toroidal",
+              "core_profiles/profiles_1d/ion/velocity_tor",
+              "core_profiles/profiles_1d/ion/velocity/poloidal",
+              "core_profiles/profiles_1d/ion/velocity_pol",
+              "core_profiles/profiles_1d/q",
+              "core_profiles/profiles_1d/j_total",
+              "core_profiles/profiles_1d/j_tor",
+              "core_profiles/profiles_1d/j_bootstrap",
+              "core_profiles/profiles_1d/j_non_inductive",
+              "core_profiles/profiles_1d/j_ohmic",
+              "core_profiles/profiles_1d/e_field/parallel",
+              "core_profiles/profiles_1d/e_field/radial",
+              "core_profiles/profiles_1d/conductivity_parallel",
+              "core_profiles/profiles_1d/magnetic_shear",
+              "core_profiles/profiles_1d/electrons/collisionality_norm",
+              {
+                "core_transport/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_transport/model/identiifer",
+              "core_transport/vacuum_toroidal_field/r0",
+              "core_transport/vacuum_toroidal_field/b0",
+              "core_transport/model/profiles_1d/ion/element/a",
+              "core_transport/model/profiles_1d/ion/element/z_n",
+              "core_transport/model/profiles_1d/ion/element/atoms_n",
+              "core_transport/model/profiles_1d/ion/label",
+              "core_transport/model/profiles_1d/ion/multiple_states_flag",
+              "core_transport/model/profiles_1d/grid_*/psi",
+              "core_transport/model/profiles_1d/grid_*/rho_tor",
+              "core_transport/model/profiles_1d/grid_*/rho_tor_norm",
+              "core_transport/model/profiles_1d/grid_*/volume",
+              "core_transport/model/profiles_1d/grid_*/area",
+              "core_transport/model/profiles_1d/conductivity_parallel",
+              "core_transport/model/profiles_1d/electrons_energy/d",
+              "core_transport/model/profiles_1d/total_ion_energy/d",
+              "core_transport/model/profiles_1d/ion/particles/d",
+              "core_transport/model/profiles_1d/ion/state/particles/d",
+              "core_transport/model/profiles_1d/ion/particles/v",
+              "core_transport/model/profiles_1d/ion/state/particles/v",
+              "core_transport/model/profiles_1d/momentum_tor/d",
+              "core_transport/model/profiles_1d/momentum_tor/v",
+              {
+                "core_sources/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_sources/source/identifier",
+              "core_sources/vacuum_toroidal_field/r0",
+              "core_sources/vacuum_toroidal_field/b0",
+              "core_sources/source/profiles_1d/ion/element/a",
+              "core_sources/source/profiles_1d/ion/element/z_n",
+              {
+                "core_sources/source/profiles_1d/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "core_sources/source/profiles_1d/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "core_sources/source/profiles_1d/ion/label",
+              "core_sources/source/profiles_1d/grid/psi",
+              "core_sources/source/profiles_1d/grid/rho_tor",
+              "core_sources/source/profiles_1d/grid/rho_tor_norm",
+              "core_sources/source/profiles_1d/grid/volume",
+              "core_sources/source/profiles_1d/grid/area",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/ion/particles",
+              "core_sources/source/profiles_1d/momentum_tor",
+              "core_sources/source/profiles_1d/j_parallel",
+              {
+                "equilibrium/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_normal",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/surface",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/surface",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/j_tor",
+              "equilibrium/time_slice/profiles_1d/j_parallel",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/magnetic_shear",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm6",
+              "equilibrium/time_slice/profiles_1d/gm7",
+              "equilibrium/time_slice/profiles_1d/gm9",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type/index": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_2d/z",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              "controllers/linear_controller/input_names",
+              "controllers/linear_controller/inputs/data",
+              {
+                "ntms/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "ntms/time_slice/mode/m_pol",
+              "ntms/time_slice/mode/n_tor",
+              "ntms/time_slice/mode/rho_tor_norm",
+              "ntms/time_slice/mode/deltaw/name",
+              "ntms/time_slice/mode/deltaw/value",
+              {
+                "summary/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "summary/global_quantities/r0/value",
+              "summary/global_quantities/b0/value",
+              "summary/global_quantities/ip/value",
+              "summary/global_quantities/current_bootstrap/value",
+              "summary/global_quantities/current_non_inductive/value",
+              "summary/global_quantities/current_ohm/value",
+              "summary/local/magnetic_axis/t_e/value",
+              "summary/local/magnetic_axis/t_i_average/value",
+              "summary/volume_average/t_e/value",
+              "summary/volume_average/t_i_average/value",
+              "summary/local/pedestal/t_e/value",
+              "summary/local/pedestal/t_i_average/value",
+              "summary/local/separatrix/t_e/value",
+              "summary/local/separatrix/t_i_average/value",
+              "summary/local/magnetic_axis/n_e/value",
+              "summary/volume_average/n_e/value",
+              "summary/local/pedestal/n_e/value",
+              "summary/local/separatrix/n_e/value",
+              "summary/local/separatrix/n_i)",
+              "summary/local/separatrix/n_i_total/value",
+              "summary/local/separatrix/zeff/value",
+              "summary/line_average/n_e/value",
+              "summary/volume_average/zeff/value",
+              "summary/fusion/neutron_fluxes/total/value",
+              "summary/fusion/neutron_fluxes/dd/total/value",
+              "summary/fusion/neutron_fluxes/dt/total/value",
+              "summary/fusion/neutron_fluxes/tt/total/value",
+              "summary/fusion/neutron_fluxes/thermal/value",
+              "summary/fusion/neutron_fluxes/dd/thermal/value",
+              "summary/fusion/neutron_fluxes/dt/thermal/value",
+              "summary/fusion/neutron_fluxes/tt/thermal/value",
+              "summary/fusion/neutron_power_total/value",
+              "summary/global_quantities/v_loop/value",
+              "summary/global_quantities/energy_thermal/value",
+              "summary/global_quantities/energy_total/value",
+              "summary/global_quantities/energy_diamagnetic/value",
+              "summary/fusion/power/value",
+              "summary/global_quantities/tau_energy/value",
+              "summary/global_quantities/energy_b_field_pol/value",
+              "summary/global_quantities/li/value",
+              "summary/local/magnetic_axis/q/value",
+              "summary/local/separatrix/q/value",
+              "summary/global_quantities/h_98/value",
+              "summary/global_quantities/beta_tor/value",
+              "summary/global_quantities/beta_pol/value",
+              "summary/global_quantities/beta_tor_norm/value",
+              "summary/global_quantities/h_mode/value",
+              "summary/heating_current_drive/nbi(1)/power/value",
+              "summary/heating_current_drive/ic(1)/power/value",
+              "summary/heating_current_drive/ec(1)/power/value",
+              "summary/heating_current_drive/lh(1)/power/value",
+              "summary/heating_current_drive/nbi(1)/current/value",
+              "summary/heating_current_drive/ic(1)/current/value",
+              "summary/heating_current_drive/ec(1)/current/value",
+              "summary/heating_current_drive/lh(1)/current/value",
+              "summary/boundary/magnetic_axis_r/value",
+              "summary/boundary/magnetic_axis_z/value",
+              "summary/boundary/geometric_axis_r/value",
+              "summary/boundary/geometric_axis_z/value",
+              "summary/boundary/minor_radius/value",
+              "summary/boundary/elongation/value",
+              "summary/boundary/triangularity_upper/value",
+              "summary/boundary/triangularity_lower/value",
+              {
+                "transport_solver_numerics/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/identifier",
+              "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
+              "transport_solver_numerics/boundary_conditions_1d/electrons/energy/identifier",
+              "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
+              "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/identifier",
+              "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
+              "transport_solver_numerics/boundary_conditions_1d/ion/particles/value",
+              "workflow/time_loop/component/name",
+              "workflow/time_loop/component/index",
+              "workflow/time_loop/component/execution_mode",
+              "workflow/time_loop/component/control_integer",
+              "workflow/time_loop/component/control_float",
+              "workflow/time_loop/component/time_interval"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/ids_properties/homogeneous_time",
+          "core_profiles/vacuum_toroidal_field/r0",
+          "core_profiles/vacuum_toroidal_field/b0",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/element/atoms_n",
+          "core_profiles/profiles_1d/ion/label",
+          "core_profiles/profiles_1d/ion/multiple_states_flag",
+          "core_profiles/profiles_1d/ion/neutral_index",
+          "core_profiles/profiles_1d/neutral/element/a",
+          "core_profiles/profiles_1d/neutral/element/z_n",
+          "core_profiles/profiles_1d/neutral/element/atoms_n",
+          "core_profiles/profiles_1d/neutral/label",
+          "core_profiles/profiles_1d/neutral/multiple_states_flag",
+          "core_profiles/profiles_1d/neutral/ion_index",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/grid/volume",
+          "core_profiles/profiles_1d/grid/area",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/electrons/pressure_thermal",
+          "core_profiles/profiles_1d/ion/pressure_thermal",
+          "core_profiles/profiles_1d/pressure_thermal",
+          "core_profiles/profiles_1d/pressure_ion_thermal",
+          "core_profiles/profiles_1d/electrons/density_thermal",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/n_i_thermal_total",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/state/density_thermal",
+          "core_profiles/profiles_1d/ion/state/z_average_1d",
+          "core_profiles/profiles_1d/ion/z_ion",
+          "core_profiles/profiles_1d/ion/z_ion_1d",
+          "core_profiles/profiles_1d/ion/z_ion_square_1d",
+          "core_profiles/profiles_1d/zeff",
+          "core_profiles/profiles_1d/neutral/density",
+          "core_profiles/profiles_1d/neutral/temperature",
+          "core_profiles/profiles_1d/momentum_tor",
+          "core_profiles/profiles_1d/rotation_frequency_tor_sonic",
+          "core_profiles/profiles_1d/ion/velocity/toroidal",
+          "core_profiles/profiles_1d/ion/velocity_tor",
+          "core_profiles/profiles_1d/ion/velocity/poloidal",
+          "core_profiles/profiles_1d/ion/velocity_pol",
+          "core_profiles/profiles_1d/q",
+          "core_profiles/profiles_1d/j_total",
+          "core_profiles/profiles_1d/j_tor",
+          "core_profiles/profiles_1d/j_bootstrap",
+          "core_profiles/profiles_1d/j_non_inductive",
+          "core_profiles/profiles_1d/j_ohmic",
+          "core_profiles/profiles_1d/e_field/parallel",
+          "core_profiles/profiles_1d/e_field/radial",
+          "core_profiles/profiles_1d/conductivity_parallel",
+          "core_profiles/profiles_1d/magnetic_shear",
+          "core_profiles/profiles_1d/electrons/collisionality_norm",
+          "core_transport/ids_properties/homogeneous_time",
+          "core_transport/model/identiifer",
+          "core_transport/vacuum_toroidal_field/r0",
+          "core_transport/vacuum_toroidal_field/b0",
+          "core_transport/model/profiles_1d/ion/element/a",
+          "core_transport/model/profiles_1d/ion/element/z_n",
+          "core_transport/model/profiles_1d/ion/element/atoms_n",
+          "core_transport/model/profiles_1d/ion/label",
+          "core_transport/model/profiles_1d/ion/multiple_states_flag",
+          "core_transport/model/profiles_1d/grid_*/psi",
+          "core_transport/model/profiles_1d/grid_*/rho_tor",
+          "core_transport/model/profiles_1d/grid_*/rho_tor_norm",
+          "core_transport/model/profiles_1d/grid_*/volume",
+          "core_transport/model/profiles_1d/grid_*/area",
+          "core_transport/model/profiles_1d/conductivity_parallel",
+          "core_transport/model/profiles_1d/electrons_energy/d",
+          "core_transport/model/profiles_1d/total_ion_energy/d",
+          "core_transport/model/profiles_1d/ion/particles/d",
+          "core_transport/model/profiles_1d/ion/state/particles/d",
+          "core_transport/model/profiles_1d/ion/particles/v",
+          "core_transport/model/profiles_1d/ion/state/particles/v",
+          "core_transport/model/profiles_1d/momentum_tor/d",
+          "core_transport/model/profiles_1d/momentum_tor/v",
+          "core_sources/ids_properties/homogeneous_time",
+          "core_sources/source/identifier",
+          "core_sources/vacuum_toroidal_field/r0",
+          "core_sources/vacuum_toroidal_field/b0",
+          "core_sources/source/profiles_1d/ion/element/a",
+          "core_sources/source/profiles_1d/ion/element/z_n",
+          "core_sources/source/profiles_1d/ion/element/atoms_n",
+          "core_sources/source/profiles_1d/ion/multiple_states_flag",
+          "core_sources/source/profiles_1d/ion/label",
+          "core_sources/source/profiles_1d/grid/psi",
+          "core_sources/source/profiles_1d/grid/rho_tor",
+          "core_sources/source/profiles_1d/grid/rho_tor_norm",
+          "core_sources/source/profiles_1d/grid/volume",
+          "core_sources/source/profiles_1d/grid/area",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/ion/particles",
+          "core_sources/source/profiles_1d/momentum_tor",
+          "core_sources/source/profiles_1d/j_parallel",
+          "equilibrium/ids_properties/homogeneous_time",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_normal",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/surface",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/surface",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/j_tor",
+          "equilibrium/time_slice/profiles_1d/j_parallel",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/magnetic_shear",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm6",
+          "equilibrium/time_slice/profiles_1d/gm7",
+          "equilibrium/time_slice/profiles_1d/gm9",
+          "equilibrium/time_slice/profiles_2d/grid_type/index",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_2d/z",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "controllers/linear_controller/input_names",
+          "controllers/linear_controller/inputs/data",
+          "ntms/ids_properties/homogeneous_time",
+          "ntms/time_slice/mode/m_pol",
+          "ntms/time_slice/mode/n_tor",
+          "ntms/time_slice/mode/rho_tor_norm",
+          "ntms/time_slice/mode/deltaw/name",
+          "ntms/time_slice/mode/deltaw/value",
+          "summary/ids_properties/homogeneous_time",
+          "summary/global_quantities/r0/value",
+          "summary/global_quantities/b0/value",
+          "summary/global_quantities/ip/value",
+          "summary/global_quantities/current_bootstrap/value",
+          "summary/global_quantities/current_non_inductive/value",
+          "summary/global_quantities/current_ohm/value",
+          "summary/local/magnetic_axis/t_e/value",
+          "summary/local/magnetic_axis/t_i_average/value",
+          "summary/volume_average/t_e/value",
+          "summary/volume_average/t_i_average/value",
+          "summary/local/pedestal/t_e/value",
+          "summary/local/pedestal/t_i_average/value",
+          "summary/local/separatrix/t_e/value",
+          "summary/local/separatrix/t_i_average/value",
+          "summary/local/magnetic_axis/n_e/value",
+          "summary/volume_average/n_e/value",
+          "summary/local/pedestal/n_e/value",
+          "summary/local/separatrix/n_e/value",
+          "summary/local/separatrix/n_i)",
+          "summary/local/separatrix/n_i_total/value",
+          "summary/local/separatrix/zeff/value",
+          "summary/line_average/n_e/value",
+          "summary/volume_average/zeff/value",
+          "summary/fusion/neutron_fluxes/total/value",
+          "summary/fusion/neutron_fluxes/dd/total/value",
+          "summary/fusion/neutron_fluxes/dt/total/value",
+          "summary/fusion/neutron_fluxes/tt/total/value",
+          "summary/fusion/neutron_fluxes/thermal/value",
+          "summary/fusion/neutron_fluxes/dd/thermal/value",
+          "summary/fusion/neutron_fluxes/dt/thermal/value",
+          "summary/fusion/neutron_fluxes/tt/thermal/value",
+          "summary/fusion/neutron_power_total/value",
+          "summary/global_quantities/v_loop/value",
+          "summary/global_quantities/energy_thermal/value",
+          "summary/global_quantities/energy_total/value",
+          "summary/global_quantities/energy_diamagnetic/value",
+          "summary/fusion/power/value",
+          "summary/global_quantities/tau_energy/value",
+          "summary/global_quantities/energy_b_field_pol/value",
+          "summary/global_quantities/li/value",
+          "summary/local/magnetic_axis/q/value",
+          "summary/local/separatrix/q/value",
+          "summary/global_quantities/h_98/value",
+          "summary/global_quantities/beta_tor/value",
+          "summary/global_quantities/beta_pol/value",
+          "summary/global_quantities/beta_tor_norm/value",
+          "summary/global_quantities/h_mode/value",
+          "summary/heating_current_drive/nbi(1)/power/value",
+          "summary/heating_current_drive/ic(1)/power/value",
+          "summary/heating_current_drive/ec(1)/power/value",
+          "summary/heating_current_drive/lh(1)/power/value",
+          "summary/heating_current_drive/nbi(1)/current/value",
+          "summary/heating_current_drive/ic(1)/current/value",
+          "summary/heating_current_drive/ec(1)/current/value",
+          "summary/heating_current_drive/lh(1)/current/value",
+          "summary/boundary/magnetic_axis_r/value",
+          "summary/boundary/magnetic_axis_z/value",
+          "summary/boundary/geometric_axis_r/value",
+          "summary/boundary/geometric_axis_z/value",
+          "summary/boundary/minor_radius/value",
+          "summary/boundary/elongation/value",
+          "summary/boundary/triangularity_upper/value",
+          "summary/boundary/triangularity_lower/value",
+          "transport_solver_numerics/ids_properties/homogeneous_time",
+          "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/identifier",
+          "transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value",
+          "transport_solver_numerics/boundary_conditions_1d/electrons/energy/identifier",
+          "transport_solver_numerics/boundary_conditions_1d/electrons/energy/value",
+          "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/identifier",
+          "transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value",
+          "transport_solver_numerics/boundary_conditions_1d/ion/particles/value",
+          "workflow/time_loop/component/name",
+          "workflow/time_loop/component/index",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/control_integer",
+          "workflow/time_loop/component/control_float",
+          "workflow/time_loop/component/time_interval"
+        ],
+        "invalid_paths": [
+          "core_profiles/profiles_1d/pressure_ion_thermal",
+          "core_transport/model/identiifer",
+          "core_transport/model/profiles_1d/electrons_energy/d",
+          "summary/local/separatrix/n_i)",
+          "workflow/time_loop/component/control_float",
+          "workflow/time_loop/component/control_integer",
+          "workflow/time_loop/component/execution_mode",
+          "workflow/time_loop/component/index",
+          "workflow/time_loop/component/time_interval"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "core_profiles/profiles_1d/grid/rho_tor_norm",
       "core_profiles/profiles_1d/q",
-      "core_profiles/profiles_1d/electrons/density_thermal",
-      "core_profiles/profiles_1d/electrons/density",
       "core_profiles/profiles_1d/electrons/temperature",
       "core_profiles/profiles_1d/t_i_average",
       "core_profiles/profiles_1d/rotation_frequency_tor_sonic",
@@ -1693,7 +5728,7 @@ const CODES = [
       "nbi/unit/species/z_n",
       "nbi/unit/energy",
       "nbi/unit/beam_power_fraction",
-      "pellets/time_slice/pellet/path_geometry/first_point/r",
+      "pellets/time_slice/pellet(1)/path_geometry/first_point/r",
       "pellets/time_slice/pellet/path_geometry/first_point/z",
       "pellets/time_slice/pellet/path_geometry/first_point/phi",
       "pellets/time_slice/pellet/path_geometry/second_point/r",
@@ -1708,7 +5743,7 @@ const CODES = [
       "pulse_schedule/ec/launcher/power/reference",
       "pulse_schedule/ec/launcher/steering_angle_pol/reference",
       "pulse_schedule/ec/launcher/steering_angle_tor/reference",
-      "pulse_schedule/lh/antenna/power/reference",
+      "pulse_schedule/lh/antenna(1)/power/reference",
       "pulse_schedule/ic/antenna/power/reference",
       "pulse_schedule/tf/b_field_tor_vacuum_r/reference",
       "pulse_schedule/flux_control/i_plasma/reference",
@@ -1720,16 +5755,18 @@ const CODES = [
       "workflow/time_loop/workflow_cycle/component",
       "workflow/time_loop/component/name",
       "workflow/time_loop/component/execution_mode",
-      "workflow/time_loop/component/control_integer",
-      "workflow/time_loop/component/control_float",
+      "workflow/time_loop/component/control_integer(1:4)",
+      "workflow/time_loop/component/control_float(1)",
       "workflow/time_loop/component/time_interval",
       "workflow/time",
       "workflow/time_loop/time_end",
       "transport_solver_numerics/boundary_conditions_1d/energy_ion_total",
       "transport_solver_numerics/boundary_conditions_1d/electrons/energy",
-      "transport_solver_numerics/boundary_conditions_1d/ion/state/particles"
+      "transport_solver_numerics/boundary_conditions_1d/ion/state/particles",
+      "core_profiles/profiles_1d/electrons/density_thermal",
+      "core_profiles/profiles_1d/electrons/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "core_profiles/ids_properties/homogeneous_time",
       "core_profiles/vacuum_toroidal_field/r0",
       "core_profiles/vacuum_toroidal_field/b0",
@@ -1885,7 +5922,7 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/gm6",
       "equilibrium/time_slice/profiles_1d/gm7",
       "equilibrium/time_slice/profiles_1d/gm9",
-      "equilibrium/time_slice/profiles_2d/grid_type",
+      "equilibrium/time_slice/profiles_2d/grid_type/index",
       "equilibrium/time_slice/profiles_2d/r",
       "equilibrium/time_slice/profiles_2d/z",
       "equilibrium/time_slice/profiles_2d/phi",
@@ -1979,45 +6016,239 @@ const CODES = [
       "workflow/time_loop/component/control_integer",
       "workflow/time_loop/component/control_float",
       "workflow/time_loop/component/time_interval"
-    ],
-    "invalid_paths": [
-      "core_profiles/profiles_1d/pressure_ion_thermal",
-      "core_transport/model/identiifer",
-      "core_transport/model/profiles_1d/electrons_energy/d",
-      "pulse_schedule/ec/launcher/power/reference",
-      "pulse_schedule/ec/launcher/steering_angle_pol/reference",
-      "pulse_schedule/ec/launcher/steering_angle_tor/reference",
-      "summary/heating_current_drive/ec(1)/current/value",
-      "summary/heating_current_drive/ec(1)/power/value",
-      "summary/heating_current_drive/ic(1)/current/value",
-      "summary/heating_current_drive/ic(1)/power/value",
-      "summary/heating_current_drive/lh(1)/current/value",
-      "summary/heating_current_drive/lh(1)/power/value",
-      "summary/heating_current_drive/nbi(1)/current/value",
-      "summary/heating_current_drive/nbi(1)/power/value",
-      "summary/local/separatrix/n_i)",
-      "workflow/time_loop/component/control_float",
-      "workflow/time_loop/component/control_integer",
-      "workflow/time_loop/component/execution_mode",
-      "workflow/time_loop/component/index",
-      "workflow/time_loop/component/time_interval"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "LIGKA",
-    "name": "LIGKA",
+    "code_name": "LIGKA",
     "url": "https://git.iter.org/projects/STAB/repos/ligka/browse",
-    "version": "develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)",
-    "data_dictionary_version": "3.42",
-    "interface_source_files": [
-      "src/genhel.f90 (equilibrium input)",
-      "src/create_eq.F90 (core_profiles input)",
-      "src/ligka.F90 (mhd_linear input)",
-      "src/sub_imas_out.F90 (mhd_linear output)"
+    "code_version": "develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)",
+    "dd_version": "3.42.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "ligka_input.yaml",
+        "rel_path": "LIGKA/input_interfaces/ligka_input.yaml",
+        "executable_name": "LIGKA",
+        "code_name": "LIGKA",
+        "url": "https://git.iter.org/projects/STAB/repos/ligka/browse",
+        "code_version": "develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/grid_type",
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+              "core_profiles/profiles_1d/grid/rho_pol_norm",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/density_fast",
+              "core_profiles/profiles_1d/ion/pressure_fast_perpendicular",
+              "core_profiles/profiles_1d/ion/pressure_fast_parallel",
+              "mhd_linear/time",
+              "mhd_linear/time_slice(1)/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/ballooning_type",
+              "mhd_linear/time_slice/toroidal_mode/perturbation_type"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/electrons/pressure_thermal",
+              "core_profiles/profiles_1d/electrons/pressure"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/electrons/density_thermal",
+              "core_profiles/profiles_1d/electrons/density"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/t_i_average"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/ion/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+          "core_profiles/profiles_1d/grid/rho_pol_norm",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/density_fast",
+          "core_profiles/profiles_1d/ion/pressure_fast_perpendicular",
+          "core_profiles/profiles_1d/ion/pressure_fast_parallel",
+          "mhd_linear/time",
+          "mhd_linear/time_slice(1)/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/ballooning_type",
+          "mhd_linear/time_slice/toroidal_mode/perturbation_type",
+          "core_profiles/profiles_1d/electrons/pressure_thermal",
+          "core_profiles/profiles_1d/electrons/pressure",
+          "core_profiles/profiles_1d/electrons/density_thermal",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/ion/density"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "- Input equilibrium is expected to come in format output by HELENA (w.r.t coordinate systems)\n- Distribution IDS input interface is not used in the EP-WF and hence not documented here",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "ligka_output.yaml",
+        "rel_path": "LIGKA/output_interfaces/ligka_output.yaml",
+        "executable_name": "LIGKA",
+        "code_name": "LIGKA",
+        "url": "https://git.iter.org/projects/STAB/repos/ligka/browse",
+        "code_version": "develop (044c87dd765559ef43bc2eeaae4ef3332ead8136)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "mhd_linear/time",
+              {
+                "mhd_linear/model_type": {
+                  "allowed_values": [
+                    11,
+                    12,
+                    16,
+                    23,
+                    24,
+                    35
+                  ]
+                }
+              },
+              {
+                "mhd_linear/time_slice/toroidal_mode/plasma/grid_type": {
+                  "allowed_values": [
+                    24
+                  ]
+                }
+              },
+              "mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/r",
+              "mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/z",
+              "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+              "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2",
+              "mhd_linear/time_slice/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/tau_alfven",
+              "mhd_linear/time_slice/toroidal_mode/n_phi",
+              "mhd_linear/time_slice/toroidal_mode/m_pol_dominant",
+              "mhd_linear/time_slice/toroidal_mode/perturbation_type",
+              "mhd_linear/time_slice/toroidal_mode/ballooning_type",
+              "mhd_linear/time_slice/toroidal_mode/radial_mode_number",
+              "mhd_linear/time_slice/toroidal_mode/growthrate",
+              "mhd_linear/time_slice/toroidal_mode/frequency",
+              "mhd_linear/time_slice/toroidal_mode/plasma/alfven_frequency_spectrum",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/imaginary",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/imaginary",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+              "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "mhd_linear/time",
+          "mhd_linear/model_type",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid_type",
+          "mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/r",
+          "mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/z",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1",
+          "mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2",
+          "mhd_linear/time_slice/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/tau_alfven",
+          "mhd_linear/time_slice/toroidal_mode/n_phi",
+          "mhd_linear/time_slice/toroidal_mode/m_pol_dominant",
+          "mhd_linear/time_slice/toroidal_mode/perturbation_type",
+          "mhd_linear/time_slice/toroidal_mode/ballooning_type",
+          "mhd_linear/time_slice/toroidal_mode/radial_mode_number",
+          "mhd_linear/time_slice/toroidal_mode/growthrate",
+          "mhd_linear/time_slice/toroidal_mode/frequency",
+          "mhd_linear/time_slice/toroidal_mode/plasma/alfven_frequency_spectrum",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/imaginary",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/imaginary",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
+          "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/vacuum_toroidal_field/r0",
       "equilibrium/time_slice/global_quantities/ip",
@@ -2048,26 +6279,26 @@ const CODES = [
       "core_profiles/profiles_1d/grid/rho_pol_norm",
       "core_profiles/profiles_1d/grid/psi",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
-      "core_profiles/profiles_1d/electrons/pressure_thermal",
-      "core_profiles/profiles_1d/electrons/pressure",
       "core_profiles/profiles_1d/electrons/temperature",
-      "core_profiles/profiles_1d/electrons/density_thermal",
-      "core_profiles/profiles_1d/electrons/density",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/ion/temperature",
-      "core_profiles/profiles_1d/t_i_average",
-      "core_profiles/profiles_1d/ion/density_thermal",
-      "core_profiles/profiles_1d/ion/density",
       "core_profiles/profiles_1d/ion/density_fast",
       "core_profiles/profiles_1d/ion/pressure_fast_perpendicular",
       "core_profiles/profiles_1d/ion/pressure_fast_parallel",
       "mhd_linear/time",
-      "mhd_linear/time_slice/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
+      "mhd_linear/time_slice(1)/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real",
       "mhd_linear/time_slice/toroidal_mode/ballooning_type",
-      "mhd_linear/time_slice/toroidal_mode/perturbation_type"
+      "mhd_linear/time_slice/toroidal_mode/perturbation_type",
+      "core_profiles/profiles_1d/electrons/pressure_thermal",
+      "core_profiles/profiles_1d/electrons/pressure",
+      "core_profiles/profiles_1d/electrons/density_thermal",
+      "core_profiles/profiles_1d/electrons/density",
+      "core_profiles/profiles_1d/ion/temperature",
+      "core_profiles/profiles_1d/t_i_average",
+      "core_profiles/profiles_1d/ion/density_thermal",
+      "core_profiles/profiles_1d/ion/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "mhd_linear/time",
       "mhd_linear/model_type",
       "mhd_linear/time_slice/toroidal_mode/plasma/grid_type",
@@ -2093,24 +6324,239 @@ const CODES = [
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/imaginary",
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "LION",
-    "name": "LION",
+    "code_name": "LION",
     "url": "https://git.iter.org/projects/HEAT/repos/lion/browse",
-    "version": "develop (3e94d2e56982ba81f4baa55015b3ca6a56f45358)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src_f90/LION_IMAS.f90",
-      "src_f90/LION_profile_tools_IMAS.f90 (core_profiles input)",
-      "src_f90/antenna_tools_IMAS.f90 (ic_antennas input)",
-      "src_f90/EQ_from_equil_IMAS.f90 (equilibrium input)"
+    "code_version": "develop (3e94d2e56982ba81f4baa55015b3ca6a56f45358)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "lion_input.yaml",
+        "rel_path": "LION/input_interfaces/lion_input.yaml",
+        "executable_name": null,
+        "code_name": "LION",
+        "url": "https://git.iter.org/projects/HEAT/repos/lion/browse",
+        "code_version": "develop (3e94d2e56982ba81f4baa55015b3ca6a56f45358)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/coordinate_system/grid/dim2",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/psi_axis",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/coordinate_system/grid_type",
+              "equilibrium/time_slice/coordinate_system/jacobian",
+              "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "core_profiles/profiles_1d/ion/multiple_states_flag",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/z_ion",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/temperature",
+              "waves/coherent_wave/global_quantities/n_tor",
+              "waves/coherent_wave/global_quantities/frequency",
+              "ic_antennas/antenna(1)/name",
+              "ic_antennas/antenna/frequency",
+              "ic_antennas/antenna/module/strap/distance_to_conductor",
+              "ic_antennas/antenna/module/strap/outline/r",
+              "ic_antennas/antenna/module/strap/outline/z"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/coordinate_system/grid/dim2",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/psi_axis",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/coordinate_system/grid_type",
+          "equilibrium/time_slice/coordinate_system/jacobian",
+          "equilibrium/time_slice/coordinate_system/tensor_contravariant",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "core_profiles/profiles_1d/ion/multiple_states_flag",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/z_ion",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/temperature",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/frequency",
+          "ic_antennas/antenna(1)/name",
+          "ic_antennas/antenna/frequency",
+          "ic_antennas/antenna/module/strap/distance_to_conductor",
+          "ic_antennas/antenna/module/strap/outline/r",
+          "ic_antennas/antenna/module/strap/outline/z"
+        ],
+        "invalid_paths": [
+          "equilibrium/time_slice/global_quantities/magnetic_axis/psi_axis",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/psi_boundary"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "lion_output.yaml",
+        "rel_path": "LION/output_interfaces/lion_output.yaml",
+        "executable_name": null,
+        "code_name": "LION",
+        "url": "https://git.iter.org/projects/HEAT/repos/lion/browse",
+        "code_version": "develop (3e94d2e56982ba81f4baa55015b3ca6a56f45358)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/index_in_antenna": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/identifier/antenna_name",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/grid/psi",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/power_n_tor(1)",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_tor",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/ion/element/a",
+              "waves/coherent_wave/profiles_1d/ion/element/z_n",
+              {
+                "waves/coherent_wave/profiles_1d/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/ion/power_thermal",
+              "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor(1)",
+              {
+                "waves/coherent_wave/global_quantities/ion/distribution_assumption": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/power_density_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/power_inside",
+              "waves/coherent_wave/profiles_1d/power_inside_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_tor(1)",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/grid/psi",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/power_n_tor(1)",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/ion/element/a",
+          "waves/coherent_wave/profiles_1d/ion/element/z_n",
+          "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
+          "waves/coherent_wave/global_quantities/ion/power_thermal",
+          "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor(1)",
+          "waves/coherent_wave/global_quantities/ion/distribution_assumption",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/power_density_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/power_inside",
+          "waves/coherent_wave/profiles_1d/power_inside_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_tor(1)",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/coordinate_system/grid/dim1",
       "equilibrium/time_slice/coordinate_system/grid/dim2",
       "equilibrium/time_slice/profiles_1d/q",
@@ -2142,13 +6588,13 @@ const CODES = [
       "core_profiles/profiles_1d/ion/temperature",
       "waves/coherent_wave/global_quantities/n_tor",
       "waves/coherent_wave/global_quantities/frequency",
-      "ic_antennas/antenna/name",
+      "ic_antennas/antenna(1)/name",
       "ic_antennas/antenna/frequency",
       "ic_antennas/antenna/module/strap/distance_to_conductor",
       "ic_antennas/antenna/module/strap/outline/r",
       "ic_antennas/antenna/module/strap/outline/z"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/coherent_wave/wave_solver_type",
       "waves/coherent_wave/identifier/type",
       "waves/coherent_wave/identifier/index_in_antenna",
@@ -2157,56 +6603,220 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
       "waves/coherent_wave/profiles_1d/grid/psi",
       "waves/coherent_wave/global_quantities/power",
-      "waves/coherent_wave/global_quantities/power_n_tor",
+      "waves/coherent_wave/global_quantities/power_n_tor(1)",
       "waves/coherent_wave/global_quantities/frequency",
       "waves/coherent_wave/global_quantities/n_tor",
       "waves/coherent_wave/global_quantities/electrons/power_thermal",
-      "waves/coherent_wave/global_quantities/electrons/power_thermal_n_tor",
+      "waves/coherent_wave/global_quantities/electrons/power_thermal_n_tor(1)",
       "waves/coherent_wave/profiles_1d/ion/element/a",
       "waves/coherent_wave/profiles_1d/ion/element/z_n",
       "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
       "waves/coherent_wave/global_quantities/ion/power_thermal",
-      "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor",
+      "waves/coherent_wave/global_quantities/ion/power_thermal_n_tor(1)",
       "waves/coherent_wave/global_quantities/ion/distribution_assumption",
       "waves/coherent_wave/profiles_1d/power_density",
-      "waves/coherent_wave/profiles_1d/power_density_n_tor",
+      "waves/coherent_wave/profiles_1d/power_density_n_tor(1)",
       "waves/coherent_wave/profiles_1d/power_inside",
-      "waves/coherent_wave/profiles_1d/power_inside_n_tor",
+      "waves/coherent_wave/profiles_1d/power_inside_n_tor(1)",
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
-      "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_tor",
+      "waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_tor(1)",
       "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
-      "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_tor",
+      "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_tor(1)",
       "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
-      "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_tor",
+      "waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_tor(1)",
       "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
-      "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_tor",
+      "waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_tor(1)",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase"
-    ],
-    "invalid_paths": [
-      "equilibrium/time_slice/global_quantities/magnetic_axis/psi_axis",
-      "equilibrium/time_slice/global_quantities/magnetic_axis/psi_boundary"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "NBISIM",
-    "name": "NBISIM",
+    "code_name": "NBISIM",
     "url": "https://git.iter.org/projects/HEAT/repos/nbisim/browse",
-    "version": "develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "devel/imas_nbisim.f90",
-      "tools/shared/fluidprofiles/fluidprofiles.f90 (core_profiles input)",
-      "tools/shared/fluidprofiles/source_1d.f90 (distribution_sources input)",
-      "devel/imas_distributions_from_nbisim.f90 (output)"
+    "code_version": "develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "nbisim_input.yaml",
+        "rel_path": "NBISIM/input_interfaces/nbisim_input.yaml",
+        "executable_name": null,
+        "code_name": "NBISIM",
+        "url": "https://git.iter.org/projects/HEAT/repos/nbisim/browse",
+        "code_version": "develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/temperature",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+              "distribution_sources/source/profiles_1d/grid/psi",
+              "distribution_sources/source/profiles_1d/grid/area",
+              "distribution_sources/source/profiles_1d/grid/volume",
+              "distribution_sources/source/profiles_1d/power",
+              "distribution_sources/source/profiles_1d/momentum_tor",
+              "distribution_sources/source/profiles_1d/particles"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/temperature",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+          "distribution_sources/source/profiles_1d/grid/psi",
+          "distribution_sources/source/profiles_1d/grid/area",
+          "distribution_sources/source/profiles_1d/grid/volume",
+          "distribution_sources/source/profiles_1d/power",
+          "distribution_sources/source/profiles_1d/momentum_tor",
+          "distribution_sources/source/profiles_1d/particles"
+        ],
+        "invalid_paths": [
+          "distribution_sources/source/profiles_1d/power"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "nbisim_output.yaml",
+        "rel_path": "NBISIM/output_interfaces/nbisim_output.yaml",
+        "executable_name": null,
+        "code_name": "NBISIM",
+        "url": "https://git.iter.org/projects/HEAT/repos/nbisim/browse",
+        "code_version": "develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distributions/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "distributions/distribution/gyro_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "distributions/distribution/species/type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "distributions/distribution/species/ion/z_ion",
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/species/ion/element/z_n",
+              {
+                "distributions/distribution/is_delta_f": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/volume",
+              "distributions/distribution/profiles_1d/grid/area",
+              "distributions/distribution/profiles_1d/grid/psi",
+              "distributions/distribution/profiles_1d/psi_magnetic_axis",
+              "distributions/distribution/profiles_1d/psi_boundary",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/torque_tor_j_radial",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/element/a",
+              "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+              {
+                "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+              "distributions/distribution/profiles_1d/collisions/ion/label",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distributions/ids_properties/homogeneous_time",
+          "distributions/distribution/gyro_type",
+          "distributions/distribution/species/type",
+          "distributions/distribution/species/ion/z_ion",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/is_delta_f",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/volume",
+          "distributions/distribution/profiles_1d/grid/area",
+          "distributions/distribution/profiles_1d/grid/psi",
+          "distributions/distribution/profiles_1d/psi_magnetic_axis",
+          "distributions/distribution/profiles_1d/psi_boundary",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/torque_tor_j_radial",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/element/a",
+          "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+          "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n",
+          "distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag",
+          "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+          "distributions/distribution/profiles_1d/collisions/ion/label",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal"
+        ],
+        "invalid_paths": [
+          "distributions/distribution/profiles_1d/psi_boundary",
+          "distributions/distribution/profiles_1d/psi_magnetic_axis"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "core_profiles/profiles_1d/grid/rho_tor",
       "core_profiles/profiles_1d/grid/psi",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
@@ -2225,7 +6835,7 @@ const CODES = [
       "distribution_sources/source/profiles_1d/momentum_tor",
       "distribution_sources/source/profiles_1d/particles"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distributions/ids_properties/homogeneous_time",
       "distributions/distribution/gyro_type",
       "distributions/distribution/species/type",
@@ -2254,28 +6864,232 @@ const CODES = [
       "distributions/distribution/global_quantities/energy_fast",
       "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
       "distributions/distribution/global_quantities/collisions/ion/power_thermal"
-    ],
-    "invalid_paths": [
-      "distribution_sources/source/profiles_1d/power",
-      "distributions/distribution/profiles_1d/psi_boundary",
-      "distributions/distribution/profiles_1d/psi_magnetic_axis"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "NEMO",
-    "name": "NEMO",
+    "code_name": "NEMO",
     "url": "https://git.iter.org/projects/HEAT/repos/nemo/browse",
-    "version": "develop (af1e15d497bf843356bb167938001250e23729f5)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "read_geoplasma.f90 (equilibrium, wall input)",
-      "read_kinplasma.f90 (core_profiles input)",
-      "read_geoparbeam.f90 (nbi input)",
-      "write_results.f90 (output)"
+    "code_version": "develop (af1e15d497bf843356bb167938001250e23729f5)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "nemo_input.yaml",
+        "rel_path": "NEMO/input_interfaces/nemo_input.yaml",
+        "executable_name": null,
+        "code_name": "NEMO",
+        "url": "https://git.iter.org/projects/HEAT/repos/nemo/browse",
+        "code_version": "develop (af1e15d497bf843356bb167938001250e23729f5)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              "equilibrium/time_slice/global_quantities/ip",
+              "wall/description_2d(1)/limiter/unit/outline/r",
+              "wall/description_2d(1)/limiter/unit/outline/z",
+              "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/r",
+              "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/z",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/ion/density",
+              "nbi/unit/name",
+              "nbi/unit/beamlets_group/tangency_radius",
+              "nbi/unit/beamlets_group/beamlets/positions/r",
+              "nbi/unit/beamlets_group/beamlets/positions/z",
+              "nbi/unit/beamlets_group/beamlets/positions/phi",
+              "nbi/unit/beamlets_group/position/r",
+              "nbi/unit/beamlets_group/position/z",
+              "nbi/unit/beamlets_group/position/phi",
+              "nbi/unit/beamlets_group/width_horizontal",
+              "nbi/unit/beamlets_group/width_vertical",
+              "nbi/unit/beamlets_group/angle",
+              "nbi/unit/beamlets_group/focus/focal_length_horizontal",
+              "nbi/unit/beamlets_group/focus/focal_length_vertical",
+              "nbi/unit/beamlets_group/divergence_component/vertical",
+              "nbi/unit/beamlets_group/divergence_component/particles_fraction",
+              "nbi/unit/beamlets_group/divergence_component/horizontal",
+              "nbi/unit/beamlets_group/direction",
+              "nbi/unit/power_launched",
+              "nbi/unit/species/a",
+              "nbi/unit/species/z_n",
+              "nbi/unit/energy",
+              "nbi/unit/beam_current_fraction",
+              "nbi/unit/beam_power_fraction"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/rho_tor_norm"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "equilibrium/time_slice/global_quantities/ip",
+          "wall/description_2d(1)/limiter/unit/outline/r",
+          "wall/description_2d(1)/limiter/unit/outline/z",
+          "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/r",
+          "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/z",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/ion/density",
+          "nbi/unit/name",
+          "nbi/unit/beamlets_group/tangency_radius",
+          "nbi/unit/beamlets_group/beamlets/positions/r",
+          "nbi/unit/beamlets_group/beamlets/positions/z",
+          "nbi/unit/beamlets_group/beamlets/positions/phi",
+          "nbi/unit/beamlets_group/position/r",
+          "nbi/unit/beamlets_group/position/z",
+          "nbi/unit/beamlets_group/position/phi",
+          "nbi/unit/beamlets_group/width_horizontal",
+          "nbi/unit/beamlets_group/width_vertical",
+          "nbi/unit/beamlets_group/angle",
+          "nbi/unit/beamlets_group/focus/focal_length_horizontal",
+          "nbi/unit/beamlets_group/focus/focal_length_vertical",
+          "nbi/unit/beamlets_group/divergence_component/vertical",
+          "nbi/unit/beamlets_group/divergence_component/particles_fraction",
+          "nbi/unit/beamlets_group/divergence_component/horizontal",
+          "nbi/unit/beamlets_group/direction",
+          "nbi/unit/power_launched",
+          "nbi/unit/species/a",
+          "nbi/unit/species/z_n",
+          "nbi/unit/energy",
+          "nbi/unit/beam_current_fraction",
+          "nbi/unit/beam_power_fraction",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/rho_tor_norm"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "nemo_output.yaml",
+        "rel_path": "NEMO/output_interfaces/nemo_output.yaml",
+        "executable_name": null,
+        "code_name": "NEMO",
+        "url": "https://git.iter.org/projects/HEAT/repos/nemo/browse",
+        "code_version": "develop (af1e15d497bf843356bb167938001250e23729f5)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distribution_sources/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distribution_sources/vacuum_toroidal_field/r0",
+              "distribution_sources/vacuum_toroidal_field/b0",
+              "distribution_sources/source/ggd/grid",
+              "distribution_sources/source/ggd/particles",
+              "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/profiles_1d/grid/psi",
+              "distribution_sources/source/profiles_1d/grid/volume",
+              "distribution_sources/source/profiles_1d/grid/area",
+              "distribution_sources/source/profiles_1d/energy",
+              "distribution_sources/source/profiles_1d/momentum_tor",
+              "distribution_sources/source/profiles_1d/particles",
+              "distribution_sources/source/global_quantities/power",
+              "distribution_sources/source/global_quantities/particles",
+              "distribution_sources/source/global_quantities/shinethrough/power",
+              "distribution_sources/source/global_quantities/shinethrough/particles",
+              {
+                "distribution_sources/source/gyro_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              {
+                "distribution_sources/source/species/type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/species/ion/z_ion",
+              {
+                "distribution_sources/source/process/type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distribution_sources/source/process/nbi_unit",
+              "distribution_sources/source/process/nbi_beamlets_group",
+              "distribution_sources/source/process/nbi_energy"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distribution_sources/ids_properties/homogeneous_time",
+          "distribution_sources/vacuum_toroidal_field/r0",
+          "distribution_sources/vacuum_toroidal_field/b0",
+          "distribution_sources/source/ggd/grid",
+          "distribution_sources/source/ggd/particles",
+          "distribution_sources/source/profiles_1d/grid/rho_tor_norm",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/profiles_1d/grid/psi",
+          "distribution_sources/source/profiles_1d/grid/volume",
+          "distribution_sources/source/profiles_1d/grid/area",
+          "distribution_sources/source/profiles_1d/energy",
+          "distribution_sources/source/profiles_1d/momentum_tor",
+          "distribution_sources/source/profiles_1d/particles",
+          "distribution_sources/source/global_quantities/power",
+          "distribution_sources/source/global_quantities/particles",
+          "distribution_sources/source/global_quantities/shinethrough/power",
+          "distribution_sources/source/global_quantities/shinethrough/particles",
+          "distribution_sources/source/gyro_type",
+          "distribution_sources/source/species/type",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/species/ion/z_ion",
+          "distribution_sources/source/process/type",
+          "distribution_sources/source/process/nbi_unit",
+          "distribution_sources/source/process/nbi_beamlets_group",
+          "distribution_sources/source/process/nbi_energy"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/boundary/geometric_axis/r",
@@ -2285,12 +7099,10 @@ const CODES = [
       "equilibrium/time_slice/profiles_2d/b_field_z",
       "equilibrium/time_slice/profiles_2d/b_field_tor",
       "equilibrium/time_slice/global_quantities/ip",
-      "wall/description_2d/limiter/unit/outline/r",
-      "wall/description_2d/limiter/unit/outline/z",
-      "wall/description_2d/vessel/unit/element/outline/r",
-      "wall/description_2d/vessel/unit/element/outline/z",
-      "core_profiles/profiles_1d/grid/rho_tor",
-      "core_profiles/profiles_1d/grid/rho_tor_norm",
+      "wall/description_2d(1)/limiter/unit/outline/r",
+      "wall/description_2d(1)/limiter/unit/outline/z",
+      "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/r",
+      "wall/description_2d(1)/vessel/unit(1)/element(1)/outline/z",
       "equilibrium/time_slice/profiles_1d/rho_tor",
       "equilibrium/time_slice/profiles_1d/volume",
       "core_profiles/profiles_1d/electrons/temperature",
@@ -2321,9 +7133,11 @@ const CODES = [
       "nbi/unit/species/z_n",
       "nbi/unit/energy",
       "nbi/unit/beam_current_fraction",
-      "nbi/unit/beam_power_fraction"
+      "nbi/unit/beam_power_fraction",
+      "core_profiles/profiles_1d/grid/rho_tor",
+      "core_profiles/profiles_1d/grid/rho_tor_norm"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distribution_sources/ids_properties/homogeneous_time",
       "distribution_sources/vacuum_toroidal_field/r0",
       "distribution_sources/vacuum_toroidal_field/b0",
@@ -2350,76 +7164,1294 @@ const CODES = [
       "distribution_sources/source/process/nbi_unit",
       "distribution_sources/source/process/nbi_beamlets_group",
       "distribution_sources/source/process/nbi_energy"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+    ]
   },
   {
     "id": "NICE",
-    "name": "NICE",
+    "code_name": "NICE",
     "url": "https://gitlab.inria.fr/blfauger/nice",
-    "version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
-    "data_dictionary_version": "4.0",
-    "interface_source_files": [
-      "src/nice_imas.cc"
+    "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+    "dd_version": "4.0.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "nice_imas_dir_input.yaml",
+        "rel_path": "NICE/input_interfaces/nice_imas_dir_input.yaml",
+        "executable_name": "nice_imas_dir",
+        "code_name": "NICE",
+        "url": "https://gitlab.inria.fr/blfauger/nice",
+        "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "pf_active/coil/current/data",
+              "equilibrium/time_slice/ggd/psi/values",
+              "equilibrium/ids_properties/version_put/data_dictionary",
+              "pf_active/ids_properties/version_put/data_dictionary",
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/coil/resistance",
+              {
+                "pf_active/coil/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "pf_passive/ids_properties/version_put/data_dictionary",
+              "pf_passive/loop/resistance",
+              {
+                "pf_passive/loop/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "wall/ids_properties/version_put/data_dictionary",
+              "wall/description_2d(1)/limiter/unit/outline/r",
+              "wall/description_2d(1)/limiter/unit/outline/z",
+              "wall/description_2d(1)/mobile/unit/outline(1)/r",
+              "wall/description_2d(1)/mobile/unit/outline(1)/z",
+              "wall/description_2d(1)/vessel/unit/annular/resistivity"
+            ]
+          },
+          {
+            "all_or_none": [
+              "iron_core/ids_properties/version_put/data_dictionary",
+              "iron_core/segment/geometry/outline/r",
+              "iron_core/segment/geometry/outline/z",
+              "iron_core/segment/b_field",
+              "iron_core/segment/permeability_relative"
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness"
+                ]
+              },
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+                  "pf_active/coil/element(1)/geometry/outline/z(1:5)"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/rectangle/r",
+                  "pf_active/coil/element(1)/geometry/rectangle/z",
+                  "pf_active/coil/element(1)/geometry/rectangle/width",
+                  "pf_active/coil/element(1)/geometry/rectangle/height"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/outline/r",
+                  "pf_passive/loop/element(1)/geometry/outline/z"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/rectangle/r",
+                  "pf_passive/loop/element(1)/geometry/rectangle/z",
+                  "pf_passive/loop/element(1)/geometry/rectangle/width",
+                  "pf_passive/loop/element(1)/geometry/rectangle/height"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/oblique/r",
+                  "pf_passive/loop/element(1)/geometry/oblique/z",
+                  "pf_passive/loop/element(1)/geometry/oblique/alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/beta",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+                ]
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "pf_active/coil/current/data",
+          "equilibrium/time_slice/ggd/psi/values",
+          "equilibrium/ids_properties/version_put/data_dictionary",
+          "pf_active/ids_properties/version_put/data_dictionary",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/coil/resistance",
+          "pf_active/coil/element(1)/geometry/geometry_type",
+          "pf_passive/ids_properties/version_put/data_dictionary",
+          "pf_passive/loop/resistance",
+          "pf_passive/loop/element(1)/geometry/geometry_type",
+          "wall/ids_properties/version_put/data_dictionary",
+          "wall/description_2d(1)/limiter/unit/outline/r",
+          "wall/description_2d(1)/limiter/unit/outline/z",
+          "wall/description_2d(1)/mobile/unit/outline(1)/r",
+          "wall/description_2d(1)/mobile/unit/outline(1)/z",
+          "wall/description_2d(1)/vessel/unit/annular/resistivity",
+          "iron_core/ids_properties/version_put/data_dictionary",
+          "iron_core/segment/geometry/outline/r",
+          "iron_core/segment/geometry/outline/z",
+          "iron_core/segment/b_field",
+          "iron_core/segment/permeability_relative",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+          "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+          "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+          "pf_active/coil/element(1)/geometry/rectangle/r",
+          "pf_active/coil/element(1)/geometry/rectangle/z",
+          "pf_active/coil/element(1)/geometry/rectangle/width",
+          "pf_active/coil/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/outline/r",
+          "pf_passive/loop/element(1)/geometry/outline/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/r",
+          "pf_passive/loop/element(1)/geometry/rectangle/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/width",
+          "pf_passive/loop/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/oblique/r",
+          "pf_passive/loop/element(1)/geometry/oblique/z",
+          "pf_passive/loop/element(1)/geometry/oblique/alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/beta",
+          "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      },
+      {
+        "file": "nice_imas_evo_input.yaml",
+        "rel_path": "NICE/input_interfaces/nice_imas_evo_input.yaml",
+        "executable_name": "nice_imas_evo",
+        "code_name": "NICE",
+        "url": "https://gitlab.inria.fr/blfauger/nice",
+        "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "pf_active/supply/voltage/data",
+              "equilibrium/ids_properties/version_put/data_dictionary",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "pf_active/ids_properties/version_put/data_dictionary",
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/coil/resistance",
+              {
+                "pf_active/coil/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "pf_passive/ids_properties/version_put/data_dictionary",
+              "pf_passive/loop/resistance",
+              {
+                "pf_passive/loop/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "wall/ids_properties/version_put/data_dictionary",
+              "wall/description_2d(1)/limiter/unit/outline/r",
+              "wall/description_2d(1)/limiter/unit/outline/z",
+              "wall/description_2d(1)/mobile/unit/outline(1)/r",
+              "wall/description_2d(1)/mobile/unit/outline(1)/z",
+              "wall/description_2d(1)/vessel/unit/annular/resistivity"
+            ]
+          },
+          {
+            "all_or_none": [
+              "iron_core/ids_properties/version_put/data_dictionary",
+              "iron_core/segment/geometry/outline/r",
+              "iron_core/segment/geometry/outline/z",
+              "iron_core/segment/b_field",
+              "iron_core/segment/permeability_relative"
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness"
+                ]
+              },
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+                  "pf_active/coil/element(1)/geometry/outline/z(1:5)"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/rectangle/r",
+                  "pf_active/coil/element(1)/geometry/rectangle/z",
+                  "pf_active/coil/element(1)/geometry/rectangle/width",
+                  "pf_active/coil/element(1)/geometry/rectangle/height"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/outline/r",
+                  "pf_passive/loop/element(1)/geometry/outline/z"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/rectangle/r",
+                  "pf_passive/loop/element(1)/geometry/rectangle/z",
+                  "pf_passive/loop/element(1)/geometry/rectangle/width",
+                  "pf_passive/loop/element(1)/geometry/rectangle/height"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/oblique/r",
+                  "pf_passive/loop/element(1)/geometry/oblique/z",
+                  "pf_passive/loop/element(1)/geometry/oblique/alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/beta",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+                ]
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "pf_active/supply/voltage/data",
+          "equilibrium/ids_properties/version_put/data_dictionary",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "pf_active/ids_properties/version_put/data_dictionary",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/coil/resistance",
+          "pf_active/coil/element(1)/geometry/geometry_type",
+          "pf_passive/ids_properties/version_put/data_dictionary",
+          "pf_passive/loop/resistance",
+          "pf_passive/loop/element(1)/geometry/geometry_type",
+          "wall/ids_properties/version_put/data_dictionary",
+          "wall/description_2d(1)/limiter/unit/outline/r",
+          "wall/description_2d(1)/limiter/unit/outline/z",
+          "wall/description_2d(1)/mobile/unit/outline(1)/r",
+          "wall/description_2d(1)/mobile/unit/outline(1)/z",
+          "wall/description_2d(1)/vessel/unit/annular/resistivity",
+          "iron_core/ids_properties/version_put/data_dictionary",
+          "iron_core/segment/geometry/outline/r",
+          "iron_core/segment/geometry/outline/z",
+          "iron_core/segment/b_field",
+          "iron_core/segment/permeability_relative",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+          "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+          "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+          "pf_active/coil/element(1)/geometry/rectangle/r",
+          "pf_active/coil/element(1)/geometry/rectangle/z",
+          "pf_active/coil/element(1)/geometry/rectangle/width",
+          "pf_active/coil/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/outline/r",
+          "pf_passive/loop/element(1)/geometry/outline/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/r",
+          "pf_passive/loop/element(1)/geometry/rectangle/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/width",
+          "pf_passive/loop/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/oblique/r",
+          "pf_passive/loop/element(1)/geometry/oblique/z",
+          "pf_passive/loop/element(1)/geometry/oblique/alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/beta",
+          "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      },
+      {
+        "file": "nice_imas_inv_input.yaml",
+        "rel_path": "NICE/input_interfaces/nice_imas_inv_input.yaml",
+        "executable_name": "nice_imas_inv",
+        "code_name": "NICE",
+        "url": "https://gitlab.inria.fr/blfauger/nice",
+        "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time(1)",
+              {
+                "equilibrium/time_slice(1)/global_quantities/ip": {
+                  "value_range": "(-inf, 1000000000.0]"
+                }
+              },
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice(1)/boundary/outline/r",
+              "equilibrium/time_slice(1)/boundary/outline/z",
+              "equilibrium/ids_properties/version_put/data_dictionary",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "pf_active/ids_properties/version_put/data_dictionary",
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/coil/resistance",
+              {
+                "pf_active/coil/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "pf_passive/ids_properties/version_put/data_dictionary",
+              "pf_passive/loop/resistance",
+              {
+                "pf_passive/loop/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "wall/ids_properties/version_put/data_dictionary",
+              "wall/description_2d(1)/limiter/unit/outline/r",
+              "wall/description_2d(1)/limiter/unit/outline/z",
+              "wall/description_2d(1)/mobile/unit/outline(1)/r",
+              "wall/description_2d(1)/mobile/unit/outline(1)/z",
+              "wall/description_2d(1)/vessel/unit/annular/resistivity"
+            ]
+          },
+          {
+            "all_or_none": [
+              "iron_core/ids_properties/version_put/data_dictionary",
+              "iron_core/segment/geometry/outline/r",
+              "iron_core/segment/geometry/outline/z",
+              "iron_core/segment/b_field",
+              "iron_core/segment/permeability_relative"
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness"
+                ]
+              },
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+                  "pf_active/coil/element(1)/geometry/outline/z(1:5)"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/rectangle/r",
+                  "pf_active/coil/element(1)/geometry/rectangle/z",
+                  "pf_active/coil/element(1)/geometry/rectangle/width",
+                  "pf_active/coil/element(1)/geometry/rectangle/height"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/outline/r",
+                  "pf_passive/loop/element(1)/geometry/outline/z"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/rectangle/r",
+                  "pf_passive/loop/element(1)/geometry/rectangle/z",
+                  "pf_passive/loop/element(1)/geometry/rectangle/width",
+                  "pf_passive/loop/element(1)/geometry/rectangle/height"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/oblique/r",
+                  "pf_passive/loop/element(1)/geometry/oblique/z",
+                  "pf_passive/loop/element(1)/geometry/oblique/alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/beta",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+                ]
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time(1)",
+          "equilibrium/time_slice(1)/global_quantities/ip",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice(1)/boundary/outline/r",
+          "equilibrium/time_slice(1)/boundary/outline/z",
+          "equilibrium/ids_properties/version_put/data_dictionary",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "pf_active/ids_properties/version_put/data_dictionary",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/coil/resistance",
+          "pf_active/coil/element(1)/geometry/geometry_type",
+          "pf_passive/ids_properties/version_put/data_dictionary",
+          "pf_passive/loop/resistance",
+          "pf_passive/loop/element(1)/geometry/geometry_type",
+          "wall/ids_properties/version_put/data_dictionary",
+          "wall/description_2d(1)/limiter/unit/outline/r",
+          "wall/description_2d(1)/limiter/unit/outline/z",
+          "wall/description_2d(1)/mobile/unit/outline(1)/r",
+          "wall/description_2d(1)/mobile/unit/outline(1)/z",
+          "wall/description_2d(1)/vessel/unit/annular/resistivity",
+          "iron_core/ids_properties/version_put/data_dictionary",
+          "iron_core/segment/geometry/outline/r",
+          "iron_core/segment/geometry/outline/z",
+          "iron_core/segment/b_field",
+          "iron_core/segment/permeability_relative",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+          "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+          "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+          "pf_active/coil/element(1)/geometry/rectangle/r",
+          "pf_active/coil/element(1)/geometry/rectangle/z",
+          "pf_active/coil/element(1)/geometry/rectangle/width",
+          "pf_active/coil/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/outline/r",
+          "pf_passive/loop/element(1)/geometry/outline/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/r",
+          "pf_passive/loop/element(1)/geometry/rectangle/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/width",
+          "pf_passive/loop/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/oblique/r",
+          "pf_passive/loop/element(1)/geometry/oblique/z",
+          "pf_passive/loop/element(1)/geometry/oblique/alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/beta",
+          "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      },
+      {
+        "file": "nice_imas_recon_input.yaml",
+        "rel_path": "NICE/input_interfaces/nice_imas_recon_input.yaml",
+        "executable_name": "nice_imas_recon",
+        "code_name": "NICE",
+        "url": "https://gitlab.inria.fr/blfauger/nice",
+        "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "magnetics/time(1)",
+              "magnetics/ip(1)/data",
+              "magnetics/b_field_pol_probe/field/data",
+              "magnetics/b_field_pol_probe/field/data_error_upper",
+              "magnetics/flux_loop/flux/data",
+              "magnetics/flux_loop/flux/data_error_upper",
+              "tf/b_field_phi_vacuum_r/data",
+              "pf_active/coil/current/data",
+              "interferometer/channel/line_of_sight/third_point/r",
+              {
+                "interferometer/channel/n_e_line/validity": {
+                  "value_range": "(-2, inf)"
+                }
+              },
+              "interferometer/channel/n_e_line/data",
+              "interferometer/channel/n_e_line/data_error_upper",
+              {
+                "polarimeter/channel": {
+                  "same_shape_as": "interferometer/channel"
+                }
+              },
+              "polarimeter/channel/faraday_angle/data",
+              "polarimeter/channel/faraday_angle/data_error_upper",
+              "mse/channel/polarization_angle/data",
+              "mse/channel/polarization_angle/data_error_upper",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/psi_magnetic_axis",
+              "core_profiles/profiles_1d/grid/psi_boundary",
+              "core_profiles/profiles_1d/pressure_thermal",
+              "magnetics/ip(1)/data",
+              "equilibrium/time(1)",
+              "equilibrium/ids_properties/version_put/data_dictionary",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "pf_active/ids_properties/version_put/data_dictionary",
+              "pf_active/coil/element/turns_with_sign",
+              "pf_active/coil/resistance",
+              {
+                "pf_active/coil/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2
+                  ]
+                }
+              },
+              "pf_passive/ids_properties/version_put/data_dictionary",
+              "pf_passive/loop/resistance",
+              {
+                "pf_passive/loop/element(1)/geometry/geometry_type": {
+                  "allowed_values": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "wall/ids_properties/version_put/data_dictionary",
+              "wall/description_2d(1)/limiter/unit/outline/r",
+              "wall/description_2d(1)/limiter/unit/outline/z",
+              "wall/description_2d(1)/mobile/unit/outline(1)/r",
+              "wall/description_2d(1)/mobile/unit/outline(1)/z",
+              "wall/description_2d(1)/vessel/unit/annular/resistivity"
+            ]
+          },
+          {
+            "all_or_none": [
+              "iron_core/ids_properties/version_put/data_dictionary",
+              "iron_core/segment/geometry/outline/r",
+              "iron_core/segment/geometry/outline/z",
+              "iron_core/segment/b_field",
+              "iron_core/segment/permeability_relative"
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness"
+                ]
+              },
+              {
+                "all_of": [
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+                  "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+                  "pf_active/coil/element(1)/geometry/outline/z(1:5)"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_active/coil/element(1)/geometry/rectangle/r",
+                  "pf_active/coil/element(1)/geometry/rectangle/z",
+                  "pf_active/coil/element(1)/geometry/rectangle/width",
+                  "pf_active/coil/element(1)/geometry/rectangle/height"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/outline/r",
+                  "pf_passive/loop/element(1)/geometry/outline/z"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/rectangle/r",
+                  "pf_passive/loop/element(1)/geometry/rectangle/z",
+                  "pf_passive/loop/element(1)/geometry/rectangle/width",
+                  "pf_passive/loop/element(1)/geometry/rectangle/height"
+                ]
+              },
+              {
+                "all_of": [
+                  "pf_passive/loop/element(1)/geometry/oblique/r",
+                  "pf_passive/loop/element(1)/geometry/oblique/z",
+                  "pf_passive/loop/element(1)/geometry/oblique/alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+                  "pf_passive/loop/element(1)/geometry/oblique/beta",
+                  "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+                ]
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "magnetics/time(1)",
+          "magnetics/ip(1)/data",
+          "magnetics/b_field_pol_probe/field/data",
+          "magnetics/b_field_pol_probe/field/data_error_upper",
+          "magnetics/flux_loop/flux/data",
+          "magnetics/flux_loop/flux/data_error_upper",
+          "tf/b_field_phi_vacuum_r/data",
+          "pf_active/coil/current/data",
+          "interferometer/channel/line_of_sight/third_point/r",
+          "interferometer/channel/n_e_line/validity",
+          "interferometer/channel/n_e_line/data",
+          "interferometer/channel/n_e_line/data_error_upper",
+          "polarimeter/channel",
+          "polarimeter/channel/faraday_angle/data",
+          "polarimeter/channel/faraday_angle/data_error_upper",
+          "mse/channel/polarization_angle/data",
+          "mse/channel/polarization_angle/data_error_upper",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/psi_magnetic_axis",
+          "core_profiles/profiles_1d/grid/psi_boundary",
+          "core_profiles/profiles_1d/pressure_thermal",
+          "magnetics/ip(1)/data",
+          "equilibrium/time(1)",
+          "equilibrium/ids_properties/version_put/data_dictionary",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "pf_active/ids_properties/version_put/data_dictionary",
+          "pf_active/coil/element/turns_with_sign",
+          "pf_active/coil/resistance",
+          "pf_active/coil/element(1)/geometry/geometry_type",
+          "pf_passive/ids_properties/version_put/data_dictionary",
+          "pf_passive/loop/resistance",
+          "pf_passive/loop/element(1)/geometry/geometry_type",
+          "wall/ids_properties/version_put/data_dictionary",
+          "wall/description_2d(1)/limiter/unit/outline/r",
+          "wall/description_2d(1)/limiter/unit/outline/z",
+          "wall/description_2d(1)/mobile/unit/outline(1)/r",
+          "wall/description_2d(1)/mobile/unit/outline(1)/z",
+          "wall/description_2d(1)/vessel/unit/annular/resistivity",
+          "iron_core/ids_properties/version_put/data_dictionary",
+          "iron_core/segment/geometry/outline/r",
+          "iron_core/segment/geometry/outline/z",
+          "iron_core/segment/b_field",
+          "iron_core/segment/permeability_relative",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+          "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+          "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+          "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+          "pf_active/coil/element(1)/geometry/rectangle/r",
+          "pf_active/coil/element(1)/geometry/rectangle/z",
+          "pf_active/coil/element(1)/geometry/rectangle/width",
+          "pf_active/coil/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/outline/r",
+          "pf_passive/loop/element(1)/geometry/outline/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/r",
+          "pf_passive/loop/element(1)/geometry/rectangle/z",
+          "pf_passive/loop/element(1)/geometry/rectangle/width",
+          "pf_passive/loop/element(1)/geometry/rectangle/height",
+          "pf_passive/loop/element(1)/geometry/oblique/r",
+          "pf_passive/loop/element(1)/geometry/oblique/z",
+          "pf_passive/loop/element(1)/geometry/oblique/alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+          "pf_passive/loop/element(1)/geometry/oblique/beta",
+          "pf_passive/loop/element(1)/geometry/oblique/length_beta"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "NICE has multiple modes, not all input data required for every mode / not all output data produced for each mode",
-    "input_paths": [
-      "wall/description_2d/limiter/unit/outline/r",
-      "wall/description_2d/limiter/unit/outline/z",
-      "wall/description_2d/vessel/unit/annular/centreline/r",
-      "wall/description_2d/vessel/unit/annular/centreline/z",
-      "wall/description_2d/vessel/unit/annular/thickness",
-      "wall/description_2d/vessel/unit/annular/resistivity",
-      "wall/description_2d/mobile/unit/outline/r",
-      "wall/description_2d/mobile/unit/outline/z",
-      "pf_active/coil/element/geometry/geometry_type",
-      "pf_active/coil/element/geometry/rectangle/r",
-      "pf_active/coil/element/geometry/rectangle/z",
-      "pf_active/coil/element/geometry/rectangle/width",
-      "pf_active/coil/element/geometry/rectangle/height",
-      "pf_active/coil/resistance",
+    "output_interfaces": [
+      {
+        "file": "nice_output.yaml",
+        "rel_path": "NICE/output_interfaces/nice_output.yaml",
+        "executable_name": [
+          "nice_imas_recon",
+          "nice_imas_inv",
+          "nice_imas_recon",
+          "nice_imas_dir"
+        ],
+        "code_name": "NICE",
+        "url": "https://gitlab.inria.fr/blfauger/nice",
+        "code_version": "master (6bb2eedada64f3a637e2da4e33b3b824b5e317a6)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "equilibrium/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/boundary/type",
+              "equilibrium/time_slice/boundary/outline/r",
+              "equilibrium/time_slice/boundary/outline/z",
+              "equilibrium/time_slice/boundary/psi",
+              {
+                "equilibrium/time_slice/boundary/psi_norm": {
+                  "allowed_values": [
+                    1.0
+                  ]
+                }
+              },
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/geometric_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/boundary/closest_wall_point/r",
+              "equilibrium/time_slice/boundary/closest_wall_point/z",
+              "equilibrium/time_slice/boundary/closest_wall_point/distance",
+              "equilibrium/time_slice/contour_tree/node",
+              {
+                "equilibrium/time_slice/contour_tree/node(1)/critical_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              {
+                "equilibrium/time_slice/contour_tree/node(2)/critical_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/contour_tree/node/r",
+              "equilibrium/time_slice/contour_tree/node/z",
+              "equilibrium/time_slice/contour_tree/node/psi",
+              "equilibrium/time_slice/contour_tree/node/levelset(1:2)/r",
+              "equilibrium/time_slice/contour_tree/node/levelset(1:2)/z",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/beta_pol_error_upper",
+              "equilibrium/time_slice/global_quantities/beta_tor",
+              "equilibrium/time_slice/global_quantities/beta_tor_error_upper",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/ip_error_upper",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/global_quantities/li_3_error_upper",
+              "equilibrium/time_slice/global_quantities/volume",
+              "equilibrium/time_slice/global_quantities/volume_error_upper",
+              "equilibrium/time_slice/global_quantities/area",
+              "equilibrium/time_slice/global_quantities/area_error_upper",
+              "equilibrium/time_slice/global_quantities/surface",
+              "equilibrium/time_slice/global_quantities/surface_error_upper",
+              "equilibrium/time_slice/global_quantities/length_pol",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+              "equilibrium/time_slice/global_quantities/q_axis",
+              "equilibrium/time_slice/global_quantities/q_axis_error_upper",
+              "equilibrium/time_slice/global_quantities/q_95",
+              "equilibrium/time_slice/global_quantities/q_min/value",
+              "equilibrium/time_slice/global_quantities/q_min/rho_tor_norm",
+              "equilibrium/time_slice/global_quantities/energy_mhd",
+              "equilibrium/time_slice/global_quantities/energy_mhd_error_upper",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/phi_error_upper",
+              "equilibrium/time_slice/profiles_1d/pressure",
+              "equilibrium/time_slice/profiles_1d/pressure_error_upper",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/f_error_upper",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+              "equilibrium/time_slice/profiles_1d/dpressure_dpsi_error_upper",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+              "equilibrium/time_slice/profiles_1d/f_df_dpsi_error_upper",
+              "equilibrium/time_slice/profiles_1d/j_phi",
+              "equilibrium/time_slice/profiles_1d/j_phi_error_upper",
+              "equilibrium/time_slice/profiles_1d/j_parallel",
+              "equilibrium/time_slice/profiles_1d/j_parallel_error_upper",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/q_error_upper",
+              "equilibrium/time_slice/profiles_1d/magnetic_shear",
+              "equilibrium/time_slice/profiles_1d/magnetic_shear_error_upper",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard_error_upper",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard_error_upper",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/rho_tor_error_upper",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm_error_upper",
+              "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+              "equilibrium/time_slice/profiles_1d/dpsi_drho_tor_error_upper",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/elongation_error_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper_error_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower_error_upper",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/volume_error_upper",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi_error_upper",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor_error_upper",
+              "equilibrium/time_slice/profiles_1d/area",
+              "equilibrium/time_slice/profiles_1d/area_error_upper",
+              "equilibrium/time_slice/profiles_1d/darea_dpsi",
+              "equilibrium/time_slice/profiles_1d/darea_drho_tor",
+              "equilibrium/time_slice/profiles_1d/surface",
+              "equilibrium/time_slice/profiles_1d/surface_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time_slice/profiles_1d/gm1_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm2_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm3_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm6",
+              "equilibrium/time_slice/profiles_1d/gm7",
+              "equilibrium/time_slice/profiles_1d/gm7_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm8",
+              "equilibrium/time_slice/profiles_1d/gm8_error_upper",
+              "equilibrium/time_slice/profiles_1d/gm9",
+              "equilibrium/time_slice/profiles_1d/gm9_error_upper",
+              "equilibrium/time_slice/profiles_1d/b_field_average",
+              "equilibrium/time_slice/profiles_1d/b_field_min",
+              "equilibrium/time_slice/profiles_1d/b_field_max",
+              "equilibrium/time_slice/grids_ggd/grid",
+              "equilibrium/time_slice/ggd/*",
+              "equilibrium/time_slice/ggd/r",
+              "equilibrium/time_slice/ggd/z",
+              "equilibrium/time_slice/ggd/psi",
+              "equilibrium/time_slice/ggd/b_field_r",
+              "equilibrium/time_slice/ggd/b_field_z",
+              "equilibrium/time_slice/ggd/b_field_phi",
+              "equilibrium/time_slice/ggd/j_phi",
+              "equilibrium/time_slice/ggd/phi",
+              "equilibrium/time_slice/constraints/*",
+              "equilibrium/time_slice/constraints/b_field_pol_probe/*",
+              "equilibrium/time_slice/constraints/flux_loop/*",
+              "equilibrium/time_slice/constraints/n_e_line/*",
+              "equilibrium/time_slice/constraints/faraday_angle/*",
+              "equilibrium/time_slice/constraints/mse_polarization_angle/*",
+              {
+                "core_profiles/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/density_error_upper",
+              "core_profiles/profiles_1d/electrons/density_error_lower",
+              {
+                "pf_active/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "pf_active/coil/current/data"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/ids_properties/homogeneous_time",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/boundary/type",
+          "equilibrium/time_slice/boundary/outline/r",
+          "equilibrium/time_slice/boundary/outline/z",
+          "equilibrium/time_slice/boundary/psi",
+          "equilibrium/time_slice/boundary/psi_norm",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/boundary/closest_wall_point/r",
+          "equilibrium/time_slice/boundary/closest_wall_point/z",
+          "equilibrium/time_slice/boundary/closest_wall_point/distance",
+          "equilibrium/time_slice/contour_tree/node",
+          "equilibrium/time_slice/contour_tree/node(1)/critical_type",
+          "equilibrium/time_slice/contour_tree/node(2)/critical_type",
+          "equilibrium/time_slice/contour_tree/node/r",
+          "equilibrium/time_slice/contour_tree/node/z",
+          "equilibrium/time_slice/contour_tree/node/psi",
+          "equilibrium/time_slice/contour_tree/node/levelset(1:2)/r",
+          "equilibrium/time_slice/contour_tree/node/levelset(1:2)/z",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/beta_pol_error_upper",
+          "equilibrium/time_slice/global_quantities/beta_tor",
+          "equilibrium/time_slice/global_quantities/beta_tor_error_upper",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/ip_error_upper",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/global_quantities/li_3_error_upper",
+          "equilibrium/time_slice/global_quantities/volume",
+          "equilibrium/time_slice/global_quantities/volume_error_upper",
+          "equilibrium/time_slice/global_quantities/area",
+          "equilibrium/time_slice/global_quantities/area_error_upper",
+          "equilibrium/time_slice/global_quantities/surface",
+          "equilibrium/time_slice/global_quantities/surface_error_upper",
+          "equilibrium/time_slice/global_quantities/length_pol",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi",
+          "equilibrium/time_slice/global_quantities/q_axis",
+          "equilibrium/time_slice/global_quantities/q_axis_error_upper",
+          "equilibrium/time_slice/global_quantities/q_95",
+          "equilibrium/time_slice/global_quantities/q_min/value",
+          "equilibrium/time_slice/global_quantities/q_min/rho_tor_norm",
+          "equilibrium/time_slice/global_quantities/energy_mhd",
+          "equilibrium/time_slice/global_quantities/energy_mhd_error_upper",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/phi_error_upper",
+          "equilibrium/time_slice/profiles_1d/pressure",
+          "equilibrium/time_slice/profiles_1d/pressure_error_upper",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/f_error_upper",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+          "equilibrium/time_slice/profiles_1d/dpressure_dpsi_error_upper",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+          "equilibrium/time_slice/profiles_1d/f_df_dpsi_error_upper",
+          "equilibrium/time_slice/profiles_1d/j_phi",
+          "equilibrium/time_slice/profiles_1d/j_phi_error_upper",
+          "equilibrium/time_slice/profiles_1d/j_parallel",
+          "equilibrium/time_slice/profiles_1d/j_parallel_error_upper",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/q_error_upper",
+          "equilibrium/time_slice/profiles_1d/magnetic_shear",
+          "equilibrium/time_slice/profiles_1d/magnetic_shear_error_upper",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard_error_upper",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard_error_upper",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/rho_tor_error_upper",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm_error_upper",
+          "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+          "equilibrium/time_slice/profiles_1d/dpsi_drho_tor_error_upper",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/elongation_error_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper_error_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower_error_upper",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/volume_error_upper",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi_error_upper",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor_error_upper",
+          "equilibrium/time_slice/profiles_1d/area",
+          "equilibrium/time_slice/profiles_1d/area_error_upper",
+          "equilibrium/time_slice/profiles_1d/darea_dpsi",
+          "equilibrium/time_slice/profiles_1d/darea_drho_tor",
+          "equilibrium/time_slice/profiles_1d/surface",
+          "equilibrium/time_slice/profiles_1d/surface_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time_slice/profiles_1d/gm1_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm2_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm3_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm6",
+          "equilibrium/time_slice/profiles_1d/gm7",
+          "equilibrium/time_slice/profiles_1d/gm7_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm8",
+          "equilibrium/time_slice/profiles_1d/gm8_error_upper",
+          "equilibrium/time_slice/profiles_1d/gm9",
+          "equilibrium/time_slice/profiles_1d/gm9_error_upper",
+          "equilibrium/time_slice/profiles_1d/b_field_average",
+          "equilibrium/time_slice/profiles_1d/b_field_min",
+          "equilibrium/time_slice/profiles_1d/b_field_max",
+          "equilibrium/time_slice/grids_ggd/grid",
+          "equilibrium/time_slice/ggd/*",
+          "equilibrium/time_slice/ggd/r",
+          "equilibrium/time_slice/ggd/z",
+          "equilibrium/time_slice/ggd/psi",
+          "equilibrium/time_slice/ggd/b_field_r",
+          "equilibrium/time_slice/ggd/b_field_z",
+          "equilibrium/time_slice/ggd/b_field_phi",
+          "equilibrium/time_slice/ggd/j_phi",
+          "equilibrium/time_slice/ggd/phi",
+          "equilibrium/time_slice/constraints/*",
+          "equilibrium/time_slice/constraints/b_field_pol_probe/*",
+          "equilibrium/time_slice/constraints/flux_loop/*",
+          "equilibrium/time_slice/constraints/n_e_line/*",
+          "equilibrium/time_slice/constraints/faraday_angle/*",
+          "equilibrium/time_slice/constraints/mse_polarization_angle/*",
+          "core_profiles/ids_properties/homogeneous_time",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/density_error_upper",
+          "core_profiles/profiles_1d/electrons/density_error_lower",
+          "pf_active/ids_properties/homogeneous_time",
+          "pf_active/coil/current/data"
+        ],
+        "invalid_paths": [
+          "equilibrium/time_slice/grids_ggd/grid"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
+      "equilibrium/vacuum_toroidal_field/r0",
+      "equilibrium/vacuum_toroidal_field/b0",
+      "equilibrium/time_slice/global_quantities/ip",
+      "equilibrium/time_slice/profiles_1d/psi",
+      "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+      "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+      "pf_active/coil/current/data",
+      "equilibrium/time_slice/ggd/psi/values",
+      "equilibrium/ids_properties/version_put/data_dictionary",
+      "pf_active/ids_properties/version_put/data_dictionary",
       "pf_active/coil/element/turns_with_sign",
-      "pf_active/coil/element/geometry/outline/r",
-      "pf_active/coil/element/geometry/outline/z",
-      "pf_active/circuit/connections",
-      "pf_active/supply",
-      "pf_active/coil",
-      "pf_passive/loop/element/geometry/geometry_type",
-      "pf_passive/loop/element/geometry/outline/r",
-      "pf_passive/loop/element/geometry/outline/z",
-      "pf_passive/loop/resistivity",
-      "pf_passive/loop/element/geometry/rectangle/r",
-      "pf_passive/loop/element/geometry/rectangle/z",
-      "pf_passive/loop/element/geometry/rectangle/width",
-      "pf_passive/loop/element/geometry/rectangle/height",
-      "pf_passive/loop/element/geometry/oblique/r",
-      "pf_passive/loop/element/geometry/oblique/z",
-      "pf_passive/loop/element/geometry/oblique/alpha",
-      "pf_passive/loop/element/geometry/oblique/beta",
-      "pf_passive/loop/element/geometry/oblique/length_alpha",
-      "pf_passive/loop/element/geometry/oblique/length_beta",
-      "magnetics/b_field_pol_probe/toroidal_angle",
-      "magnetics/b_field_pol_probe/position/r",
-      "magnetics/b_field_pol_probe/position/z",
-      "magnetics/b_field_pol_probe/poloidal_angle",
-      "magnetics/flux_loop/position/r",
-      "magnetics/flux_loop/position/z",
-      "magnetics/flux_loop/position/phi",
-      "tf/r0",
-      "interferometer/channel/line_of_sight/first_point/r",
-      "interferometer/channel/line_of_sight/first_point/z",
-      "interferometer/channel/line_of_sight/second_point/r",
-      "interferometer/channel/line_of_sight/second_point/z",
-      "mse/channel/active_spatial_resolution/centre/r",
-      "mse/channel/active_spatial_resolution/centre/z",
-      "mse/channel/active_spatial_resolution/geometric_coefficients",
+      "pf_active/coil/resistance",
+      "pf_active/coil/element(1)/geometry/geometry_type",
+      "pf_passive/ids_properties/version_put/data_dictionary",
+      "pf_passive/loop/resistance",
+      "pf_passive/loop/element(1)/geometry/geometry_type",
+      "wall/ids_properties/version_put/data_dictionary",
+      "wall/description_2d(1)/limiter/unit/outline/r",
+      "wall/description_2d(1)/limiter/unit/outline/z",
+      "wall/description_2d(1)/mobile/unit/outline(1)/r",
+      "wall/description_2d(1)/mobile/unit/outline(1)/z",
+      "wall/description_2d(1)/vessel/unit/annular/resistivity",
+      "iron_core/ids_properties/version_put/data_dictionary",
       "iron_core/segment/geometry/outline/r",
       "iron_core/segment/geometry/outline/z",
       "iron_core/segment/b_field",
       "iron_core/segment/permeability_relative",
-      "magnetics/time",
-      "magnetics/ip/data",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+      "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+      "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+      "pf_active/coil/element(1)/geometry/rectangle/r",
+      "pf_active/coil/element(1)/geometry/rectangle/z",
+      "pf_active/coil/element(1)/geometry/rectangle/width",
+      "pf_active/coil/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/outline/r",
+      "pf_passive/loop/element(1)/geometry/outline/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/r",
+      "pf_passive/loop/element(1)/geometry/rectangle/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/width",
+      "pf_passive/loop/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/oblique/r",
+      "pf_passive/loop/element(1)/geometry/oblique/z",
+      "pf_passive/loop/element(1)/geometry/oblique/alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/beta",
+      "pf_passive/loop/element(1)/geometry/oblique/length_beta",
+      "equilibrium/time_slice/global_quantities/ip",
+      "equilibrium/vacuum_toroidal_field/b0",
+      "equilibrium/time_slice/profiles_1d/psi",
+      "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
+      "equilibrium/time_slice/profiles_1d/f_df_dpsi",
+      "pf_active/supply/voltage/data",
+      "equilibrium/ids_properties/version_put/data_dictionary",
+      "equilibrium/vacuum_toroidal_field/r0",
+      "pf_active/ids_properties/version_put/data_dictionary",
+      "pf_active/coil/element/turns_with_sign",
+      "pf_active/coil/resistance",
+      "pf_active/coil/element(1)/geometry/geometry_type",
+      "pf_passive/ids_properties/version_put/data_dictionary",
+      "pf_passive/loop/resistance",
+      "pf_passive/loop/element(1)/geometry/geometry_type",
+      "wall/ids_properties/version_put/data_dictionary",
+      "wall/description_2d(1)/limiter/unit/outline/r",
+      "wall/description_2d(1)/limiter/unit/outline/z",
+      "wall/description_2d(1)/mobile/unit/outline(1)/r",
+      "wall/description_2d(1)/mobile/unit/outline(1)/z",
+      "wall/description_2d(1)/vessel/unit/annular/resistivity",
+      "iron_core/ids_properties/version_put/data_dictionary",
+      "iron_core/segment/geometry/outline/r",
+      "iron_core/segment/geometry/outline/z",
+      "iron_core/segment/b_field",
+      "iron_core/segment/permeability_relative",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+      "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+      "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+      "pf_active/coil/element(1)/geometry/rectangle/r",
+      "pf_active/coil/element(1)/geometry/rectangle/z",
+      "pf_active/coil/element(1)/geometry/rectangle/width",
+      "pf_active/coil/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/outline/r",
+      "pf_passive/loop/element(1)/geometry/outline/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/r",
+      "pf_passive/loop/element(1)/geometry/rectangle/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/width",
+      "pf_passive/loop/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/oblique/r",
+      "pf_passive/loop/element(1)/geometry/oblique/z",
+      "pf_passive/loop/element(1)/geometry/oblique/alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/beta",
+      "pf_passive/loop/element(1)/geometry/oblique/length_beta",
+      "equilibrium/time(1)",
+      "equilibrium/time_slice(1)/global_quantities/ip",
+      "equilibrium/vacuum_toroidal_field/b0",
+      "equilibrium/time_slice(1)/boundary/outline/r",
+      "equilibrium/time_slice(1)/boundary/outline/z",
+      "equilibrium/ids_properties/version_put/data_dictionary",
+      "equilibrium/vacuum_toroidal_field/r0",
+      "pf_active/ids_properties/version_put/data_dictionary",
+      "pf_active/coil/element/turns_with_sign",
+      "pf_active/coil/resistance",
+      "pf_active/coil/element(1)/geometry/geometry_type",
+      "pf_passive/ids_properties/version_put/data_dictionary",
+      "pf_passive/loop/resistance",
+      "pf_passive/loop/element(1)/geometry/geometry_type",
+      "wall/ids_properties/version_put/data_dictionary",
+      "wall/description_2d(1)/limiter/unit/outline/r",
+      "wall/description_2d(1)/limiter/unit/outline/z",
+      "wall/description_2d(1)/mobile/unit/outline(1)/r",
+      "wall/description_2d(1)/mobile/unit/outline(1)/z",
+      "wall/description_2d(1)/vessel/unit/annular/resistivity",
+      "iron_core/ids_properties/version_put/data_dictionary",
+      "iron_core/segment/geometry/outline/r",
+      "iron_core/segment/geometry/outline/z",
+      "iron_core/segment/b_field",
+      "iron_core/segment/permeability_relative",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+      "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+      "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+      "pf_active/coil/element(1)/geometry/rectangle/r",
+      "pf_active/coil/element(1)/geometry/rectangle/z",
+      "pf_active/coil/element(1)/geometry/rectangle/width",
+      "pf_active/coil/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/outline/r",
+      "pf_passive/loop/element(1)/geometry/outline/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/r",
+      "pf_passive/loop/element(1)/geometry/rectangle/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/width",
+      "pf_passive/loop/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/oblique/r",
+      "pf_passive/loop/element(1)/geometry/oblique/z",
+      "pf_passive/loop/element(1)/geometry/oblique/alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/beta",
+      "pf_passive/loop/element(1)/geometry/oblique/length_beta",
+      "magnetics/time(1)",
+      "magnetics/ip(1)/data",
       "magnetics/b_field_pol_probe/field/data",
       "magnetics/b_field_pol_probe/field/data_error_upper",
       "magnetics/flux_loop/flux/data",
@@ -2439,18 +8471,55 @@ const CODES = [
       "core_profiles/profiles_1d/grid/psi_magnetic_axis",
       "core_profiles/profiles_1d/grid/psi_boundary",
       "core_profiles/profiles_1d/pressure_thermal",
+      "magnetics/ip(1)/data",
+      "equilibrium/time(1)",
+      "equilibrium/ids_properties/version_put/data_dictionary",
       "equilibrium/vacuum_toroidal_field/r0",
-      "equilibrium/vacuum_toroidal_field/b0",
-      "equilibrium/time_slice/global_quantities/ip",
-      "equilibrium/time_slice/profiles_1d/psi",
-      "equilibrium/time_slice/profiles_1d/dpressure_dpsi",
-      "equilibrium/time_slice/profiles_1d/f_df_dpsi",
-      "equilibrium/time_slice/ggd/psi/values",
-      "equilibrium/time_slice/boundary/outline/r",
-      "equilibrium/time_slice/boundary/outline/z",
-      "pf_active/supply/voltage/data"
+      "pf_active/ids_properties/version_put/data_dictionary",
+      "pf_active/coil/element/turns_with_sign",
+      "pf_active/coil/resistance",
+      "pf_active/coil/element(1)/geometry/geometry_type",
+      "pf_passive/ids_properties/version_put/data_dictionary",
+      "pf_passive/loop/resistance",
+      "pf_passive/loop/element(1)/geometry/geometry_type",
+      "wall/ids_properties/version_put/data_dictionary",
+      "wall/description_2d(1)/limiter/unit/outline/r",
+      "wall/description_2d(1)/limiter/unit/outline/z",
+      "wall/description_2d(1)/mobile/unit/outline(1)/r",
+      "wall/description_2d(1)/mobile/unit/outline(1)/z",
+      "wall/description_2d(1)/vessel/unit/annular/resistivity",
+      "iron_core/ids_properties/version_put/data_dictionary",
+      "iron_core/segment/geometry/outline/r",
+      "iron_core/segment/geometry/outline/z",
+      "iron_core/segment/b_field",
+      "iron_core/segment/permeability_relative",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/centreline/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/thickness",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_inner/z",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/r",
+      "wall/description_2d(1)/vessel/unit(1:2)/annular/outline_outer/z",
+      "pf_active/coil/element(1)/geometry/outline/r(1:5)",
+      "pf_active/coil/element(1)/geometry/outline/z(1:5)",
+      "pf_active/coil/element(1)/geometry/rectangle/r",
+      "pf_active/coil/element(1)/geometry/rectangle/z",
+      "pf_active/coil/element(1)/geometry/rectangle/width",
+      "pf_active/coil/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/outline/r",
+      "pf_passive/loop/element(1)/geometry/outline/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/r",
+      "pf_passive/loop/element(1)/geometry/rectangle/z",
+      "pf_passive/loop/element(1)/geometry/rectangle/width",
+      "pf_passive/loop/element(1)/geometry/rectangle/height",
+      "pf_passive/loop/element(1)/geometry/oblique/r",
+      "pf_passive/loop/element(1)/geometry/oblique/z",
+      "pf_passive/loop/element(1)/geometry/oblique/alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/length_alpha",
+      "pf_passive/loop/element(1)/geometry/oblique/beta",
+      "pf_passive/loop/element(1)/geometry/oblique/length_beta"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "equilibrium/ids_properties/homogeneous_time",
       "equilibrium/vacuum_toroidal_field/r0",
       "equilibrium/vacuum_toroidal_field/b0",
@@ -2470,12 +8539,13 @@ const CODES = [
       "equilibrium/time_slice/boundary/closest_wall_point/z",
       "equilibrium/time_slice/boundary/closest_wall_point/distance",
       "equilibrium/time_slice/contour_tree/node",
-      "equilibrium/time_slice/contour_tree/node/critical_type",
+      "equilibrium/time_slice/contour_tree/node(1)/critical_type",
+      "equilibrium/time_slice/contour_tree/node(2)/critical_type",
       "equilibrium/time_slice/contour_tree/node/r",
       "equilibrium/time_slice/contour_tree/node/z",
       "equilibrium/time_slice/contour_tree/node/psi",
-      "equilibrium/time_slice/contour_tree/node/levelset/r",
-      "equilibrium/time_slice/contour_tree/node/levelset/z",
+      "equilibrium/time_slice/contour_tree/node/levelset(1:2)/r",
+      "equilibrium/time_slice/contour_tree/node/levelset(1:2)/z",
       "equilibrium/time_slice/global_quantities/beta_pol",
       "equilibrium/time_slice/global_quantities/beta_pol_error_upper",
       "equilibrium/time_slice/global_quantities/beta_tor",
@@ -2593,29 +8663,398 @@ const CODES = [
       "core_profiles/profiles_1d/electrons/density_error_lower",
       "pf_active/ids_properties/homogeneous_time",
       "pf_active/coil/current/data"
-    ],
-    "invalid_paths": [
-      "equilibrium/time_slice/grids_ggd/grid"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "PION",
-    "name": "PION",
+    "code_name": "PION",
     "url": "https://git.iter.org/projects/HEAT/repos/pion/browse",
-    "version": "develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "fortran_imas/pimas_antenna.f90 (ic_antennas input)",
-      "fortran_imas/pimas_cpr.f90 (core_profiles input)",
-      "fortran_imas/pimas_dist.f90 (distributions input)",
-      "fortran_imas/pimas_equ.f90 (equilibrium input)",
-      "fortran_imas/pimas_interp.f90 (reads grids from core_profiles, distribution_sources and equilibrium)",
-      "fortran_imas/pimas_nbi.f90 (nbi and distribution_sources input)",
-      "fortran_imas/pimas_outputs.f90 (output)"
+    "code_version": "develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "pion_input.yaml",
+        "rel_path": "PION/input_interfaces/pion_input.yaml",
+        "executable_name": null,
+        "code_name": "PION",
+        "url": "https://git.iter.org/projects/HEAT/repos/pion/browse",
+        "code_version": "develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/rho_pol_norm",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/global_quantities/ip",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/temperature",
+              "ic_antennas/antenna/frequency(1)",
+              "ic_antennas/antenna/power_launched",
+              "ic_antennas/antenna/module/strap/width_tor",
+              "ic_antennas/antenna/module/strap/phase",
+              "ic_antennas/antenna/module/strap/distance_to_conductor",
+              "ic_antennas/antenna/module/strap/outline/r",
+              "ic_antennas/antenna/module/strap/outline/phi",
+              "distributions/distribution/wave/type",
+              "distributions/distribution/species/type",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion/grid_subset",
+              "nbi/unit/power_launched",
+              "nbi/unit/energy",
+              "nbi/unit/species/a",
+              "nbi/unit/species/z_n",
+              "nbi/unit/beamlets_group/tangency_radius",
+              "distribution_sources/source/process/type",
+              "distribution_sources/source/process/nbi_energy",
+              "distribution_sources/source/global_quantities/particles",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/global_quantities/power",
+              "distribution_sources/source/global_quantities/energy",
+              "distribution_sources/source/global_quantities/shinethrough/power",
+              "distribution_sources/source/profiles_1d/grid/rho_pol_norm",
+              "distribution_sources/source/profiles_1d/grid/psi",
+              "distribution_sources/source/profiles_1d/grid/volume",
+              "distribution_sources/source/profiles_1d/particles"
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  "equilibrium/time_slice/profiles_1d/r_inboard",
+                  "equilibrium/time_slice/profiles_1d/r_outboard"
+                ]
+              },
+              {
+                "all_of": [
+                  "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+                  "equilibrium/time_slice/boundary/geometric_axis/r",
+                  "equilibrium/time_slice/boundary/minor_radius"
+                ]
+              }
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/profiles_1d/b_field_min",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/density_thermal"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/grid/rho_pol_norm",
+              "core_profiles/profiles_1d/grid/psi"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/density_thermal"
+            ]
+          },
+          {
+            "any_of": [
+              "nbi/unit/beam_power_fraction(1)",
+              "nbi/unit/beam_current_fraction"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/rho_pol_norm",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/global_quantities/ip",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/temperature",
+          "ic_antennas/antenna/frequency(1)",
+          "ic_antennas/antenna/power_launched",
+          "ic_antennas/antenna/module/strap/width_tor",
+          "ic_antennas/antenna/module/strap/phase",
+          "ic_antennas/antenna/module/strap/distance_to_conductor",
+          "ic_antennas/antenna/module/strap/outline/r",
+          "ic_antennas/antenna/module/strap/outline/phi",
+          "distributions/distribution/wave/type",
+          "distributions/distribution/species/type",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion/grid_subset",
+          "nbi/unit/power_launched",
+          "nbi/unit/energy",
+          "nbi/unit/species/a",
+          "nbi/unit/species/z_n",
+          "nbi/unit/beamlets_group/tangency_radius",
+          "distribution_sources/source/process/type",
+          "distribution_sources/source/process/nbi_energy",
+          "distribution_sources/source/global_quantities/particles",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/global_quantities/power",
+          "distribution_sources/source/global_quantities/energy",
+          "distribution_sources/source/global_quantities/shinethrough/power",
+          "distribution_sources/source/profiles_1d/grid/rho_pol_norm",
+          "distribution_sources/source/profiles_1d/grid/psi",
+          "distribution_sources/source/profiles_1d/grid/volume",
+          "distribution_sources/source/profiles_1d/particles",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/profiles_1d/b_field_min",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/density_thermal",
+          "core_profiles/profiles_1d/grid/rho_pol_norm",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "nbi/unit/beam_power_fraction(1)",
+          "nbi/unit/beam_current_fraction"
+        ],
+        "invalid_paths": [
+          "distribution_sources/source/global_quantities/energy",
+          "equilibrium/time_slice/profiles_1d/rho_pol_norm"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "pion_output.yaml",
+        "rel_path": "PION/output_interfaces/pion_output.yaml",
+        "executable_name": null,
+        "code_name": "PION",
+        "url": "https://git.iter.org/projects/HEAT/repos/pion/browse",
+        "code_version": "develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "waves/ids_properties/homogeneous_time",
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              "waves/coherent_wave/identifier/index_in_antenna",
+              "waves/coherent_wave/identifier/antenna_name",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/grid/psi",
+              "waves/coherent_wave/profiles_1d/grid/volume",
+              "waves/coherent_wave/profiles_1d/grid/area",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_tor",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/electrons/distribution_assumption",
+              "waves/coherent_wave/global_quantities/ion/label",
+              "waves/coherent_wave/global_quantities/ion/element/a",
+              "waves/coherent_wave/global_quantities/ion/element/z_n",
+              {
+                "waves/coherent_wave/global_quantities/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/ion/z_ion",
+              {
+                "waves/coherent_wave/global_quantities/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/profiles_1d/ion/label",
+              "waves/coherent_wave/profiles_1d/ion/element/a",
+              "waves/coherent_wave/profiles_1d/ion/element/z_n",
+              "waves/coherent_wave/profiles_1d/ion/element/atoms_n",
+              "waves/coherent_wave/profiles_1d/ion/z_ion",
+              "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
+              "waves/coherent_wave/global_quantities/ion/power_thermal",
+              "waves/coherent_wave/global_quantities/ion/distribution_assumption",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/vacuum_toroidal_field",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+              "distributions/distribution/profiles_1d/grid/psi",
+              "distributions/distribution/profiles_1d/grid/volume",
+              "distributions/distribution/profiles_1d/grid/area",
+              "distributions/vacuum_toroidal_field",
+              "distributions/distribution/wave",
+              "distributions/distribution/process",
+              "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/species/type/name",
+              "distributions/distribution/species/type/index",
+              "distributions/distribution/species/type/element/a",
+              {
+                "distributions/distribution/species/type/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/species/type/element/z_n",
+              "distributions/distribution/species/type/z_ion",
+              "distributions/distribution/global_quantities/collisions/ion/label",
+              "distributions/distribution/global_quantities/collisions/ion/element/a",
+              "distributions/distribution/global_quantities/collisions/ion/element/z_n",
+              {
+                "distributions/distribution/global_quantities/collisions/ion/element/atoms_n": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/global_quantities/collisions/ion/z_ion",
+              {
+                "distributions/distribution/global_quantities/collisions/ion/multiple_states_flag": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "distributions/distribution/profiles_1d/collisions/ion/label",
+              "distributions/distribution/profiles_1d/collisions/ion/element/a",
+              "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+              "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n",
+              "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+              "distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/thermalisation/particles",
+              "distributions/distribution/global_quantities/energy",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/global_quantities/energy_fast_parallel",
+              "distributions/distribution/profiles_1d/density",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/pressure_fast_parallel",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion(1)"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/grid/psi",
+          "waves/coherent_wave/profiles_1d/grid/volume",
+          "waves/coherent_wave/profiles_1d/grid/area",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/electrons/distribution_assumption",
+          "waves/coherent_wave/global_quantities/ion/label",
+          "waves/coherent_wave/global_quantities/ion/element/a",
+          "waves/coherent_wave/global_quantities/ion/element/z_n",
+          "waves/coherent_wave/global_quantities/ion/element/atoms_n",
+          "waves/coherent_wave/global_quantities/ion/z_ion",
+          "waves/coherent_wave/global_quantities/ion/multiple_states_flag",
+          "waves/coherent_wave/profiles_1d/ion/label",
+          "waves/coherent_wave/profiles_1d/ion/element/a",
+          "waves/coherent_wave/profiles_1d/ion/element/z_n",
+          "waves/coherent_wave/profiles_1d/ion/element/atoms_n",
+          "waves/coherent_wave/profiles_1d/ion/z_ion",
+          "waves/coherent_wave/profiles_1d/ion/multiple_states_flag",
+          "waves/coherent_wave/global_quantities/ion/power_thermal",
+          "waves/coherent_wave/global_quantities/ion/distribution_assumption",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/vacuum_toroidal_field",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+          "distributions/distribution/profiles_1d/grid/psi",
+          "distributions/distribution/profiles_1d/grid/volume",
+          "distributions/distribution/profiles_1d/grid/area",
+          "distributions/vacuum_toroidal_field",
+          "distributions/distribution/wave",
+          "distributions/distribution/process",
+          "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/species/type/name",
+          "distributions/distribution/species/type/index",
+          "distributions/distribution/species/type/element/a",
+          "distributions/distribution/species/type/element/atoms_n",
+          "distributions/distribution/species/type/element/z_n",
+          "distributions/distribution/species/type/z_ion",
+          "distributions/distribution/global_quantities/collisions/ion/label",
+          "distributions/distribution/global_quantities/collisions/ion/element/a",
+          "distributions/distribution/global_quantities/collisions/ion/element/z_n",
+          "distributions/distribution/global_quantities/collisions/ion/element/atoms_n",
+          "distributions/distribution/global_quantities/collisions/ion/z_ion",
+          "distributions/distribution/global_quantities/collisions/ion/multiple_states_flag",
+          "distributions/distribution/profiles_1d/collisions/ion/label",
+          "distributions/distribution/profiles_1d/collisions/ion/element/a",
+          "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
+          "distributions/distribution/profiles_1d/collisions/ion/element/atoms_n",
+          "distributions/distribution/profiles_1d/collisions/ion/z_ion",
+          "distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/thermalisation/particles",
+          "distributions/distribution/global_quantities/energy",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/global_quantities/energy_fast_parallel",
+          "distributions/distribution/profiles_1d/density",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/pressure_fast_parallel",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion(1)"
+        ],
+        "invalid_paths": [
+          "distributions/distribution/species/type/element/a",
+          "distributions/distribution/species/type/element/atoms_n",
+          "distributions/distribution/species/type/element/z_n",
+          "distributions/distribution/species/type/z_ion"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/profiles_1d/psi",
       "equilibrium/time_slice/profiles_1d/rho_pol_norm",
       "equilibrium/time_slice/profiles_1d/rho_tor_norm",
@@ -2626,25 +9065,12 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/volume",
       "equilibrium/time_slice/profiles_1d/dvolume_drho_tor",
       "equilibrium/time_slice/profiles_1d/q",
-      "equilibrium/time_slice/profiles_1d/r_inboard",
-      "equilibrium/time_slice/profiles_1d/r_outboard",
-      "equilibrium/time_slice/global_quantities/magnetic_axis/r",
-      "equilibrium/time_slice/boundary/geometric_axis/r",
-      "equilibrium/time_slice/boundary/minor_radius",
-      "equilibrium/time_slice/profiles_1d/b_field_min",
-      "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
       "equilibrium/time_slice/global_quantities/ip",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/electrons/density",
-      "core_profiles/profiles_1d/electrons/density_thermal",
       "core_profiles/profiles_1d/electrons/temperature",
-      "core_profiles/profiles_1d/grid/rho_pol_norm",
-      "core_profiles/profiles_1d/grid/psi",
-      "core_profiles/profiles_1d/ion/density",
-      "core_profiles/profiles_1d/ion/density_thermal",
       "core_profiles/profiles_1d/ion/temperature",
-      "ic_antennas/antenna/frequency",
+      "ic_antennas/antenna/frequency(1)",
       "ic_antennas/antenna/power_launched",
       "ic_antennas/antenna/module/strap/width_tor",
       "ic_antennas/antenna/module/strap/phase",
@@ -2659,8 +9085,6 @@ const CODES = [
       "nbi/unit/energy",
       "nbi/unit/species/a",
       "nbi/unit/species/z_n",
-      "nbi/unit/beam_power_fraction",
-      "nbi/unit/beam_current_fraction",
       "nbi/unit/beamlets_group/tangency_radius",
       "distribution_sources/source/process/type",
       "distribution_sources/source/process/nbi_energy",
@@ -2673,9 +9097,24 @@ const CODES = [
       "distribution_sources/source/profiles_1d/grid/rho_pol_norm",
       "distribution_sources/source/profiles_1d/grid/psi",
       "distribution_sources/source/profiles_1d/grid/volume",
-      "distribution_sources/source/profiles_1d/particles"
+      "distribution_sources/source/profiles_1d/particles",
+      "equilibrium/time_slice/profiles_1d/r_inboard",
+      "equilibrium/time_slice/profiles_1d/r_outboard",
+      "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+      "equilibrium/time_slice/boundary/geometric_axis/r",
+      "equilibrium/time_slice/boundary/minor_radius",
+      "equilibrium/time_slice/profiles_1d/b_field_min",
+      "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+      "core_profiles/profiles_1d/electrons/density",
+      "core_profiles/profiles_1d/electrons/density_thermal",
+      "core_profiles/profiles_1d/grid/rho_pol_norm",
+      "core_profiles/profiles_1d/grid/psi",
+      "core_profiles/profiles_1d/ion/density",
+      "core_profiles/profiles_1d/ion/density_thermal",
+      "nbi/unit/beam_power_fraction(1)",
+      "nbi/unit/beam_current_fraction"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/coherent_wave/identifier/type",
       "waves/coherent_wave/identifier/index_in_antenna",
@@ -2748,32 +9187,168 @@ const CODES = [
       "distributions/distribution/profiles_1d/pressure_fast",
       "distributions/distribution/profiles_1d/pressure_fast_parallel",
       "distributions/distribution/ggd/grid",
-      "distributions/distribution/ggd/expansion"
-    ],
-    "invalid_paths": [
-      "distribution_sources/source/global_quantities/energy",
-      "distributions/distribution/species/type/element/a",
-      "distributions/distribution/species/type/element/atoms_n",
-      "distributions/distribution/species/type/element/z_n",
-      "distributions/distribution/species/type/z_ion",
-      "equilibrium/time_slice/profiles_1d/rho_pol_norm"
-    ],
-    "structural_errors": []
+      "distributions/distribution/ggd/expansion(1)"
+    ]
   },
   {
     "id": "RISK",
-    "name": "RISK",
+    "code_name": "RISK",
     "url": "https://git.iter.org/projects/HEAT/repos/risk/browse",
-    "version": "develop (bbc5c285de62ccc0844beba1458c7409ab08486d)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "select_sources_and_distributions.f90 (distribution_sources, distributions input selection)",
-      "read_geoparbeam.f90 (equilibrium, nbi, distribution_sources input)",
-      "read_geokinplasma.f90 (equilibrium, core_profiles input)",
-      "write_results.f90 (output)"
+    "code_version": "develop (bbc5c285de62ccc0844beba1458c7409ab08486d)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "risk_input.yaml",
+        "rel_path": "RISK/input_interfaces/risk_input.yaml",
+        "executable_name": null,
+        "code_name": "RISK",
+        "url": "https://git.iter.org/projects/HEAT/repos/risk/browse",
+        "code_version": "develop (bbc5c285de62ccc0844beba1458c7409ab08486d)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "workflow/time_loop/workflow_cycle/component/name": {
+                  "allowed_values": [
+                    "RISK"
+                  ]
+                }
+              },
+              "workflow/time_loop/workflow_cycle/component/time_interval",
+              "distribution_sources/source/process/type",
+              "distributions/distribution/process/type",
+              {
+                "distributions/distribution/ggd/grid/identifier/name": {
+                  "allowed_values": [
+                    "risk_xv"
+                  ]
+                }
+              },
+              "nbi/unit/name",
+              "distribution_sources/source/profiles_1d/particles",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "distribution_sources/source/process/name",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/species/ion/element/z_n",
+              "nbi/unit/energy",
+              "distribution_sources/source/markers/coordinate_identifier",
+              "distribution_sources/source/markers/weights",
+              "distribution_sources/source/markers/positions",
+              "nbi/unit/beam_current_fraction",
+              "nbi/unit/beam_power_fraction",
+              "distribution_sources/source/profiles_1d/grid/rho_tor",
+              "distribution_sources/source/global_quantities/power",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "distribution_sources/source/ggd/grid",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/temperature",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction",
+              "core_profiles/profiles_1d/zeff",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "core_profiles/profiles_1d/q",
+              "equilibrium/time_slice/profiles_2d/grid_type",
+              "equilibrium/time_slice/profiles_2d/r",
+              "equilibrium/time_slice/profiles_1d/b_field_max",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+              "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
+              "equilibrium/time_slice/global_quantities/ip"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/rho_tor_norm"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "workflow/time_loop/workflow_cycle/component/name",
+          "workflow/time_loop/workflow_cycle/component/time_interval",
+          "distribution_sources/source/process/type",
+          "distributions/distribution/process/type",
+          "distributions/distribution/ggd/grid/identifier/name",
+          "nbi/unit/name",
+          "distribution_sources/source/profiles_1d/particles",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "distribution_sources/source/process/name",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/species/ion/element/z_n",
+          "nbi/unit/energy",
+          "distribution_sources/source/markers/coordinate_identifier",
+          "distribution_sources/source/markers/weights",
+          "distribution_sources/source/markers/positions",
+          "nbi/unit/beam_current_fraction",
+          "nbi/unit/beam_power_fraction",
+          "distribution_sources/source/profiles_1d/grid/rho_tor",
+          "distribution_sources/source/global_quantities/power",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "distribution_sources/source/ggd/grid",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/temperature",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction",
+          "core_profiles/profiles_1d/zeff",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "core_profiles/profiles_1d/q",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/profiles_2d/r",
+          "equilibrium/time_slice/profiles_1d/b_field_max",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+          "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
+          "equilibrium/time_slice/global_quantities/ip",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/rho_tor_norm"
+        ],
+        "invalid_paths": [
+          "distribution_sources/source/process/name",
+          "workflow/time_loop/workflow_cycle/component/name"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "risk_output.yaml",
+        "rel_path": "RISK/output_interfaces/risk_output.yaml",
+        "executable_name": null,
+        "code_name": null,
+        "url": null,
+        "code_version": null,
+        "dd_version": null,
+        "schema_version": null,
+        "paths_structure": [],
+        "flat_paths": [],
+        "invalid_paths": [],
+        "structural_errors": [
+          "Invalid YAML: while scanning a simple key\n  in \"/home/alan/projects/imas-interfaces/site/../interfaces/RISK/output_interfaces/risk_output.yaml\", line 60, column 1\ncould not find expected ':'\n  in \"/home/alan/projects/imas-interfaces/site/../interfaces/RISK/output_interfaces/risk_output.yaml\", line 61, column 1"
+        ]
+      }
+    ],
+    "all_input_paths": [
       "workflow/time_loop/workflow_cycle/component/name",
       "workflow/time_loop/workflow_cycle/component/time_interval",
       "distribution_sources/source/process/type",
@@ -2797,8 +9372,6 @@ const CODES = [
       "distribution_sources/source/ggd/grid",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/grid/rho_tor",
-      "core_profiles/profiles_1d/grid/rho_tor_norm",
       "core_profiles/profiles_1d/electrons/density",
       "core_profiles/profiles_1d/electrons/temperature",
       "core_profiles/profiles_1d/ion/density",
@@ -2817,80 +9390,284 @@ const CODES = [
       "equilibrium/time_slice/global_quantities/magnetic_axis/r",
       "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
       "equilibrium/time_slice/global_quantities/magnetic_axis/z",
-      "equilibrium/time_slice/profiles_2d/grid/dim1",
-      "equilibrium/time_slice/profiles_2d/grid/dim2",
-      "equilibrium/time_slice/global_quantities/ip"
+      "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+      "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
+      "equilibrium/time_slice/global_quantities/ip",
+      "core_profiles/profiles_1d/grid/rho_tor",
+      "core_profiles/profiles_1d/grid/rho_tor_norm"
     ],
-    "output_paths": [
-      "distributions/ids_properties/homogeneous_time",
-      "distributions/distribution/species/type",
-      "distributions/distribution/species/ion/element/a",
-      "distributions/distribution/species/ion/element/z_n",
-      "distributions/distribution/gyro_type",
-      "distributions/distribution/profiles_1d/grid/rho_tor_norm",
-      "distributions/distribution/profiles_1d/grid/rho_tor",
-      "distributions/distribution/profiles_1d/grid/psi",
-      "distributions/distribution/profiles_1d/grid/volume",
-      "distributions/distribution/global_quantities/particles_n",
-      "distributions/distribution/global_quantities/particles_fast_n",
-      "distributions/distribution/global_quantities/energy",
-      "distributions/distribution/global_quantities/energy_fast",
-      "distributions/distribution/global_quantities/energy_fast_parallel",
-      "distributions/distribution/global_quantities/current_tor",
-      "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
-      "distributions/distribution/global_quantities/collisions/electrons/power_fast",
-      "distributions/distribution/global_quantities/collisions/electrons/torque_thermal_tor",
-      "distributions/distribution/global_quantities/collisions/electrons/torque_fast_tor",
-      "distributions/distribution/global_quantities/collisions/ion/power_thermal",
-      "distributions/distribution/global_quantities/collisions/ion/power_fast",
-      "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
-      "distributions/distribution/global_quantities/collisions/ion/torque_fast_tor",
-      "distributions/distribution/global_quantities/source/particles",
-      "distributions/distribution/global_quantities/source/power",
-      "distributions/distribution/profiles_1d/density",
-      "distributions/distribution/profiles_1d/density_fast",
-      "distributions/distribution/profiles_1d/pressure",
-      "distributions/distribution/profiles_1d/pressure_fast",
-      "distributions/distribution/profiles_1d/pressure_fast_parallel",
-      "distributions/distribution/profiles_1d/current_tor",
-      "distributions/distribution/profiles_1d/current_fast_tor",
-      "distributions/distribution/profiles_1d/torque_tor_j_radial",
-      "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
-      "distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor",
-      "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
-      "distributions/distribution/profiles_1d/collisions/ion/element/a",
-      "distributions/distribution/profiles_1d/collisions/ion/element/z_n",
-      "distributions/distribution/profiles_1d/collisions/ion/z_ion",
-      "distributions/distribution/global_quantities/collisions/ion/element/a",
-      "distributions/distribution/global_quantities/collisions/ion/element/z_n",
-      "distributions/distribution/global_quantities/collisions/ion/z_ion",
-      "distributions/distribution/profiles_1d/thermalisation/energy",
-      "distributions/distribution/profiles_1d/source/particles",
-      "distributions/distribution/is_delta_f",
-      "distributions/distribution/ggd/grid",
-      "distributions/distribution/ggd/expansion",
-      "distributions/distribution/process/*"
-    ],
-    "invalid_paths": [
-      "distribution_sources/source/process/name",
-      "workflow/time_loop/workflow_cycle/component/name"
-    ],
-    "structural_errors": []
+    "all_output_paths": []
   },
   {
     "id": "SPOT",
-    "name": "SPOT",
+    "code_name": "SPOT",
     "url": "https://git.iter.org/projects/HEAT/repos/spot/browse",
-    "version": "develop (3bcf549472e8666290c58619403aa75426a509a2)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "input.f90 (all input)",
-      "marker_source.f90 (markers from distribution_sources IDS)",
-      "inwhile.f90 (markers from distributions IDS)",
-      "output.f90 (output)"
+    "code_version": "develop (3bcf549472e8666290c58619403aa75426a509a2)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "spot_input.yaml",
+        "rel_path": "SPOT/input_interfaces/spot_input.yaml",
+        "executable_name": null,
+        "code_name": "SPOT",
+        "url": "https://git.iter.org/projects/HEAT/repos/spot/browse",
+        "code_version": "develop (3bcf549472e8666290c58619403aa75426a509a2)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "distributions/distribution/distribution/markers/weights",
+              "distribution_sources/source/ggd/grid",
+              "distribution_sources/source/ggd/particles",
+              "distribution_sources/source/profiles_1d/particles",
+              "distribution_sources/source/profiles_1d/markers/weights",
+              "nbi/unit/power_launched",
+              "distribution_sources/source/process/type/name",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/beta_pol",
+              "equilibrium/time_slice/global_quantities/li_3",
+              "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+              "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "distribution_sources/source/species/ion/element/a",
+              "distribution_sources/source/species/ion/element/z_n",
+              "distribution_sources/source/process_type",
+              "nbi/unit/energy",
+              "distribution_sources/source/markers(1)/coordinate_identifier",
+              "distribution_sources/source/markers/weights",
+              "distribution_sources/source/markers/positions",
+              "nbi/unit/name",
+              "nbi/unit/beam_current_fraction",
+              "nbi/unit/beam_power_fraction",
+              "distribution_sources/source/global_quantities/power",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/coordinate_system/grid/dim1",
+              "equilibrium/time_slice/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/coordinate_system/g11_covariant",
+              "equilibrium/time_slice/coordinate_system/g33_covariant",
+              "equilibrium/time_slice/coordinate_system/jacobian",
+              "equilibrium/time_slice/coordinate_system/r",
+              "equilibrium/time_slice/coordinate_system/z",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/profiles_2d/theta",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/b_field_psi",
+              "equilibrium/time_slice/profiles_2d/phi",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/z_eff",
+              "core_profiles/profiles_1d/q",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/trapped_fraction"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "distributions/distribution/distribution/markers/weights",
+          "distribution_sources/source/ggd/grid",
+          "distribution_sources/source/ggd/particles",
+          "distribution_sources/source/profiles_1d/particles",
+          "distribution_sources/source/profiles_1d/markers/weights",
+          "nbi/unit/power_launched",
+          "distribution_sources/source/process/type/name",
+          "equilibrium/time_slice/profiles_2d/grid_type",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/beta_pol",
+          "equilibrium/time_slice/global_quantities/li_3",
+          "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+          "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "distribution_sources/source/species/ion/element/a",
+          "distribution_sources/source/species/ion/element/z_n",
+          "distribution_sources/source/process_type",
+          "nbi/unit/energy",
+          "distribution_sources/source/markers(1)/coordinate_identifier",
+          "distribution_sources/source/markers/weights",
+          "distribution_sources/source/markers/positions",
+          "nbi/unit/name",
+          "nbi/unit/beam_current_fraction",
+          "nbi/unit/beam_power_fraction",
+          "distribution_sources/source/global_quantities/power",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/coordinate_system/grid/dim1",
+          "equilibrium/time_slice/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/coordinate_system/g11_covariant",
+          "equilibrium/time_slice/coordinate_system/g33_covariant",
+          "equilibrium/time_slice/coordinate_system/jacobian",
+          "equilibrium/time_slice/coordinate_system/r",
+          "equilibrium/time_slice/coordinate_system/z",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/profiles_2d/theta",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/b_field_psi",
+          "equilibrium/time_slice/profiles_2d/phi",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/z_eff",
+          "core_profiles/profiles_1d/q",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/trapped_fraction"
+        ],
+        "invalid_paths": [
+          "core_profiles/profiles_1d/z_eff",
+          "distribution_sources/source/process_type",
+          "distribution_sources/source/profiles_1d/markers/weights",
+          "distributions/distribution/distribution/markers/weights",
+          "equilibrium/time_slice/profiles_2d/b_field_psi"
+        ],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "spot_output.yaml",
+        "rel_path": "SPOT/output_interfaces/spot_output.yaml",
+        "executable_name": null,
+        "code_name": "SPOT",
+        "url": "https://git.iter.org/projects/HEAT/repos/spot/browse",
+        "code_version": "develop (3bcf549472e8666290c58619403aa75426a509a2)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distributions/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "distributions/distribution/species/type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "distributions/distribution/species/ion/element/a",
+              "distributions/distribution/species/ion/element/z_n",
+              "distributions/distribution/gyro_type",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+              "distributions/distribution/profiles_1d/grid/volume",
+              "distributions/distribution/global_quantities/particles_fast_n",
+              "distributions/distribution/global_quantities/energy_fast",
+              "distributions/distribution/global_quantities/current_tor",
+              "distributions/distribution/global_quantities/torque_tor_j_radial",
+              "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
+              "distributions/distribution/global_quantities/source(1:3)/identifier/type",
+              "distributions/distribution/global_quantities/source/particles",
+              "distributions/distribution/global_quantities/source/power",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/pressure_fast_parallel",
+              "distributions/distribution/profiles_1d/torque_tor_j_radial",
+              "distributions/distribution/profiles_1d/current_tor",
+              "distributions/distribution/profiles_1d/current_fast_tor",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_fast",
+              "distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor",
+              "distributions/distribution/profiles_1d/collisions/electrons/torque_fast_tor",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion/power_fast",
+              "distributions/distribution/profiles_1d/collisions/ion/torque_thermal_tor",
+              "distributions/distribution/profiles_1d/collisions/ion/torque_fast_tor",
+              "distributions/distribution/profiles_1d/thermalisation/particles",
+              "distributions/distribution/profiles_1d/thermalisation/momentum_tor",
+              "distributions/distribution/profiles_1d/thermalisation/energy",
+              "distributions/distribution/profiles_1d/source/particles",
+              "distributions/distribution/profiles_1d/source/momentum_tor",
+              "distributions/distribution/profiles_1d/source/energy",
+              "distributions/distribution/profiles_1d/source/identifier/type",
+              "distributions/distribution/process/type"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distributions/ids_properties/homogeneous_time",
+          "distributions/distribution/species/type",
+          "distributions/distribution/species/ion/element/a",
+          "distributions/distribution/species/ion/element/z_n",
+          "distributions/distribution/gyro_type",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+          "distributions/distribution/profiles_1d/grid/volume",
+          "distributions/distribution/global_quantities/particles_fast_n",
+          "distributions/distribution/global_quantities/energy_fast",
+          "distributions/distribution/global_quantities/current_tor",
+          "distributions/distribution/global_quantities/torque_tor_j_radial",
+          "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
+          "distributions/distribution/global_quantities/source(1:3)/identifier/type",
+          "distributions/distribution/global_quantities/source/particles",
+          "distributions/distribution/global_quantities/source/power",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/pressure_fast_parallel",
+          "distributions/distribution/profiles_1d/torque_tor_j_radial",
+          "distributions/distribution/profiles_1d/current_tor",
+          "distributions/distribution/profiles_1d/current_fast_tor",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_fast",
+          "distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor",
+          "distributions/distribution/profiles_1d/collisions/electrons/torque_fast_tor",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion/power_fast",
+          "distributions/distribution/profiles_1d/collisions/ion/torque_thermal_tor",
+          "distributions/distribution/profiles_1d/collisions/ion/torque_fast_tor",
+          "distributions/distribution/profiles_1d/thermalisation/particles",
+          "distributions/distribution/profiles_1d/thermalisation/momentum_tor",
+          "distributions/distribution/profiles_1d/thermalisation/energy",
+          "distributions/distribution/profiles_1d/source/particles",
+          "distributions/distribution/profiles_1d/source/momentum_tor",
+          "distributions/distribution/profiles_1d/source/energy",
+          "distributions/distribution/profiles_1d/source/identifier/type",
+          "distributions/distribution/process/type"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
       "distributions/distribution/distribution/markers/weights",
@@ -2905,8 +9682,8 @@ const CODES = [
       "equilibrium/time_slice/global_quantities/ip",
       "equilibrium/time_slice/global_quantities/beta_pol",
       "equilibrium/time_slice/global_quantities/li_3",
-      "equilibrium/time_slice/profiles_2d/grid/dim1",
-      "equilibrium/time_slice/profiles_2d/grid/dim2",
+      "equilibrium/time_slice/profiles_2d(1)/grid/dim1",
+      "equilibrium/time_slice/profiles_2d(1)/grid/dim2",
       "equilibrium/time_slice/global_quantities/magnetic_axis/r",
       "equilibrium/time_slice/global_quantities/magnetic_axis/z",
       "equilibrium/time_slice/boundary/geometric_axis/r",
@@ -2915,7 +9692,7 @@ const CODES = [
       "distribution_sources/source/species/ion/element/z_n",
       "distribution_sources/source/process_type",
       "nbi/unit/energy",
-      "distribution_sources/source/markers/coordinate_identifier",
+      "distribution_sources/source/markers(1)/coordinate_identifier",
       "distribution_sources/source/markers/weights",
       "distribution_sources/source/markers/positions",
       "nbi/unit/name",
@@ -2949,7 +9726,7 @@ const CODES = [
       "equilibrium/time_slice/profiles_1d/r_inboard",
       "equilibrium/time_slice/profiles_1d/trapped_fraction"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distributions/ids_properties/homogeneous_time",
       "distributions/distribution/species/type",
       "distributions/distribution/species/ion/element/a",
@@ -2965,7 +9742,7 @@ const CODES = [
       "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
       "distributions/distribution/global_quantities/collisions/ion/power_thermal",
       "distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor",
-      "distributions/distribution/global_quantities/source/identifier/type",
+      "distributions/distribution/global_quantities/source(1:3)/identifier/type",
       "distributions/distribution/global_quantities/source/particles",
       "distributions/distribution/global_quantities/source/power",
       "distributions/distribution/profiles_1d/density_fast",
@@ -2990,28 +9767,183 @@ const CODES = [
       "distributions/distribution/profiles_1d/source/energy",
       "distributions/distribution/profiles_1d/source/identifier/type",
       "distributions/distribution/process/type"
-    ],
-    "invalid_paths": [
-      "core_profiles/profiles_1d/z_eff",
-      "distribution_sources/source/process_type",
-      "distribution_sources/source/profiles_1d/markers/weights",
-      "distributions/distribution/distribution/markers/weights",
-      "equilibrium/time_slice/profiles_2d/b_field_psi"
-    ],
-    "structural_errors": []
+    ]
   },
   {
     "id": "STIXREDIST",
-    "name": "STIXREDIST",
+    "code_name": "STIXREDIST",
     "url": "https://git.iter.org/projects/HEAT/repos/stixredist/browse",
-    "version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
-    "data_dictionary_version": "3.42",
-    "interface_source_files": [
-      "src/IDS/stix_redist_imas2017.f (input)",
-      "src/IDS/write_ids_distrib.f90 (output)"
+    "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+    "dd_version": "3.42.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "stixredist_input.yaml",
+        "rel_path": "STIXREDIST/input_interfaces/stixredist_input.yaml",
+        "executable_name": null,
+        "code_name": "STIXREDIST",
+        "url": "https://git.iter.org/projects/HEAT/repos/stixredist/browse",
+        "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/multiple_states_flag",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "ic_antennas/antenna(1)/frequency",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_phi(1)",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/profiles_1d/k_perpendicular",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+              "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/ion/density_thermal",
+              "core_profiles/profiles_1d/ion/density"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/multiple_states_flag",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "ic_antennas/antenna(1)/frequency",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_phi(1)",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/profiles_1d/k_perpendicular",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
+          "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+          "core_profiles/profiles_1d/ion/density_thermal",
+          "core_profiles/profiles_1d/ion/density"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "stixredist_output.yaml",
+        "rel_path": "STIXREDIST/output_interfaces/stixredist_output.yaml",
+        "executable_name": null,
+        "code_name": "STIXREDIST",
+        "url": "https://git.iter.org/projects/HEAT/repos/stixredist/browse",
+        "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+        "dd_version": "3.42.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "distributions/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "distributions/distribution/wave",
+              "distributions/distribution/species/type",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+              "distributions/distribution/profiles_1d/density",
+              "distributions/distribution/profiles_1d/pressure",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast",
+              "distributions/distribution/profiles_1d/source/energy",
+              "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/collisions/ion",
+              "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+              "distributions/distribution/profiles_1d/global_quantities/collisions/ion",
+              "distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal",
+              "distributions/distribution/profiles_1d/global_quantities/particles_n",
+              "distributions/distribution/profiles_1d/global_quantities/energy",
+              "distributions/distribution/profiles_1d/global_quantities/source/power",
+              "distributions/distribution/ggd/grid",
+              "distributions/distribution/ggd/expansion(1)"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "distributions/ids_properties/homogeneous_time",
+          "distributions/distribution/wave",
+          "distributions/distribution/species/type",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/grid/rho_tor_norm",
+          "distributions/distribution/profiles_1d/density",
+          "distributions/distribution/profiles_1d/pressure",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast",
+          "distributions/distribution/profiles_1d/source/energy",
+          "distributions/distribution/profiles_1d/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/collisions/ion",
+          "distributions/distribution/profiles_1d/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/ion",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/particles_n",
+          "distributions/distribution/profiles_1d/global_quantities/energy",
+          "distributions/distribution/profiles_1d/global_quantities/source/power",
+          "distributions/distribution/ggd/grid",
+          "distributions/distribution/ggd/expansion(1)"
+        ],
+        "invalid_paths": [
+          "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/ion",
+          "distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal",
+          "distributions/distribution/profiles_1d/global_quantities/energy",
+          "distributions/distribution/profiles_1d/global_quantities/particles_n",
+          "distributions/distribution/profiles_1d/global_quantities/source/power"
+        ],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/vacuum_toroidal_field/b0",
       "equilibrium/time_slice/boundary/geometric_axis/r",
       "equilibrium/time_slice/boundary/minor_radius",
@@ -3027,13 +9959,11 @@ const CODES = [
       "core_profiles/profiles_1d/ion/multiple_states_flag",
       "core_profiles/profiles_1d/ion/element/a",
       "core_profiles/profiles_1d/ion/element/z_n",
-      "core_profiles/profiles_1d/ion/density_thermal",
-      "core_profiles/profiles_1d/ion/density",
       "core_profiles/profiles_1d/ion/temperature",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
-      "ic_antennas/antenna/frequency",
+      "ic_antennas/antenna(1)/frequency",
       "waves/coherent_wave/global_quantities/frequency",
-      "waves/coherent_wave/global_quantities/n_phi",
+      "waves/coherent_wave/global_quantities/n_phi(1)",
       "waves/coherent_wave/profiles_1d/grid/rho_tor",
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
       "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
@@ -3043,9 +9973,11 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/k_perpendicular",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude",
-      "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude"
+      "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
+      "core_profiles/profiles_1d/ion/density_thermal",
+      "core_profiles/profiles_1d/ion/density"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "distributions/ids_properties/homogeneous_time",
       "distributions/distribution/wave",
       "distributions/distribution/species/type",
@@ -3066,30 +9998,195 @@ const CODES = [
       "distributions/distribution/profiles_1d/global_quantities/energy",
       "distributions/distribution/profiles_1d/global_quantities/source/power",
       "distributions/distribution/ggd/grid",
-      "distributions/distribution/ggd/expansion"
-    ],
-    "invalid_paths": [
-      "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
-      "distributions/distribution/profiles_1d/global_quantities/collisions/ion",
-      "distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal",
-      "distributions/distribution/profiles_1d/global_quantities/energy",
-      "distributions/distribution/profiles_1d/global_quantities/particles_n",
-      "distributions/distribution/profiles_1d/global_quantities/source/power"
-    ],
-    "structural_errors": []
+      "distributions/distribution/ggd/expansion(1)"
+    ]
   },
   {
     "id": "TOMCAT",
-    "name": "TOMCAT",
+    "code_name": "TOMCAT",
     "url": "https://git.iter.org/projects/HEAT/repos/tomcat/browse",
-    "version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "fortran_sources/TOMCAT_module_ITER_upgrade2.f",
-      "read_distribution_imas.f90 (distributions input)"
+    "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "tomcat_input.yaml",
+        "rel_path": "TOMCAT/input_interfaces/tomcat_input.yaml",
+        "executable_name": null,
+        "code_name": "TOMCAT",
+        "url": "https://git.iter.org/projects/HEAT/repos/tomcat/browse",
+        "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/elongation",
+              "equilibrium/time_slice/boundary/triangularity_upper",
+              "equilibrium/time_slice/boundary/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/volume",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/ion/element/a",
+              "core_profiles/profiles_1d/ion/element/z_n",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/temperature",
+              "core_profiles/profiles_1d/grid/rho_tor",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "ic_antennas/antenna(1)/power_launched",
+              "ic_antennas/antenna/frequency",
+              "distributions/distribution/process/type",
+              "distributions/distribution/profiles_1d/grid/rho_tor",
+              "distributions/distribution/profiles_1d/density_fast",
+              "distributions/distribution/profiles_1d/pressure_fast"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "equilibrium/time_slice/global_quantities/magnetic_axis/r",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/elongation",
+          "equilibrium/time_slice/boundary/triangularity_upper",
+          "equilibrium/time_slice/boundary/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/ion/element/a",
+          "core_profiles/profiles_1d/ion/element/z_n",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/temperature",
+          "core_profiles/profiles_1d/grid/rho_tor",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "ic_antennas/antenna(1)/power_launched",
+          "ic_antennas/antenna/frequency",
+          "distributions/distribution/process/type",
+          "distributions/distribution/profiles_1d/grid/rho_tor",
+          "distributions/distribution/profiles_1d/density_fast",
+          "distributions/distribution/profiles_1d/pressure_fast"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": null,
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "tomcat_output.yaml",
+        "rel_path": "TOMCAT/output_interfaces/tomcat_output.yaml",
+        "executable_name": null,
+        "code_name": "TOMCAT",
+        "url": "https://git.iter.org/projects/HEAT/repos/tomcat/browse",
+        "code_version": "develop (edc7f67758114ba338ec318e79ce1813090a6862)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/time",
+              {
+                "waves/coherent_wave/identifier/type": {
+                  "allowed_values": [
+                    3
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/identifier/index_in_antenna": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    2
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/n_tor",
+              {
+                "waves/coherent_wave/global_quantities/electrons/distribution_assumption": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              {
+                "waves/coherent_wave/global_quantities/ion/distribution_assumption": {
+                  "allowed_values": [
+                    0
+                  ]
+                }
+              },
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/ion/power_thermal",
+              "waves/coherent_wave/global_quantities/power_n_tor(1)",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/power_inside",
+              "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+              "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+              "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/time",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/identifier/index_in_antenna",
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/n_tor",
+          "waves/coherent_wave/global_quantities/electrons/distribution_assumption",
+          "waves/coherent_wave/global_quantities/ion/distribution_assumption",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/ion/power_thermal",
+          "waves/coherent_wave/global_quantities/power_n_tor(1)",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/power_inside",
+          "waves/coherent_wave/profiles_1d/electrons/power_inside_thermal",
+          "waves/coherent_wave/profiles_1d/ion/power_inside_thermal",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
+          "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "equilibrium/time_slice/global_quantities/magnetic_axis/r",
       "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
       "equilibrium/vacuum_toroidal_field/r0",
@@ -3109,14 +10206,14 @@ const CODES = [
       "core_profiles/profiles_1d/ion/temperature",
       "core_profiles/profiles_1d/grid/rho_tor",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
-      "ic_antennas/antenna/power_launched",
+      "ic_antennas/antenna(1)/power_launched",
       "ic_antennas/antenna/frequency",
       "distributions/distribution/process/type",
       "distributions/distribution/profiles_1d/grid/rho_tor",
       "distributions/distribution/profiles_1d/density_fast",
       "distributions/distribution/profiles_1d/pressure_fast"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/time",
       "waves/coherent_wave/identifier/type",
@@ -3129,7 +10226,7 @@ const CODES = [
       "waves/coherent_wave/global_quantities/power",
       "waves/coherent_wave/global_quantities/electrons/power_thermal",
       "waves/coherent_wave/global_quantities/ion/power_thermal",
-      "waves/coherent_wave/global_quantities/power_n_tor",
+      "waves/coherent_wave/global_quantities/power_n_tor(1)",
       "waves/coherent_wave/profiles_1d/grid/rho_tor",
       "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
       "waves/coherent_wave/profiles_1d/power_density",
@@ -3141,25 +10238,428 @@ const CODES = [
       "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude"
+    ]
+  },
+  {
+    "id": "TORAX",
+    "code_name": "TORAX",
+    "url": "https://github.com/google-deepmind/torax/tree/main",
+    "code_version": "v1.7.3 (4aea2377385ba4dfe37b0ef4396374162af1314b)",
+    "dd_version": "4.0.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "torax_input.yaml",
+        "rel_path": "TORAX/input_interfaces/torax_input.yaml",
+        "executable_name": "run_simulation_main.py",
+        "code_name": "TORAX",
+        "url": "https://github.com/google-deepmind/torax/tree/main",
+        "code_version": "v1.7.3 (4aea2377385ba4dfe37b0ef4396374162af1314b)",
+        "dd_version": "4.0.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "core_profiles/profiles_1d/time",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/ion/density",
+              "core_profiles/profiles_1d/ion/name",
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/zeff",
+              "core_profiles/global_quantities/ip",
+              "core_profiles/global_quantities/v_loop",
+              "core_sources/source/identifier/name",
+              "core_sources/source/profiles_1d/grid/rho_tor_norm",
+              "core_sources/source/profiles_1d/time",
+              "core_sources/source/profiles_1d/j_parallel",
+              "core_sources/source/profiles_1d/total_ion_energy",
+              "core_sources/source/profiles_1d/electrons/energy",
+              "core_sources/source/profiles_1d/electrons/particles",
+              "equilibrium/vacuum_toroidal_field/r0",
+              "equilibrium/vacuum_toroidal_field/b0",
+              "equilibrium/time_slice/profiles_1d/psi",
+              "equilibrium/time_slice/profiles_1d/phi",
+              "equilibrium/time_slice/profiles_1d/r_inboard",
+              "equilibrium/time_slice/profiles_1d/r_outboard",
+              "equilibrium/time_slice/profiles_1d/f",
+              "equilibrium/time_slice/profiles_1d/j_phi",
+              "equilibrium/time_slice/profiles_1d/gm1",
+              "equilibrium/time",
+              "equilibrium/time_slice/profiles_1d/gm2",
+              "equilibrium/time_slice/profiles_1d/gm3",
+              "equilibrium/time_slice/profiles_1d/gm4",
+              "equilibrium/time_slice/profiles_1d/gm5",
+              "equilibrium/time_slice/profiles_1d/gm7",
+              "equilibrium/time_slice/profiles_1d/triangularity_upper",
+              "equilibrium/time_slice/profiles_1d/triangularity_lower",
+              "equilibrium/time_slice/profiles_1d/elongation",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "equilibrium/time_slice/boundary/type"
+            ]
+          },
+          {
+            "any_of": [
+              "core_profiles/profiles_1d/t_i_average",
+              "core_profiles/profiles_1d/ion/temperature"
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+              "equilibrium/time_slice/profiles_1d/volume"
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+              "equilibrium/time_slice/profiles_1d/rho_tor",
+              "equilibrium/time_slice/profiles_1d/phi"
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/phi"
+            ]
+          },
+          {
+            "any_of": [
+              "equilibrium/time_slice/profiles_1d/gm9",
+              {
+                "all_of": [
+                  "equilibrium/time_slice/profiles_1d/r_inboard",
+                  "equilibrium/time_slice/profiles_1d/r_outboard"
+                ]
+              }
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "core_profiles/profiles_1d/time",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/ion/density",
+          "core_profiles/profiles_1d/ion/name",
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/zeff",
+          "core_profiles/global_quantities/ip",
+          "core_profiles/global_quantities/v_loop",
+          "core_sources/source/identifier/name",
+          "core_sources/source/profiles_1d/grid/rho_tor_norm",
+          "core_sources/source/profiles_1d/time",
+          "core_sources/source/profiles_1d/j_parallel",
+          "core_sources/source/profiles_1d/total_ion_energy",
+          "core_sources/source/profiles_1d/electrons/energy",
+          "core_sources/source/profiles_1d/electrons/particles",
+          "equilibrium/vacuum_toroidal_field/r0",
+          "equilibrium/vacuum_toroidal_field/b0",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard",
+          "equilibrium/time_slice/profiles_1d/f",
+          "equilibrium/time_slice/profiles_1d/j_phi",
+          "equilibrium/time_slice/profiles_1d/gm1",
+          "equilibrium/time",
+          "equilibrium/time_slice/profiles_1d/gm2",
+          "equilibrium/time_slice/profiles_1d/gm3",
+          "equilibrium/time_slice/profiles_1d/gm4",
+          "equilibrium/time_slice/profiles_1d/gm5",
+          "equilibrium/time_slice/profiles_1d/gm7",
+          "equilibrium/time_slice/profiles_1d/triangularity_upper",
+          "equilibrium/time_slice/profiles_1d/triangularity_lower",
+          "equilibrium/time_slice/profiles_1d/elongation",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "equilibrium/time_slice/boundary/type",
+          "core_profiles/profiles_1d/t_i_average",
+          "core_profiles/profiles_1d/ion/temperature",
+          "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+          "equilibrium/time_slice/profiles_1d/volume",
+          "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+          "equilibrium/time_slice/profiles_1d/rho_tor",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/phi",
+          "equilibrium/time_slice/profiles_1d/gm9",
+          "equilibrium/time_slice/profiles_1d/r_inboard",
+          "equilibrium/time_slice/profiles_1d/r_outboard"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "invalid_paths": [],
-    "structural_errors": []
+    "output_interfaces": [],
+    "all_input_paths": [
+      "core_profiles/profiles_1d/grid/rho_tor_norm",
+      "core_profiles/profiles_1d/time",
+      "core_profiles/profiles_1d/electrons/temperature",
+      "core_profiles/profiles_1d/electrons/density",
+      "core_profiles/profiles_1d/ion/density",
+      "core_profiles/profiles_1d/ion/name",
+      "core_profiles/profiles_1d/grid/psi",
+      "core_profiles/profiles_1d/zeff",
+      "core_profiles/global_quantities/ip",
+      "core_profiles/global_quantities/v_loop",
+      "core_sources/source/identifier/name",
+      "core_sources/source/profiles_1d/grid/rho_tor_norm",
+      "core_sources/source/profiles_1d/time",
+      "core_sources/source/profiles_1d/j_parallel",
+      "core_sources/source/profiles_1d/total_ion_energy",
+      "core_sources/source/profiles_1d/electrons/energy",
+      "core_sources/source/profiles_1d/electrons/particles",
+      "equilibrium/vacuum_toroidal_field/r0",
+      "equilibrium/vacuum_toroidal_field/b0",
+      "equilibrium/time_slice/profiles_1d/psi",
+      "equilibrium/time_slice/profiles_1d/phi",
+      "equilibrium/time_slice/profiles_1d/r_inboard",
+      "equilibrium/time_slice/profiles_1d/r_outboard",
+      "equilibrium/time_slice/profiles_1d/f",
+      "equilibrium/time_slice/profiles_1d/j_phi",
+      "equilibrium/time_slice/profiles_1d/gm1",
+      "equilibrium/time",
+      "equilibrium/time_slice/profiles_1d/gm2",
+      "equilibrium/time_slice/profiles_1d/gm3",
+      "equilibrium/time_slice/profiles_1d/gm4",
+      "equilibrium/time_slice/profiles_1d/gm5",
+      "equilibrium/time_slice/profiles_1d/gm7",
+      "equilibrium/time_slice/profiles_1d/triangularity_upper",
+      "equilibrium/time_slice/profiles_1d/triangularity_lower",
+      "equilibrium/time_slice/profiles_1d/elongation",
+      "equilibrium/time_slice/global_quantities/ip",
+      "equilibrium/time_slice/global_quantities/magnetic_axis/z",
+      "equilibrium/time_slice/boundary/minor_radius",
+      "equilibrium/time_slice/boundary/type",
+      "core_profiles/profiles_1d/t_i_average",
+      "core_profiles/profiles_1d/ion/temperature",
+      "equilibrium/time_slice/profiles_1d/dvolume_dpsi",
+      "equilibrium/time_slice/profiles_1d/volume",
+      "equilibrium/time_slice/profiles_1d/dpsi_drho_tor",
+      "equilibrium/time_slice/profiles_1d/rho_tor",
+      "equilibrium/time_slice/profiles_1d/phi",
+      "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+      "equilibrium/time_slice/profiles_1d/phi",
+      "equilibrium/time_slice/profiles_1d/gm9",
+      "equilibrium/time_slice/profiles_1d/r_inboard",
+      "equilibrium/time_slice/profiles_1d/r_outboard"
+    ],
+    "all_output_paths": []
   },
   {
     "id": "TORBEAM",
-    "name": "TORBEAM",
+    "code_name": "TORBEAM",
     "url": "https://git.iter.org/projects/HEAT/repos/torbeam/browse",
-    "version": "master (9b18e13ce52cf47f64bab2c676897caf32275a88)",
-    "data_dictionary_version": "3.41",
-    "interface_source_files": [
-      "src/libsrc/torbeam_ids.f90"
+    "code_version": "master (9b18e13ce52cf47f64bab2c676897caf32275a88)",
+    "dd_version": "3.41.0",
+    "schema_version": "0.75",
+    "input_interfaces": [
+      {
+        "file": "torbeam_input.yaml",
+        "rel_path": "TORBEAM/input_interfaces/torbeam_input.yaml",
+        "executable_name": null,
+        "code_name": "TORBEAM",
+        "url": "https://git.iter.org/projects/HEAT/repos/torbeam/browse",
+        "code_version": "master (9b18e13ce52cf47f64bab2c676897caf32275a88)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              "core_profiles/profiles_1d/grid/psi",
+              "core_profiles/profiles_1d/grid/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+              "equilibrium/time_slice/profiles_1d/psi",
+              {
+                "equilibrium/time_slice/profiles_2d/grid_type/index": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "equilibrium/time_slice/profiles_2d/grid/dim1",
+              "equilibrium/time_slice/profiles_2d/grid/dim2",
+              "equilibrium/time_slice/profiles_2d/b_field_r",
+              "equilibrium/time_slice/profiles_2d/b_field_tor",
+              "equilibrium/time_slice/profiles_2d/b_field_z",
+              "equilibrium/time_slice/profiles_2d/psi",
+              "equilibrium/time_slice/global_quantities/psi_boundary",
+              "equilibrium/time_slice/global_quantities/psi_axis",
+              "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+              "equilibrium/time_slice/global_quantities/ip",
+              "equilibrium/time_slice/boundary/geometric_axis/r",
+              "equilibrium/time_slice/boundary/minor_radius",
+              "core_profiles/profiles_1d/electrons/temperature",
+              "core_profiles/profiles_1d/electrons/density",
+              "core_profiles/profiles_1d/zeff",
+              "ec_launchers/beam/name",
+              "ec_launchers/beam/power_launched",
+              "ec_launchers/beam/mode",
+              "ec_launchers/beam/frequency",
+              "ec_launchers/beam/steering_angle_tor",
+              "ec_launchers/beam/steering_angle_pol",
+              "ec_launchers/beam/launching_position/r",
+              "ec_launchers/beam/launching_position/z",
+              "ec_launchers/beam/spot/angle",
+              "ec_launchers/beam/spot/size",
+              "ec_launchers/beam/phase/curvature"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "core_profiles/profiles_1d/grid/psi",
+          "core_profiles/profiles_1d/grid/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/rho_tor_norm",
+          "equilibrium/time_slice/profiles_1d/psi",
+          "equilibrium/time_slice/profiles_2d/grid_type/index",
+          "equilibrium/time_slice/profiles_2d/grid/dim1",
+          "equilibrium/time_slice/profiles_2d/grid/dim2",
+          "equilibrium/time_slice/profiles_2d/b_field_r",
+          "equilibrium/time_slice/profiles_2d/b_field_tor",
+          "equilibrium/time_slice/profiles_2d/b_field_z",
+          "equilibrium/time_slice/profiles_2d/psi",
+          "equilibrium/time_slice/global_quantities/psi_boundary",
+          "equilibrium/time_slice/global_quantities/psi_axis",
+          "equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor",
+          "equilibrium/time_slice/global_quantities/ip",
+          "equilibrium/time_slice/boundary/geometric_axis/r",
+          "equilibrium/time_slice/boundary/minor_radius",
+          "core_profiles/profiles_1d/electrons/temperature",
+          "core_profiles/profiles_1d/electrons/density",
+          "core_profiles/profiles_1d/zeff",
+          "ec_launchers/beam/name",
+          "ec_launchers/beam/power_launched",
+          "ec_launchers/beam/mode",
+          "ec_launchers/beam/frequency",
+          "ec_launchers/beam/steering_angle_tor",
+          "ec_launchers/beam/steering_angle_pol",
+          "ec_launchers/beam/launching_position/r",
+          "ec_launchers/beam/launching_position/z",
+          "ec_launchers/beam/spot/angle",
+          "ec_launchers/beam/spot/size",
+          "ec_launchers/beam/phase/curvature"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
     ],
-    "notes": "Input data only reads the data of the first time slice in each IDS",
-    "input_paths": [
+    "output_interfaces": [
+      {
+        "file": "torbeam_output.yaml",
+        "rel_path": "TORBEAM/output_interfaces/torbeam_output.yaml",
+        "executable_name": null,
+        "code_name": "TORBEAM",
+        "url": "https://git.iter.org/projects/HEAT/repos/torbeam/browse",
+        "code_version": "master (9b18e13ce52cf47f64bab2c676897caf32275a88)",
+        "dd_version": "3.41.0",
+        "schema_version": "0.75",
+        "paths_structure": [
+          {
+            "all_of": [
+              {
+                "waves/ids_properties/homogeneous_time": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/vacuum_toroidal_field/b0",
+              "waves/magnetic_axis/r",
+              "waves/magnetic_axis/z",
+              "waves/coherent_wave/identifier/antenna_name",
+              "waves/coherent_wave/identifier/type",
+              "waves/coherent_wave/global_quantities/frequency",
+              "waves/coherent_wave/global_quantities/electrons/power_thermal",
+              "waves/coherent_wave/global_quantities/power",
+              "waves/coherent_wave/global_quantities/current_tor",
+              {
+                "waves/coherent_wave/wave_solver_type": {
+                  "allowed_values": [
+                    1
+                  ]
+                }
+              },
+              "waves/coherent_wave/profiles_1d/grid/rho_pol_norm",
+              "waves/coherent_wave/profiles_1d/grid/psi",
+              "waves/coherent_wave/profiles_1d/power_density",
+              "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+              "waves/coherent_wave/profiles_1d/current_parallel_density",
+              "waves/coherent_wave/profiles_1d/grid/volume",
+              "waves/coherent_wave/profiles_1d/grid/psi_magnetic_axis",
+              "waves/coherent_wave/profiles_1d/grid/psi_boundary",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor",
+              "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+              "waves/coherent_wave/profiles_1d/grid/area",
+              "waves/coherent_wave/profiles_1d/grid/surface",
+              "waves/coherent_wave/beam_tracing/beam/position/r",
+              "waves/coherent_wave/beam_tracing/beam/position/z",
+              "waves/coherent_wave/beam_tracing/beam/position/phi",
+              "waves/coherent_wave/beam_tracing/beam(1)/spot/size",
+              "waves/coherent_wave/beam_tracing/beam(1)/phase/curvature",
+              "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_r_norm",
+              "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_z_norm",
+              "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_tor_norm",
+              "waves/coherent_wave/beam_tracing/beam(1)/electrons/power",
+              "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_parallel",
+              "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_perpendicular",
+              "waves/coherent_wave/beam_tracing/beam(1)/length",
+              "waves/coherent_wave/beam_tracing/beam(1)/power_initial"
+            ]
+          }
+        ],
+        "flat_paths": [
+          "waves/ids_properties/homogeneous_time",
+          "waves/vacuum_toroidal_field/b0",
+          "waves/magnetic_axis/r",
+          "waves/magnetic_axis/z",
+          "waves/coherent_wave/identifier/antenna_name",
+          "waves/coherent_wave/identifier/type",
+          "waves/coherent_wave/global_quantities/frequency",
+          "waves/coherent_wave/global_quantities/electrons/power_thermal",
+          "waves/coherent_wave/global_quantities/power",
+          "waves/coherent_wave/global_quantities/current_tor",
+          "waves/coherent_wave/wave_solver_type",
+          "waves/coherent_wave/profiles_1d/grid/rho_pol_norm",
+          "waves/coherent_wave/profiles_1d/grid/psi",
+          "waves/coherent_wave/profiles_1d/power_density",
+          "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
+          "waves/coherent_wave/profiles_1d/current_parallel_density",
+          "waves/coherent_wave/profiles_1d/grid/volume",
+          "waves/coherent_wave/profiles_1d/grid/psi_magnetic_axis",
+          "waves/coherent_wave/profiles_1d/grid/psi_boundary",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor",
+          "waves/coherent_wave/profiles_1d/grid/rho_tor_norm",
+          "waves/coherent_wave/profiles_1d/grid/area",
+          "waves/coherent_wave/profiles_1d/grid/surface",
+          "waves/coherent_wave/beam_tracing/beam/position/r",
+          "waves/coherent_wave/beam_tracing/beam/position/z",
+          "waves/coherent_wave/beam_tracing/beam/position/phi",
+          "waves/coherent_wave/beam_tracing/beam(1)/spot/size",
+          "waves/coherent_wave/beam_tracing/beam(1)/phase/curvature",
+          "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_r_norm",
+          "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_z_norm",
+          "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_tor_norm",
+          "waves/coherent_wave/beam_tracing/beam(1)/electrons/power",
+          "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_parallel",
+          "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_perpendicular",
+          "waves/coherent_wave/beam_tracing/beam(1)/length",
+          "waves/coherent_wave/beam_tracing/beam(1)/power_initial"
+        ],
+        "invalid_paths": [],
+        "structural_errors": []
+      }
+    ],
+    "all_input_paths": [
       "core_profiles/profiles_1d/grid/psi",
       "core_profiles/profiles_1d/grid/rho_tor_norm",
       "equilibrium/time_slice/profiles_1d/rho_tor_norm",
       "equilibrium/time_slice/profiles_1d/psi",
+      "equilibrium/time_slice/profiles_2d/grid_type/index",
       "equilibrium/time_slice/profiles_2d/grid/dim1",
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/profiles_2d/b_field_r",
@@ -3187,7 +10687,7 @@ const CODES = [
       "ec_launchers/beam/spot/size",
       "ec_launchers/beam/phase/curvature"
     ],
-    "output_paths": [
+    "all_output_paths": [
       "waves/ids_properties/homogeneous_time",
       "waves/vacuum_toroidal_field/b0",
       "waves/magnetic_axis/r",
@@ -3214,18 +10714,16 @@ const CODES = [
       "waves/coherent_wave/beam_tracing/beam/position/r",
       "waves/coherent_wave/beam_tracing/beam/position/z",
       "waves/coherent_wave/beam_tracing/beam/position/phi",
-      "waves/coherent_wave/beam_tracing/beam/spot/size",
-      "waves/coherent_wave/beam_tracing/beam/phase/curvature",
-      "waves/coherent_wave/beam_tracing/beam/wave_vector/k_r_norm",
-      "waves/coherent_wave/beam_tracing/beam/wave_vector/k_z_norm",
-      "waves/coherent_wave/beam_tracing/beam/wave_vector/k_tor_norm",
-      "waves/coherent_wave/beam_tracing/beam/electrons/power",
-      "waves/coherent_wave/beam_tracing/beam/wave_vector/n_parallel",
-      "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
-      "waves/coherent_wave/beam_tracing/beam/length",
-      "waves/coherent_wave/beam_tracing/beam/power_initial"
-    ],
-    "invalid_paths": [],
-    "structural_errors": []
+      "waves/coherent_wave/beam_tracing/beam(1)/spot/size",
+      "waves/coherent_wave/beam_tracing/beam(1)/phase/curvature",
+      "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_r_norm",
+      "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_z_norm",
+      "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_tor_norm",
+      "waves/coherent_wave/beam_tracing/beam(1)/electrons/power",
+      "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_parallel",
+      "waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_perpendicular",
+      "waves/coherent_wave/beam_tracing/beam(1)/length",
+      "waves/coherent_wave/beam_tracing/beam(1)/power_initial"
+    ]
   }
 ];
