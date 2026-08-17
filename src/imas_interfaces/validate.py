@@ -1,10 +1,16 @@
 """Validate IMAS interface YAML files."""
 
+import fnmatch
+from functools import lru_cache
+import logging
 from pathlib import Path
 from typing import Any
 
 import yaml
+from imas import setup_logging, IDSFactory, dd_zip, util
 
+# imas logger
+setup_logging.logger.setLevel(logging.ERROR)
 
 REQUIRED_KEYS = [
     "name",
@@ -32,6 +38,27 @@ EXPECTED_KEY_ORDER = [
     "input_paths",
     "output_paths",
 ]
+
+VALID_DD_VERSIONS = dd_zip.dd_xml_versions()
+
+
+def _normalize_dd_version(version_str: str) -> str:
+    """Normalize a DD version like '3.41' to '3.41.0'."""
+    parts = version_str.split(".")
+    while len(parts) < 3:
+        parts.append("0")
+    return ".".join(parts)
+
+
+@lru_cache(maxsize=None)
+def _get_ids_names(dd_version: str) -> list[str]:
+    return IDSFactory(dd_version).ids_names()
+
+
+@lru_cache(maxsize=None)
+def _get_valid_paths(dd_version: str, ids_name: str) -> set[str]:
+    ids_instance = IDSFactory(dd_version).new(ids_name)
+    return set(util.find_paths(ids_instance, ""))
 
 
 def validate_file(path: Path) -> list[str]:
@@ -85,7 +112,74 @@ def validate_file(path: Path) -> list[str]:
     if "output_paths" in data:
         _check_path_list(data, "output_paths", errors)
 
+    dd_version = _resolve_dd_version(data, errors)
+    if dd_version:
+        for key in ("input_paths", "output_paths"):
+            if key in data and isinstance(data[key], list):
+                _check_ids_paths(data[key], key, dd_version, errors)
+
     return errors
+
+
+def _resolve_dd_version(data: dict[str, Any], errors: list[str]) -> str | None:
+    """Resolve and validate the data_dictionary_version. Returns the normalized
+    version string, or None if it cannot be resolved."""
+    raw = data.get("data_dictionary_version")
+    if not isinstance(raw, str):
+        return None
+
+    dd_version = _normalize_dd_version(raw)
+    if dd_version not in VALID_DD_VERSIONS:
+        errors.append(
+            f"'data_dictionary_version': '{raw}' (resolved to {dd_version}) "
+            f"is not an available Data Dictionary version"
+        )
+        return None
+
+    return dd_version
+
+
+def _check_ids_paths(
+    paths: list[Any], key: str, dd_version: str, errors: list[str]
+) -> None:
+    """Check that each path refers to a valid IDS and a valid path within it."""
+    ids_names = _get_ids_names(dd_version)
+
+    for i, full_path in enumerate(paths):
+        if not isinstance(full_path, str) or "/" not in full_path:
+            continue
+
+        ids_name = full_path.split("/")[0]
+        ids_path = full_path[len(ids_name) + 1 :]
+
+        if ids_name not in ids_names:
+            errors.append(
+                f"'{key}[{i}]': IDS name '{ids_name}' is not in "
+                f"Data Dictionary version {dd_version}"
+            )
+            continue
+
+        valid_paths = _get_valid_paths(dd_version, ids_name)
+
+        if _has_wildcard(ids_path):
+            if not _wildcard_matches_any(ids_path, valid_paths):
+                errors.append(
+                    f"'{key}[{i}]': path '{full_path}' does not match any path "
+                    f"in IDS '{ids_name}' for DD {dd_version}"
+                )
+        elif ids_path not in valid_paths:
+            errors.append(
+                f"'{key}[{i}]': path '{ids_path}' is not in "
+                f"IDS '{ids_name}' for DD {dd_version}"
+            )
+
+
+def _has_wildcard(path: str) -> bool:
+    return "*" in path or "?" in path
+
+
+def _wildcard_matches_any(pattern: str, valid_paths: set[str]) -> bool:
+    return any(fnmatch.fnmatch(p, pattern) for p in valid_paths)
 
 
 def _check_key_order(data: dict[str, Any], errors: list[str]) -> None:
@@ -133,10 +227,6 @@ def _check_path_list(data: dict[str, Any], key: str, errors: list[str]) -> None:
         return
     for i, item in enumerate(value):
         if not isinstance(item, str):
-            errors.append(
-                f"'{key}[{i}]' must be a string, got {type(item).__name__}"
-            )
+            errors.append(f"'{key}[{i}]' must be a string, got {type(item).__name__}")
         elif "/" not in item:
-            errors.append(
-                f"'{key}[{i}]': path '{item}' must contain at least one '/'"
-            )
+            errors.append(f"'{key}[{i}]': path '{item}' must contain at least one '/'")
