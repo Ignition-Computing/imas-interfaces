@@ -755,3 +755,59 @@ code, .mono {
   color: var(--text);
   margin-bottom: 4px;
 }
+
+/* ---------------------------------------------------------------
+   Check dataset
+   --------------------------------------------------------------- */
+.check-form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+@media (max-width: 700px) {
+  .check-form { grid-template-columns: 1fr; }
+}
+
+.check-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.check-field input,
+.check-field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+.check-field input:focus,
+.check-field select:focus {
+  border-color: var(--cyan-soft);
+  outline: none;
+}
+
+.check-btn {
+  height: 42px;
+  padding: 0 20px;
+  background: var(--cyan-soft);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.check-btn:hover { background: var(--cyan); color: var(--bg); }
+.check-btn:disabled { opacity: 0.5; cursor: wait; }

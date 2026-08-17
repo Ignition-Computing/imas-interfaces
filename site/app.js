@@ -56,6 +56,9 @@
     } else if (view === "compare") {
       setActiveTab("compare");
       renderCompare(rest[0] ? decodeURIComponent(rest[0]) : null, rest[1] ? decodeURIComponent(rest[1]) : null);
+    } else if (view === "check") {
+      setActiveTab("check");
+      renderCheck(rest[0] ? decodeURIComponent(rest[0]) : null);
     } else {
       setActiveTab("overview");
       renderOverview();
@@ -381,6 +384,105 @@
         </details>
       ` : ""}
     `;
+  }
+
+  /* ---------------- check dataset ---------------- */
+
+  function renderCheck(preselectedId) {
+    const options = CODES.map((c) =>
+      `<option value="${escapeHtml(c.id)}" ${c.id === preselectedId ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+    ).join("");
+
+    app.innerHTML = `
+      <div class="check-form">
+        <div class="check-field">
+          <label for="dataset-path">Dataset path</label>
+          <input type="text" id="dataset-path" placeholder="/path/to/dataset.nc" autocomplete="off">
+        </div>
+        <div class="check-field">
+          <label for="interface-select">Interface</label>
+          <select id="interface-select">${options}</select>
+        </div>
+        <button class="pill-btn check-btn" id="check-btn">Check dataset</button>
+      </div>
+      <div id="check-result"></div>
+    `;
+
+    const pathInput = document.getElementById("dataset-path");
+    const selectEl = document.getElementById("interface-select");
+    const resultEl = document.getElementById("check-result");
+    const btn = document.getElementById("check-btn");
+
+    btn.addEventListener("click", async () => {
+      const datasetPath = pathInput.value.trim();
+      const interfaceId = selectEl.value;
+
+      if (!datasetPath) {
+        resultEl.innerHTML = `<p class="empty-note">Enter a dataset path.</p>`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Checking…";
+      resultEl.innerHTML = `<p class="empty-note">Running check…</p>`;
+
+      try {
+        const resp = await fetch("/api/check_dataset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ dataset_path: datasetPath, interface_id: interfaceId }),
+        });
+        const data = await resp.json();
+
+        if (data.error) {
+          resultEl.innerHTML = `<div class="validation-issues"><div class="validation-issues-head">Error</div><p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text)">${escapeHtml(data.error)}</p></div>`;
+          return;
+        }
+
+        const missing = data.missing || [];
+        const c = byId.get(interfaceId);
+        const inputPaths = c ? c.input_paths : [];
+        const total = inputPaths.length;
+        const present = total - missing.length;
+        const pct = total ? Math.round((present / total) * 100) : 100;
+        const missingSet = new Set(missing);
+
+        const grouped = groupByIds(inputPaths);
+        const groupsHtml = grouped.map(([ids, items]) => {
+          const missingCount = items.filter((p) => missingSet.has(p)).length;
+          return `
+            <details class="compat-group" ${missingCount ? "open" : ""}>
+              <summary>
+                <span>${escapeHtml(ids)}</span>
+                <span class="grp-count">${items.length - missingCount}/${items.length} present</span>
+              </summary>
+              <ul class="compat-list">
+                ${items.map((p) => {
+                  const ok = !missingSet.has(p);
+                  return `<li class="${ok ? "ok" : "missing"}"><span class="plug ${ok ? "ok" : "missing"}"></span><span>${escapeHtml(restOf(p))}</span></li>`;
+                }).join("")}
+              </ul>
+            </details>
+          `;
+        }).join("");
+
+        resultEl.innerHTML = `
+          <div class="score-panel">
+            <div class="score-readout">${present}<span class="of">/${total}</span></div>
+            <div class="score-meta">
+              <div class="score-meta-label">${escapeHtml(interfaceId)} input paths found in dataset &middot; ${pct}%${missing.length ? ` &middot; ${missing.length} missing` : " &middot; all present"}</div>
+              <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+          ${groupsHtml}
+        `;
+      } catch (err) {
+        resultEl.innerHTML = `<div class="validation-issues"><div class="validation-issues-head">Error</div><p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text)">${escapeHtml(err.message)}. Is the server running via <code>serve.py</code>?</p></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check dataset";
+      }
+    });
   }
 
   route();
