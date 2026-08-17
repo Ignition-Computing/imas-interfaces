@@ -40,7 +40,12 @@ The interface file is validated first; if it has syntax issues the check is abor
 An interactive overview of the interface definitions is available in the `site/` folder. To serve it locally:
 
 ```bash
-uv run python -m http.server -d site/ 8000
+uv run python site/serve.py
 ```
 
 Then open http://localhost:8000 in your browser.
+
+### Add interface
+
+Add an interface to the folder `interfaces`, check that it validates using
+`imas-interfaces validate` and rebuild with `uv run python site/build_data.py`.

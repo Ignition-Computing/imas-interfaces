@@ -1,9 +1,58 @@
-import yaml
 import json
 import os
+import re
+import sys
+
+import yaml
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from imas_interfaces.validate import validate_file
+from pathlib import Path
 
 INTERFACES_DIR = os.path.join(os.path.dirname(__file__), "..", "interfaces")
 OUT_FILE = os.path.join(os.path.dirname(__file__), "data.js")
+
+# Matches: 'output_paths[18]': path 'some/path' is not in IDS 'ids_name' ...
+_NOT_IN_IDS_RE = re.compile(
+    r"^'(?:input_paths|output_paths)\[\d+\]': path '(.+?)' is not in IDS '(.+?)'"
+)
+# Matches: 'input_paths[5]': path 'ids/full/path' does not match any path in IDS 'ids_name' ...
+_NO_MATCH_RE = re.compile(
+    r"^'(?:input_paths|output_paths)\[\d+\]': path '(.+?)' does not match any path in IDS '(.+?)'"
+)
+# Matches: 'input_paths[0]': IDS name 'bad_name' is not in Data Dictionary ...
+_BAD_IDS_RE = re.compile(
+    r"^'(?:input_paths|output_paths)\[\d+\]': IDS name '(.+?)' is not in"
+)
+
+
+def classify_errors(errors):
+    """Split validation errors into path-level issues and structural issues."""
+    invalid_paths = set()
+    structural_errors = []
+
+    for msg in errors:
+        m = _NOT_IN_IDS_RE.match(msg)
+        if m:
+            rel_path, ids_name = m.group(1), m.group(2)
+            invalid_paths.add(f"{ids_name}/{rel_path}")
+            continue
+
+        m = _NO_MATCH_RE.match(msg)
+        if m:
+            full_path = m.group(1)
+            invalid_paths.add(full_path)
+            continue
+
+        m = _BAD_IDS_RE.match(msg)
+        if m:
+            structural_errors.append(msg)
+            continue
+
+        structural_errors.append(msg)
+
+    return sorted(invalid_paths), structural_errors
 
 
 def load_codes():
@@ -11,12 +60,17 @@ def load_codes():
     for fname in sorted(os.listdir(INTERFACES_DIR)):
         if not fname.endswith(".yaml"):
             continue
-        with open(os.path.join(INTERFACES_DIR, fname), "r") as f:
+        fpath = Path(os.path.join(INTERFACES_DIR, fname))
+        with open(fpath, "r") as f:
             doc = yaml.safe_load(f)
         code_id = fname[:-5]
         src = doc.get("interface_source_files")
         if isinstance(src, str):
             src = [src]
+
+        errors = validate_file(fpath)
+        invalid_paths, structural_errors = classify_errors(errors)
+
         codes.append({
             "id": code_id,
             "name": doc.get("name", code_id),
@@ -27,6 +81,8 @@ def load_codes():
             "notes": doc.get("notes"),
             "input_paths": doc.get("input_paths", []),
             "output_paths": doc.get("output_paths", []),
+            "invalid_paths": invalid_paths,
+            "structural_errors": structural_errors,
         })
     return codes
 

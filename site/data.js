@@ -181,7 +181,13 @@ const CODES = [
       "distributions/distribution/global_quantities/torque_tor_j_radial",
       "distributions/distribution/ggd/grid",
       "distributions/distribution/ggd/expansion"
-    ]
+    ],
+    "invalid_paths": [
+      "distribution_sources/source/global_quantitites/particles",
+      "distribution_sources/source/global_quantitites/power",
+      "distribution_sources/source/global_quantitites/shinethrough/power"
+    ],
+    "structural_errors": []
   },
   {
     "id": "CHEASE",
@@ -382,7 +388,9 @@ const CODES = [
       "equilibrium/code/version",
       "equilibrium/code/parameters",
       "equilibrium/time_slice/time"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "CYRANO",
@@ -543,7 +551,9 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/e_field_n_phi/minus/phase",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude",
       "waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/phase"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "DINA",
@@ -822,7 +832,20 @@ const CODES = [
       "summary/volume_average/n_i/neon/value",
       "summary/fusion/power/value",
       "summary/heating_current_drive/power_additional/value"
-    ]
+    ],
+    "invalid_paths": [
+      "em_coupling/field_probes_active",
+      "em_coupling/field_probes_grid",
+      "em_coupling/field_probes_passive",
+      "em_coupling/mutual_grid_active",
+      "em_coupling/mutual_grid_passive",
+      "em_coupling/mutual_loops_grid",
+      "pulse_schedule/density_control/ion/z_n",
+      "pulse_schedule/ec/launcher/power/reference",
+      "pulse_schedule/ec/power/reference",
+      "summary/global_quantities/r0/value = rs0"
+    ],
+    "structural_errors": []
   },
   {
     "id": "EDGE2D",
@@ -941,7 +964,21 @@ const CODES = [
       "workflow/time_loop/component/control_integer",
       "workflow/time_loop/component/control_float",
       "workflow/time_loop/component/time_interval"
-    ]
+    ],
+    "invalid_paths": [
+      "edge_transport/ggd/electrons/energy/d",
+      "edge_transport/ggd/total_ion_energy/d",
+      "edge_transport/ggd_fast/electrons/power",
+      "edge_transport/ggd_fast/ion/particle_flux_integrated",
+      "edge_transport/ggd_fast/neutral/particle_flux_integrated",
+      "edge_transport/ggd_fast/power_ion_total",
+      "workflow/time_loop/component/control_float",
+      "workflow/time_loop/component/control_integer",
+      "workflow/time_loop/component/execution_mode",
+      "workflow/time_loop/component/index",
+      "workflow/time_loop/component/time_interval"
+    ],
+    "structural_errors": []
   },
   {
     "id": "EFIT++",
@@ -999,13 +1036,12 @@ const CODES = [
       "pf_active/coil/current/time",
       "tf/b_field_tor_vacuum_r/data",
       "tf/b_field_tor_vacuum_r/time",
-      "wall/description_2d/limiter/unit/outline.r",
-      "wall/description_2d/limiter/unit/outline.z",
+      "wall/description_2d/limiter/unit/outline/r",
+      "wall/description_2d/limiter/unit/outline/z",
       "equilibrium/time_slice/constraints/pf_current/source",
       "equilibrium/time_slice/constraints/pf_passive_current/source",
       "equilibrium/time_slice/constraints/pf_current/weight",
       "equilibrium/time_slice/constraints/pf_passive_current/weight",
-      "equilibrium/time_slice/constraints/b_field_pol_probe/weight",
       "equilibrium/time_slice/constraints/flux_loop/weight",
       "equilibrium/time_slice/constraints/ip/weight",
       "equilibrium/time_slice/constraints/diamagnetic_flux/weight"
@@ -1041,8 +1077,8 @@ const CODES = [
       "equilibrium/time_slice/boundary/triangularity_lower",
       "equilibrium/time_slice/boundary/x_point/r",
       "equilibrium/time_slice/boundary/x_point/z",
-      "equilibrium/time_slice/boundary/strikepoint/r",
-      "equilibrium/time_slice/boundary/strikepoint/z",
+      "equilibrium/time_slice/boundary/strike_point/r",
+      "equilibrium/time_slice/boundary/strike_point/z",
       "equilibrium/time_slice/boundary/active_limiter_point/r",
       "equilibrium/time_slice/boundary/active_limiter_point/z",
       "equilibrium/time_slice/profiles_1d/psi",
@@ -1065,7 +1101,9 @@ const CODES = [
       "equilibrium/time_slice/profiles_2d/grid/dim2",
       "equilibrium/time_slice/profiles_2d/psi",
       "equilibrium/time_slice/profiles_2d/j_tor"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "FOPLA",
@@ -1189,7 +1227,14 @@ const CODES = [
       "core_sources/source/profiles_1d/grid/volume",
       "core_sources/source/profiles_1d/ion/energy",
       "core_sources/source/profiles_1d/total_ion_energy"
-    ]
+    ],
+    "invalid_paths": [
+      "distribution_sources/source/profiles_1d/profiles_1d/energy",
+      "distribution_sources/source/profiles_1d/profiles_1d/particles",
+      "distributions/distribution/global_quantities/source/energy",
+      "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal"
+    ],
+    "structural_errors": []
   },
   {
     "id": "FPSIM",
@@ -1221,7 +1266,9 @@ const CODES = [
       "waves/coherent_wave/global_quantities/power",
       "waves/coherent_wave/global_quantities/n_tor",
       "waves/coherent_wave/global_quantities/power_n_tor"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "GENRAY",
@@ -1290,7 +1337,11 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/current_parallel_density",
       "waves/coherent_wave/profiles_1d/power_density",
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal"
-    ]
+    ],
+    "invalid_paths": [
+      "waves/coherent_wave/global_quantities/power_initial"
+    ],
+    "structural_errors": []
   },
   {
     "id": "GRAY",
@@ -1380,7 +1431,9 @@ const CODES = [
       "waves/coherent_wave/beam_tracing/beam/e_field/parallel/real",
       "waves/coherent_wave/beam_tracing/beam/power_flow_norm/perpendicular",
       "waves/coherent_wave/beam_tracing/beam/power_flow_norm/parallel"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "GRAYSCALE",
@@ -1414,7 +1467,9 @@ const CODES = [
       "waves/coherent_wave/profiles_1d/electrons/power_density_thermal",
       "waves/coherent_wave/profiles_1d/electrons/power_density_fast",
       "waves/coherent_wave/profiles_1d/current_parallel_density"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "HAGIS",
@@ -1494,7 +1549,11 @@ const CODES = [
       "distributions/distribution/markers/coordinate_identifier",
       "distributions/distribution/markers/positions",
       "distributions/distribution/markers/weights"
-    ]
+    ],
+    "invalid_paths": [
+      "mhd_linear/time_slice/toroidal_mode/growth_rate"
+    ],
+    "structural_errors": []
   },
   {
     "id": "HELENA",
@@ -1588,7 +1647,9 @@ const CODES = [
       "equilibrium/time_slice/coordinate_system/z",
       "equilibrium/time_slice/coordinate_system/jacobian",
       "equilibrium/time_slice/coordinate_system/tensor_contravariant"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "JETTO",
@@ -1918,7 +1979,30 @@ const CODES = [
       "workflow/time_loop/component/control_integer",
       "workflow/time_loop/component/control_float",
       "workflow/time_loop/component/time_interval"
-    ]
+    ],
+    "invalid_paths": [
+      "core_profiles/profiles_1d/pressure_ion_thermal",
+      "core_transport/model/identiifer",
+      "core_transport/model/profiles_1d/electrons_energy/d",
+      "pulse_schedule/ec/launcher/power/reference",
+      "pulse_schedule/ec/launcher/steering_angle_pol/reference",
+      "pulse_schedule/ec/launcher/steering_angle_tor/reference",
+      "summary/heating_current_drive/ec(1)/current/value",
+      "summary/heating_current_drive/ec(1)/power/value",
+      "summary/heating_current_drive/ic(1)/current/value",
+      "summary/heating_current_drive/ic(1)/power/value",
+      "summary/heating_current_drive/lh(1)/current/value",
+      "summary/heating_current_drive/lh(1)/power/value",
+      "summary/heating_current_drive/nbi(1)/current/value",
+      "summary/heating_current_drive/nbi(1)/power/value",
+      "summary/local/separatrix/n_i)",
+      "workflow/time_loop/component/control_float",
+      "workflow/time_loop/component/control_integer",
+      "workflow/time_loop/component/execution_mode",
+      "workflow/time_loop/component/index",
+      "workflow/time_loop/component/time_interval"
+    ],
+    "structural_errors": []
   },
   {
     "id": "LIGKA",
@@ -2009,7 +2093,9 @@ const CODES = [
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/imaginary",
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real",
       "mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "LION",
@@ -2100,7 +2186,12 @@ const CODES = [
       "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase"
-    ]
+    ],
+    "invalid_paths": [
+      "equilibrium/time_slice/global_quantities/magnetic_axis/psi_axis",
+      "equilibrium/time_slice/global_quantities/magnetic_axis/psi_boundary"
+    ],
+    "structural_errors": []
   },
   {
     "id": "NBISIM",
@@ -2163,7 +2254,13 @@ const CODES = [
       "distributions/distribution/global_quantities/energy_fast",
       "distributions/distribution/global_quantities/collisions/electrons/power_thermal",
       "distributions/distribution/global_quantities/collisions/ion/power_thermal"
-    ]
+    ],
+    "invalid_paths": [
+      "distribution_sources/source/profiles_1d/power",
+      "distributions/distribution/profiles_1d/psi_boundary",
+      "distributions/distribution/profiles_1d/psi_magnetic_axis"
+    ],
+    "structural_errors": []
   },
   {
     "id": "NEMO",
@@ -2253,7 +2350,9 @@ const CODES = [
       "distribution_sources/source/process/nbi_unit",
       "distribution_sources/source/process/nbi_beamlets_group",
       "distribution_sources/source/process/nbi_energy"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "NICE",
@@ -2494,7 +2593,11 @@ const CODES = [
       "core_profiles/profiles_1d/electrons/density_error_lower",
       "pf_active/ids_properties/homogeneous_time",
       "pf_active/coil/current/data"
-    ]
+    ],
+    "invalid_paths": [
+      "equilibrium/time_slice/grids_ggd/grid"
+    ],
+    "structural_errors": []
   },
   {
     "id": "PION",
@@ -2646,7 +2749,16 @@ const CODES = [
       "distributions/distribution/profiles_1d/pressure_fast_parallel",
       "distributions/distribution/ggd/grid",
       "distributions/distribution/ggd/expansion"
-    ]
+    ],
+    "invalid_paths": [
+      "distribution_sources/source/global_quantities/energy",
+      "distributions/distribution/species/type/element/a",
+      "distributions/distribution/species/type/element/atoms_n",
+      "distributions/distribution/species/type/element/z_n",
+      "distributions/distribution/species/type/z_ion",
+      "equilibrium/time_slice/profiles_1d/rho_pol_norm"
+    ],
+    "structural_errors": []
   },
   {
     "id": "RISK",
@@ -2758,7 +2870,12 @@ const CODES = [
       "distributions/distribution/ggd/grid",
       "distributions/distribution/ggd/expansion",
       "distributions/distribution/process/*"
-    ]
+    ],
+    "invalid_paths": [
+      "distribution_sources/source/process/name",
+      "workflow/time_loop/workflow_cycle/component/name"
+    ],
+    "structural_errors": []
   },
   {
     "id": "SPOT",
@@ -2873,7 +2990,15 @@ const CODES = [
       "distributions/distribution/profiles_1d/source/energy",
       "distributions/distribution/profiles_1d/source/identifier/type",
       "distributions/distribution/process/type"
-    ]
+    ],
+    "invalid_paths": [
+      "core_profiles/profiles_1d/z_eff",
+      "distribution_sources/source/process_type",
+      "distribution_sources/source/profiles_1d/markers/weights",
+      "distributions/distribution/distribution/markers/weights",
+      "equilibrium/time_slice/profiles_2d/b_field_psi"
+    ],
+    "structural_errors": []
   },
   {
     "id": "STIXREDIST",
@@ -2942,7 +3067,16 @@ const CODES = [
       "distributions/distribution/profiles_1d/global_quantities/source/power",
       "distributions/distribution/ggd/grid",
       "distributions/distribution/ggd/expansion"
-    ]
+    ],
+    "invalid_paths": [
+      "distributions/distribution/profiles_1d/global_quantities/collisions/electrons/power_thermal",
+      "distributions/distribution/profiles_1d/global_quantities/collisions/ion",
+      "distributions/distribution/profiles_1d/global_quantities/collisions/ion/power_thermal",
+      "distributions/distribution/profiles_1d/global_quantities/energy",
+      "distributions/distribution/profiles_1d/global_quantities/particles_n",
+      "distributions/distribution/profiles_1d/global_quantities/source/power"
+    ],
+    "structural_errors": []
   },
   {
     "id": "TOMCAT",
@@ -3007,7 +3141,9 @@ const CODES = [
       "waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude",
       "waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   },
   {
     "id": "TORBEAM",
@@ -3088,6 +3224,8 @@ const CODES = [
       "waves/coherent_wave/beam_tracing/beam/wave_vector/n_perpendicular",
       "waves/coherent_wave/beam_tracing/beam/length",
       "waves/coherent_wave/beam_tracing/beam/power_initial"
-    ]
+    ],
+    "invalid_paths": [],
+    "structural_errors": []
   }
 ];
