@@ -1,0 +1,89 @@
+code_name: PION
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/pion/browse
+code_version: develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - waves/ids_properties/homogeneous_time
+  - waves/coherent_wave/identifier/type:
+      allowed_values: [3]
+  - waves/coherent_wave/identifier/index_in_antenna
+  - waves/coherent_wave/identifier/antenna_name # Copied from ic_antennas/antenna(1)/name
+  - waves/coherent_wave/profiles_1d/grid/rho_tor # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/rho_tor_norm # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/psi # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/volume # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/area # Copied from equilibrium input
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/n_tor
+  - waves/coherent_wave/global_quantities/electrons/power_thermal
+  - waves/coherent_wave/global_quantities/electrons/distribution_assumption
+  - waves/coherent_wave/global_quantities/ion/label
+  - waves/coherent_wave/global_quantities/ion/element/a
+  - waves/coherent_wave/global_quantities/ion/element/z_n
+  - waves/coherent_wave/global_quantities/ion/element/atoms_n:
+      allowed_values: [1]
+  - waves/coherent_wave/global_quantities/ion/z_ion
+  - waves/coherent_wave/global_quantities/ion/multiple_states_flag:
+      allowed_values: [0]
+  - waves/coherent_wave/profiles_1d/ion/label # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/profiles_1d/ion/element/a # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/profiles_1d/ion/element/z_n # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/profiles_1d/ion/element/atoms_n # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/profiles_1d/ion/z_ion # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/profiles_1d/ion/multiple_states_flag # Duplicates data in global_quantities/ion/*
+  - waves/coherent_wave/global_quantities/ion/power_thermal
+  - waves/coherent_wave/global_quantities/ion/distribution_assumption
+  - waves/coherent_wave/profiles_1d/power_density
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+  - waves/coherent_wave/profiles_1d/ion/power_density_thermal
+  - waves/vacuum_toroidal_field # Copied from equilibrium input
+  - distributions/distribution/profiles_1d/grid/rho_tor # Copied from equilibrium input
+  - distributions/distribution/profiles_1d/grid/rho_tor_norm # Copied from equilibrium input
+  - distributions/distribution/profiles_1d/grid/psi # Copied from equilibrium input
+  - distributions/distribution/profiles_1d/grid/volume # Copied from equilibrium input
+  - distributions/distribution/profiles_1d/grid/area # Copied from equilibrium input
+  - distributions/vacuum_toroidal_field # Copied from equilibrium input
+  - distributions/distribution/wave # Same as waves output (coherent_wave(i)/identifier)
+  - distributions/distribution/process # Copied from distribution_sources input (source(i)/process(1))
+  - distributions/distribution/global_quantities/collisions/electrons/power_thermal
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - distributions/distribution/species/type/name
+  - distributions/distribution/species/type/index
+  - distributions/distribution/species/type/element/a
+  - distributions/distribution/species/type/element/atoms_n:
+      allowed_values: [1]
+  - distributions/distribution/species/type/element/z_n
+  - distributions/distribution/species/type/z_ion
+  - distributions/distribution/global_quantities/collisions/ion/label
+  - distributions/distribution/global_quantities/collisions/ion/element/a
+  - distributions/distribution/global_quantities/collisions/ion/element/z_n
+  - distributions/distribution/global_quantities/collisions/ion/element/atoms_n:
+      allowed_values: [1]
+  - distributions/distribution/global_quantities/collisions/ion/z_ion
+  - distributions/distribution/global_quantities/collisions/ion/multiple_states_flag:
+      allowed_values: [0]
+  - distributions/distribution/profiles_1d/collisions/ion/label # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/ion/element/a # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/ion/element/z_n # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/ion/element/atoms_n # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/ion/z_ion # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag # Duplicates data in global_quantities/ion/*
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/thermalisation/particles
+  - distributions/distribution/global_quantities/energy
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/global_quantities/energy_fast_parallel
+  - distributions/distribution/profiles_1d/density
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/pressure_fast_parallel
+  - distributions/distribution/ggd/grid # 2D psi/thermal_velocity structured grid
+  - distributions/distribution/ggd/expansion # First order expansion only

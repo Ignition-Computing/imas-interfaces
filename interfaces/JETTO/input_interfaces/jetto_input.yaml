@@ -1,0 +1,77 @@
+code_name: JETTO
+executable_name:
+url: https://git.iter.org/projects/SCEN/repos/jetto/browse
+code_version: 33.0.2
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - core_profiles/profiles_1d/q
+  - core_profiles/profiles_1d/electrons/density_thermal
+  - core_profiles/profiles_1d/electrons/density # Only read if density_thermal not available
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/t_i_average
+  - core_profiles/profiles_1d/rotation_frequency_tor_sonic
+  - core_profiles/profiles_1d/zeff
+  - core_transport/model/profiles_1d/grid_d/rho_tor_norm # All other logic for reading data from the core_transport IDS is commented out
+  - core_sources/source/identifier # Looks for sources related to nbi, ic, ec, lh, radiation, line_radiation, bremsstrahlung and synchotron_radiation
+#Comparison based on identifier name, code comment indicates indices aren't always set in agreement with DD
+  - core_sources/source/profiles_1d/grid/rho_tor_norm
+  - core_sources/source/profiles_1d/electrons/energy
+  - core_sources/source/profiles_1d/total_ion_energy
+  - core_sources/source/profiles_1d/j_parallel
+  - core_sources/source/profiles_1d/ion/element/atoms_n # Only looks for single-atom ions
+  - core_sources/source/profiles_1d/ion/element/z_n
+  - core_sources/source/profiles_1d/ion/particles
+  - nbi/unit/beamlets_group/tangency_radius
+  - nbi/unit/beamlets_group/position/r
+  - nbi/unit/beamlets_group/angle
+  - nbi/unit/beamlets_group/position/z
+  - nbi/unit/beamlets_group/position/phi
+  - nbi/unit/beamlets_group/width_horizontal
+  - nbi/unit/beamlets_group/width_vertical
+  - nbi/unit/beamlets_group/divergence_component/particles_fraction # Calculates rough approximation for averaged divergence of the different components
+  - nbi/unit/beamlets_group/divergence_component/horizontal
+  - nbi/unit/beamlets_group/divergence_component/vertical
+  - nbi/unit/species/a
+  - nbi/unit/species/z_n
+  - nbi/unit/energy
+  - nbi/unit/beam_power_fraction
+  - pellets/time_slice/pellet(1)/path_geometry/first_point/r
+  - pellets/time_slice/pellet/path_geometry/first_point/z
+  - pellets/time_slice/pellet/path_geometry/first_point/phi
+  - pellets/time_slice/pellet/path_geometry/second_point/r
+  - pellets/time_slice/pellet/path_geometry/second_point/z
+  - pellets/time_slice/pellet/path_geometry/second_point/phi
+  - pellets/time_slice/pellet/species/fraction
+  - pellets/time_slice/pellet/species/a
+  - pellets/time_slice/pellet/species/z_n
+  - pellets/time_slice/pellet/shape/size
+  - pellets/time_slice/pellet/velocity_initial
+  - pulse_schedule/nbi/unit/power/reference # Hardcoded for three NBI units
+  - pulse_schedule/ec/launcher/power/reference
+  - pulse_schedule/ec/launcher/steering_angle_pol/reference
+  - pulse_schedule/ec/launcher/steering_angle_tor/reference
+  - pulse_schedule/lh/antenna(1)/power/reference
+  - pulse_schedule/ic/antenna/power/reference
+  - pulse_schedule/tf/b_field_tor_vacuum_r/reference
+  - pulse_schedule/flux_control/i_plasma/reference
+  - pulse_schedule/density_control/n_e_line/reference
+  - pulse_schedule/pf_active/coil/current/reference
+  - controllers/linear_controller/output_names # Looks for output_names pellet_fuelling_rate, pellet_fuelling_rate_2, discrete_pellet_time_1, discrete_pellet_time_2, discrete_pellet_type_1 and discrete_pellet_type_2
+  - controllers/linear_controller/outputs/data
+  - summary/global_quantities/ip
+  - workflow/time_loop/workflow_cycle/component
+  - workflow/time_loop/component/name
+  - workflow/time_loop/component/execution_mode
+  - workflow/time_loop/component/control_integer # Reads first four control integers
+  - workflow/time_loop/component/control_float # Reads first control float
+  - workflow/time_loop/component/time_interval
+  - workflow/time
+  - workflow/time_loop/time_end
+  - transport_solver_numerics/boundary_conditions_1d/energy_ion_total
+  - transport_solver_numerics/boundary_conditions_1d/electrons/energy
+  - transport_solver_numerics/boundary_conditions_1d/ion/state/particles

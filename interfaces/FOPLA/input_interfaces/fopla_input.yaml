@@ -1,0 +1,67 @@
+code_name: FOPLA
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/fopla/browse
+code_version: feature/nov_2024 (d09648220c08d8feafc8af2a6e339b021649b983)
+schema_version: "0.75"
+dd_version: 3.42.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/boundary/elongation
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/elongation
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/multiple_states_flag # Only reads from ions with multiple_states_flag <= 2
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/density_thermal
+  - core_profiles/profiles_1d/ion/density # Only used if density_thermal is not filled
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - ic_antennas/antenna(1)/frequency
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/n_phi # Only reads first n_phi element
+  - waves/coherent_wave/profiles_1d/grid/rho_tor
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+  - waves/coherent_wave/profiles_1d/electrons/power_inside_thermal
+  - waves/coherent_wave/profiles_1d/ion/power_density_thermal # Assumes ion AoS is exactly the same as the input core_profiles
+  - waves/coherent_wave/profiles_1d/ion/power_inside_thermal # Assumes ion AoS is exactly the same as the input core_profiles
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/profiles_1d/k_perpendicular
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/minus/amplitude
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/plus/amplitude
+  - waves/coherent_wave/profiles_1d/e_field_n_phi/parallel/amplitude
+  - nbi/unit/power_launched
+  - nbi/unit/energy
+  - distribution_sources/source/process/type # Looks for NBI processes only
+  - distribution_sources/source/global_quantities/particles # Only considers NBI sources with more than 1e10 particles
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/species/ion/element/a
+  - distribution_sources/source/profiles_1d/grid/rho_tor # Assumes all NBI sources use the same rho_tor
+  - distribution_sources/source/profiles_1d/profiles_1d/particles
+  - distribution_sources/source/profiles_1d/profiles_1d/energy
+  - distribution_sources/source/global_quantities/power
+  - distributions/distribution/process(1)/type
+  - distributions/distribution/global_quantities/particles_fast_n # Only considers distributions with more than 1e10 particles
+  - distributions/distribution/species/ion/element/z_n # Only considers hydrogen, deuterium, tritium and alpha particles
+  - distributions/distribution/species/ion/element/a
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - core_sources/source/profiles_1d/grid/rho_tor
+  - core_sources/source/profiles_1d/grid/volume
+  - core_sources/source/profiles_1d/electrons/energy
+  - core_sources/source/profiles_1d/total_ion_energy
+  - core_sources/source/profiles_1d/ion/particles

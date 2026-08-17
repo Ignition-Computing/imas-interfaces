@@ -1,0 +1,67 @@
+code_name: EFIT++
+executable_name:
+url: https://git.iter.org/projects/EQ/repos/efitpp/browse
+code_version: a6506130d15ed5831ec8894b4890a5e37b5e1022
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - magnetics/b_field_pol_probe/name
+  - magnetics/b_field_pol_probe/identifier
+  - magnetics/b_field_pol_probe/position/r
+  - magnetics/b_field_pol_probe/position/z
+  - magnetics/b_field_pol_probe/position/phi # Stored as "Toroidal angle"? EFIT++ is a 2D solver, so it can in principle ignore this?
+  - magnetics/b_field_pol_probe/poloidal_angle
+  - magnetics/b_field_pol_probe/toroidal_angle # Toroidal angle is not read by EFIT++?
+  - magnetics/b_field_pol_probe/area
+  - magnetics/b_field_pol_probe/length
+  - magnetics/b_field_pol_probe/turns
+  - magnetics/b_field_pol_probe/field/data
+  - magnetics/b_field_pol_probe/field/data_error_upper
+  - magnetics/b_field_pol_probe/field/time # or time, depends on ids_properties.homogeneous_time
+  - magnetics/flux_loop/name
+  - magnetics/flux_loop/identifier
+  - magnetics/flux_loop/position/r
+  - magnetics/flux_loop/position/z
+  - magnetics/flux_loop/position/phi
+  - magnetics/flux_loop/flux/data
+  - magnetics/flux_loop/flux/data_error_upper
+  - magnetics/flux_loop/flux/time # or time, depends on ids_properties.homogeneous_time
+  - magnetics/ip(1)/data
+  - magnetics/ip/data_error_upper
+  - magnetics/ip/time # or time, depends on ids_properties.homogeneous_time
+  - magnetics/diamagnetic_flux/data
+  - magnetics/diamagnetic_flux/data_error_upper
+  - magnetics/diamagnetic_flux/time # or time, depends on ids_properties.homogeneous_time
+  - pf_passive/loop/name
+  - pf_passive/loop/element/geometry/*:
+      allowed_values: [2, 3, 5, 6]
+  - pf_passive/loop/element/turns_with_sign
+  - pf_passive/loop/current
+  - pf_passive/loop/current_error_upper
+  - pf_passive/loop/time # or time, depends on ids_properties.homogeneous_time
+  - pf_active/coil/name
+  - pf_active/coil/identifier
+  - pf_active/coil/element/geometry/*:
+      allowed_values: [2, 3, 5, 6]
+  - pf_active/coil/element/turns_with_sign
+  - pf_active/supply/name # Looks unused, except for interpreting the circuit connections matrix
+  - pf_active/supply/identifier # Looks unused, except for interpreting the circuit connections matrix
+  - pf_active/circuit/connections
+  - pf_active/coil/current/data
+  - pf_active/coil/current/data_error_upper
+  - pf_active/coil/current/time # or time, depends on ids_properties.homogeneous_time
+  - tf/b_field_tor_vacuum_r/data
+  - tf/b_field_tor_vacuum_r/time # or time, depends on ids_properties.homogeneous_time
+  - wall/description_2d/limiter/unit/outline/r
+  - wall/description_2d/limiter/unit/outline/z
+  - equilibrium/time_slice/constraints/pf_current/source # Custom string parsing, not conforming to DD
+  - equilibrium/time_slice/constraints/pf_passive_current/source # Custom string parsing, not conforming to DD
+  - equilibrium/time_slice/constraints/pf_current/weight
+  - equilibrium/time_slice/constraints/pf_passive_current/weight
+  - equilibrium/time_slice/constraints/b_field_pol_probe/weight
+  - equilibrium/time_slice/constraints/flux_loop/weight
+  - equilibrium/time_slice/constraints/ip/weight
+  - equilibrium/time_slice/constraints/diamagnetic_flux/weight

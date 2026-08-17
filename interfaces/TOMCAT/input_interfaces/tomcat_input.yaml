@@ -1,0 +1,35 @@
+code_name: TOMCAT
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/tomcat/browse
+code_version: develop (edc7f67758114ba338ec318e79ce1813090a6862)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/boundary/elongation
+  - equilibrium/time_slice/boundary/triangularity_upper
+  - equilibrium/time_slice/boundary/triangularity_lower
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - ic_antennas/antenna(1)/power_launched
+  - ic_antennas/antenna/frequency
+  - distributions/distribution/process/type # Looks for description = NBI
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure_fast

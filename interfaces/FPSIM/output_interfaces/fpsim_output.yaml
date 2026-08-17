@@ -1,0 +1,21 @@
+code_name: FPSIM
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/fpsim/browse
+code_version: develop (8464a2903541cd1dc758573fe8e35967e351ba48)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - waves/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - waves/coherent_wave/identifier/type:
+      allowed_values: [3]
+  - waves/coherent_wave/identifier/antenna_name
+  - waves/coherent_wave/identifier/index_in_antenna:
+      allowed_values: [1]
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/global_quantities/n_tor
+  - waves/coherent_wave/global_quantities/power_n_tor

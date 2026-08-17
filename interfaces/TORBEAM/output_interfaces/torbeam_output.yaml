@@ -1,0 +1,48 @@
+code_name: TORBEAM
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/torbeam/browse
+code_version: master (9b18e13ce52cf47f64bab2c676897caf32275a88)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - waves/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - waves/vacuum_toroidal_field/b0 # Copied from input equilibrium IDS
+  - waves/magnetic_axis/r # Copied from input equilibrium IDS, boundary/geometric_axis/r
+  - waves/magnetic_axis/z # Copied from input equilibrium IDS, boundary/geometric_axis/z
+  - waves/coherent_wave/identifier/antenna_name # Copied from ec_launchers/beam/name
+  - waves/coherent_wave/identifier/type # description=TORBEAM?
+  - waves/coherent_wave/global_quantities/frequency # Copied from ec_launchers/beam/frequency
+  - waves/coherent_wave/global_quantities/electrons/power_thermal
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/global_quantities/current_tor
+  - waves/coherent_wave/wave_solver_type:
+      allowed_values: [1]
+  - waves/coherent_wave/profiles_1d/grid/rho_pol_norm
+  - waves/coherent_wave/profiles_1d/grid/psi
+  - waves/coherent_wave/profiles_1d/power_density
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+  - waves/coherent_wave/profiles_1d/current_parallel_density
+  - waves/coherent_wave/profiles_1d/grid/volume
+  - waves/coherent_wave/profiles_1d/grid/psi_magnetic_axis
+  - waves/coherent_wave/profiles_1d/grid/psi_boundary
+  - waves/coherent_wave/profiles_1d/grid/rho_tor
+  - waves/coherent_wave/profiles_1d/grid/rho_tor_norm
+  - waves/coherent_wave/profiles_1d/grid/area
+  - waves/coherent_wave/profiles_1d/grid/surface
+  - waves/coherent_wave/beam_tracing/beam/position/r
+  - waves/coherent_wave/beam_tracing/beam/position/z
+  - waves/coherent_wave/beam_tracing/beam/position/phi
+  - waves/coherent_wave/beam_tracing/beam(1)/spot/size
+  - waves/coherent_wave/beam_tracing/beam(1)/phase/curvature
+  - waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_r_norm
+  - waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_z_norm
+  - waves/coherent_wave/beam_tracing/beam(1)/wave_vector/k_tor_norm
+  - waves/coherent_wave/beam_tracing/beam(1)/electrons/power
+  - waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_parallel
+  - waves/coherent_wave/beam_tracing/beam(1)/wave_vector/n_perpendicular
+  - waves/coherent_wave/beam_tracing/beam(1)/length
+  - waves/coherent_wave/beam_tracing/beam(1)/power_initial

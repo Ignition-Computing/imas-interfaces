@@ -1,0 +1,62 @@
+code_name: DINA
+executable_name:
+url: https://git.iter.org/projects/SCEN/repos/dina/browse
+code_version: develop (07a042802cb828710f6cc38f49883903243e7fef)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - em_coupling/mutual_grid_active
+  - em_coupling/mutual_grid_passive
+  - em_coupling/mutual_loops_grid
+  - em_coupling/field_probes_grid
+  - em_coupling/mutual_loops_passive
+  - em_coupling/field_probes_passive
+  - em_coupling/mutual_passive_passive
+  - em_coupling/mutual_active_active
+  - em_coupling/mutual_loops_active
+  - em_coupling/field_probes_active
+  - em_coupling/mutual_passive_active
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumed to be R/Z grid
+Assumed constant in time (?)
+  - equilibrium/time_slice/profiles_2d/grid/dim2
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/profiles_1d/dpressure_dpsi
+  - equilibrium/time_slice/profiles_1d/f_df_dpsi
+  - magnetics/flux_loop # Only the size of the AoS is read
+  - magnetics/b_field_pol_probe # Only the size of the AoS is read
+  - pf_active/coil/element/turns_with_sign # Commented out
+  - pf_active/coil/resistance
+  - pf_active/coil/current
+  - pf_active/coil/voltage
+  - pf_passive/loop/resistance
+  - pf_passive/loop/current
+  - wall/description_2d/limiter/unit/outline/r
+  - wall/description_2d/limiter/unit/outline/z
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - core_profiles/profiles_1d/grid/psi
+  - core_profiles/vacuum_toroidal_field/b0
+  - core_profiles/vacuum_toroidal_field/r0
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/t_i_average
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/ion/density # Hard-coded to read the density of the first two ion species
+Probably expected to be specific ion species
+  - core_profiles/profiles_1d/j_bootstrap
+  - core_profiles/profiles_1d/conductivity_parallel
+  - core_profiles/profiles_1d/j_non_inductive
+  - core_sources/source/profiles_1d/electrons/energy # Assumes defined on the same grid as the core_profiles
+  - core_sources/source/profiles_1d/total_ion_energy
+  - transport_solver_numerics/solver_1d/equation/boundary_condition/value # Read for equation(1) and equation(3), doesn't check identifier
+  - pulse_schedule/pf_active/coil/resistance_additional/reference
+  - pulse_schedule/pf_active/coil/current/reference
+  - pulse_schedule/ec/launcher/power/reference
+  - pulse_schedule/density_control/ion/n_i_volume_average/reference # Hardcoded to read ion indices 1-7
+  - pulse_schedule/density_control/ion/z_n # Only read for ion indices 3-7
+  - pulse_schedule/ec/power/reference
+  - pulse_schedule/ic/power/reference # Assumes same time base as ec/power/reference

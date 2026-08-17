@@ -1,0 +1,56 @@
+code_name: NEMO
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/nemo/browse
+code_version: develop (af1e15d497bf843356bb167938001250e23729f5)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumed to be R
+  - equilibrium/time_slice/profiles_2d/grid/dim2 # Assumed to be Z
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/profiles_2d/phi
+  - equilibrium/time_slice/profiles_2d/b_field_r
+  - equilibrium/time_slice/profiles_2d/b_field_z
+  - equilibrium/time_slice/profiles_2d/b_field_tor
+  - equilibrium/time_slice/global_quantities/ip
+  - wall/description_2d(1)/limiter/unit/outline/r
+  - wall/description_2d(1)/limiter/unit/outline/z
+  - wall/description_2d(1)/vessel/unit(1)/element(1)/outline/r
+  - wall/description_2d(1)/vessel/unit(1)/element(1)/outline/z
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/rho_tor_norm # Only used if rho_tor not available
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/volume
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/ion/density
+  - nbi/unit/name
+  - nbi/unit/beamlets_group/tangency_radius
+  - nbi/unit/beamlets_group/beamlets/positions/r
+  - nbi/unit/beamlets_group/beamlets/positions/z
+  - nbi/unit/beamlets_group/beamlets/positions/phi
+  - nbi/unit/beamlets_group/position/r
+  - nbi/unit/beamlets_group/position/z
+  - nbi/unit/beamlets_group/position/phi
+  - nbi/unit/beamlets_group/width_horizontal
+  - nbi/unit/beamlets_group/width_vertical
+  - nbi/unit/beamlets_group/angle
+  - nbi/unit/beamlets_group/focus/focal_length_horizontal
+  - nbi/unit/beamlets_group/focus/focal_length_vertical
+  - nbi/unit/beamlets_group/divergence_component/vertical # Expects 1 or 2 elements in divergence_component AoS
+  - nbi/unit/beamlets_group/divergence_component/particles_fraction
+  - nbi/unit/beamlets_group/divergence_component/horizontal
+  - nbi/unit/beamlets_group/direction
+  - nbi/unit/power_launched
+  - nbi/unit/species/a
+  - nbi/unit/species/z_n
+  - nbi/unit/energy
+  - nbi/unit/beam_current_fraction
+  - nbi/unit/beam_power_fraction

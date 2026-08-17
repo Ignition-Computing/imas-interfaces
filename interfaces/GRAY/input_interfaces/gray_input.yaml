@@ -1,0 +1,45 @@
+code_name: GRAY
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/gray/browse
+code_version: develop (3ad7b290c578898f558eec48c1af6e52c8d8a60d)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_2d/grid_type # Prefers to use R,Z grid, any 2D grid is accepted but assumed to be straight_field_lines (dim1 = psi, dim2=chi)
+  - equilibrium/time_slice/profiles_2d/grid/dim1
+  - equilibrium/time_slice/profiles_2d/grid/dim2
+  - equilibrium/time_slice/profiles_2d/psi
+  - equilibrium/time_slice/profiles_2d/r
+  - equilibrium/time_slice/profiles_2d/z
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/global_quantities/psi_boundary
+  - equilibrium/time_slice/global_quantities/psi_axis
+  - equilibrium/time_slice/boundary/outline/r
+  - equilibrium/time_slice/boundary/outline/z
+  - core_profiles/profiles_1d/grid/psi
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/zeff
+  - ec_launchers/beam/power_launched
+  - ec_launchers/beam/mode
+  - ec_launchers/beam/frequency
+  - ec_launchers/beam/steering_angle_tor
+  - ec_launchers/beam/steering_angle_pol
+  - ec_launchers/beam/launching_position/r
+  - ec_launchers/beam/launching_position/phi
+  - ec_launchers/beam/launching_position/z
+  - ec_launchers/beam/spot/angle
+  - ec_launchers/beam/spot/size
+  - ec_launchers/beam/phase/curvature
+  - ec_launchers/beam/phase/angle

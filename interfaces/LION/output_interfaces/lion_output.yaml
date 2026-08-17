@@ -1,0 +1,52 @@
+code_name: LION
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/lion/browse
+code_version: develop (3e94d2e56982ba81f4baa55015b3ca6a56f45358)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - waves/coherent_wave/wave_solver_type:
+      allowed_values: [2]
+  - waves/coherent_wave/identifier/type:
+      allowed_values: [3]
+  - waves/coherent_wave/identifier/index_in_antenna:
+      allowed_values: [1]
+  - waves/coherent_wave/identifier/antenna_name # Copied from ic_antennas/antenna(1)/name
+  - waves/coherent_wave/profiles_1d/grid/rho_tor # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/rho_tor_norm # Copied from equilibrium input
+  - waves/coherent_wave/profiles_1d/grid/psi # Copied from equilibrium input
+  - waves/coherent_wave/global_quantities/power
+  - waves/coherent_wave/global_quantities/power_n_tor # Only 1 n_tor
+  - waves/coherent_wave/global_quantities/frequency
+  - waves/coherent_wave/global_quantities/n_tor
+  - waves/coherent_wave/global_quantities/electrons/power_thermal
+  - waves/coherent_wave/global_quantities/electrons/power_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/ion/element/a
+  - waves/coherent_wave/profiles_1d/ion/element/z_n
+  - waves/coherent_wave/profiles_1d/ion/multiple_states_flag:
+      allowed_values: [0]
+  - waves/coherent_wave/global_quantities/ion/power_thermal
+  - waves/coherent_wave/global_quantities/ion/power_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/global_quantities/ion/distribution_assumption:
+      allowed_values: [0]
+  - waves/coherent_wave/profiles_1d/power_density
+  - waves/coherent_wave/profiles_1d/power_density_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/power_inside
+  - waves/coherent_wave/profiles_1d/power_inside_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal
+  - waves/coherent_wave/profiles_1d/electrons/power_density_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/electrons/power_inside_thermal
+  - waves/coherent_wave/profiles_1d/electrons/power_inside_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/ion/power_density_thermal
+  - waves/coherent_wave/profiles_1d/ion/power_density_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_1d/ion/power_inside_thermal
+  - waves/coherent_wave/profiles_1d/ion/power_inside_thermal_n_tor # Only 1 n_tor
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/plus/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/plus/phase
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/minus/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/minus/phase
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/amplitude
+  - waves/coherent_wave/profiles_2d/e_field_n_tor/parallel/phase

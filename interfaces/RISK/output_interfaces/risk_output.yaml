@@ -1,0 +1,64 @@
+code_name: RISK
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/risk/browse
+code_version: develop (bbc5c285de62ccc0844beba1458c7409ab08486d)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - distributions/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distributions/distribution/species/type:
+      allowed_values: [2]
+  - distributions/distribution/species/ion/element/a
+  - distributions/distribution/species/ion/element/z_n
+  - distributions/distribution/gyro_type # Copied from the first distribution_sources input source
+  - distributions/distribution/profiles_1d/grid/rho_tor_norm
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/grid/psi
+  - distributions/distribution/profiles_1d/grid/volume
+  - distributions/distribution/global_quantities/particles_n
+  - distributions/distribution/global_quantities/particles_fast_n
+  - distributions/distribution/global_quantities/energy
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/global_quantities/energy_fast_parallel
+  - distributions/distribution/global_quantities/current_tor
+  - distributions/distribution/global_quantities/collisions/electrons/power_thermal
+  - distributions/distribution/global_quantities/collisions/electrons/power_fast
+  - distributions/distribution/global_quantities/collisions/electrons/torque_thermal_tor
+  - distributions/distribution/global_quantities/collisions/electrons/torque_fast_tor
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal
+  - distributions/distribution/global_quantities/collisions/ion/power_fast
+  - distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor
+  - distributions/distribution/global_quantities/collisions/ion/torque_fast_tor
+  - distributions/distribution/global_quantities/source/particles # 2 source elements in AoS: 1: sources, 2: sinks
+  - distributions/distribution/global_quantities/source/power
+  - distributions/distribution/profiles_1d/density
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/pressure_fast_parallel
+  - distributions/distribution/profiles_1d/current_tor
+  - distributions/distribution/profiles_1d/current_fast_tor
+  - distributions/distribution/profiles_1d/torque_tor_j_radial
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/element/a # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/profiles_1d/collisions/ion/element/z_n # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/profiles_1d/collisions/ion/z_ion # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/global_quantities/collisions/ion/element/a # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/global_quantities/collisions/ion/element/z_n # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/global_quantities/collisions/ion/z_ion # Copied from core_profiles/profiles_1d/ion
+  - distributions/distribution/profiles_1d/thermalisation/energy
+  - distributions/distribution/profiles_1d/source/particles
+  - distributions/distribution/is_delta_f:
+      allowed_values: [0]
+  - distributions/distribution/ggd/grid # Three distributions stored:
+1. 2D structured grid (rho_tor, velocity) -- full distribution
+2. 2D structured grid (rho_tor, velocity) -- thermal distribution
+3. 2D structured grid (unspecified??, velocity) -- velocity matrix
+  - distributions/distribution/ggd/expansion
+  - distributions/distribution/process/* # Full structure copied from corresponding distribution_sources/source/process

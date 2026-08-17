@@ -1,0 +1,31 @@
+code_name: HELENA
+executable_name:
+url: https://git.iter.org/projects/EQ/repos/helena/browse
+code_version: develop (ded52e77f3bfd9d57804bee519e60d314f163f51)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_2d/grid_type/index # Interpreted as `cocos_index`, while DD defines a single cocos (11 for DDv3)!
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/vacuum_toroidal_field/r0
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/psi_axis
+  - equilibrium/time_slice/global_quantities/psi_boundary
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/boundary/outline/r
+  - equilibrium/time_slice/boundary/outline/z
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/geometric_axis/z
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/pressure
+  - equilibrium/time_slice/profiles_1d/dpressure_dpsi
+  - equilibrium/time_slice/profiles_1d/f_df_dpsi
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumes dim1 = r
+  - equilibrium/time_slice/profiles_2d/grid/dim2 # Assumes dim2 = z
+  - equilibrium/time_slice/profiles_2d/psi

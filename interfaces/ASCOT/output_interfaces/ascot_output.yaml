@@ -1,0 +1,85 @@
+code_name: ASCOT
+executable_name:
+url: https://git.iter.org/projects/TRAJ/repos/ascot/browse
+code_version: master (0b07279de2f9b03d5279b1cee9914a12f936f7dd)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - distribution_sources/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distribution_sources/source/species/ion/element/a # Multiple output modes for grouping, some assume ion species is always hydrogen
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/species/ion/z_ion
+  - distribution_sources/source/species/type: # neutrons or ions
+      allowed_values: [2]
+  - distribution_sources/source/process/type # Always NBI
+  - distribution_sources/source/process/nbi_unit # Index corresponding to unit AoS in NBI input
+  - distribution_sources/source/gyro_type:
+      allowed_values: [1]
+  - distribution_sources/source/markers(1)/coordinate_identifier
+  - distribution_sources/source/markers/positions
+  - distribution_sources/source/markers/weights
+  - distribution_sources/source/profiles_1d/grid/psi # Copied from equilibrium input
+  - distribution_sources/source/profiles_1d/grid/rho_tor # Copied from equilibrium input
+  - distribution_sources/source/profiles_1d/grid/rho_tor_norm
+  - distribution_sources/source/profiles_1d/grid/volume # Copied from equilibrium input
+  - distribution_sources/source/profiles_1d/grid/area # Copied from equilibrium input
+  - distribution_sources/source/profiles_1d/energy
+  - distribution_sources/source/profiles_1d/particles
+  - distribution_sources/source/global_quantitites/power
+  - distribution_sources/source/global_quantitites/particles
+  - distribution_sources/source/global_quantitites/shinethrough/power
+  - distribution_sources/source/process/reactant_energy
+  - distribution_sources/source/global_quantities/power
+  - distribution_sources/source/global_quantities/particles
+  - distribution_sources/source/ggd/grid # 4D structured grid: R, Z, pitch, energy
+  - distribution_sources/source/ggd/particles
+  - distributions/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distributions/distribution/species # Copied from distribution_sources input: source/species; or from distributions input
+  - distributions/distribution/process # Copied from distribution_sources input: source/process; or from distributions input
+  - distributions/distribution/gyro_type
+  - distributions/distribution/is_delta_f:
+      allowed_values: [1]
+  - distributions/distribution/profiles_1d/grid/psi
+  - distributions/distribution/profiles_1d/grid/rho_tor_norm
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/grid/volume
+  - distributions/distribution/profiles_1d/grid/area
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/pressure_fast_parallel
+  - distributions/distribution/profiles_1d/current_fast_tor
+  - distributions/distribution/profiles_1d/current_tor
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/collisions/electrons/torque_thermal_tor
+  - distributions/distribution/profiles_1d/collisions/ion/torque_thermal_tor
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/element/a
+  - distributions/distribution/profiles_1d/collisions/ion/element/z_n
+  - distributions/distribution/profiles_1d/collisions/ion/element/atoms_n:
+      allowed_values: [1]
+  - distributions/distribution/profiles_1d/collisions/ion/z_ion
+  - distributions/distribution/profiles_1d/torque_tor_j_radial
+  - distributions/distribution/profiles_1d/thermalisation/particles
+  - distributions/distribution/profiles_1d/thermalisation/energy
+  - distributions/distribution/profiles_1d/thermalisation/momentum_tor
+  - distributions/distribution/global_quantities/particles_fast_n
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/global_quantities/energy_fast_parallel
+  - distributions/distribution/global_quantities/current_tor
+  - distributions/distribution/global_quantities/collisions/electrons/power_thermal
+  - distributions/distribution/global_quantities/collisions/electrons/torque_thermal_tor
+  - distributions/distribution/global_quantities/collisions/ion/element/a
+  - distributions/distribution/global_quantities/collisions/ion/element/z_n
+  - distributions/distribution/global_quantities/collisions/ion/element/atoms_n:
+      allowed_values: [1]
+  - distributions/distribution/global_quantities/collisions/ion/z_ion
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal
+  - distributions/distribution/global_quantities/collisions/ion/torque_thermal_tor
+  - distributions/distribution/global_quantities/torque_tor_j_radial
+  - distributions/distribution/ggd/grid # Two possible 4D grid types: R, Z, vpa, vpe; R, Z, pitch, energy
+  - distributions/distribution/ggd/expansion

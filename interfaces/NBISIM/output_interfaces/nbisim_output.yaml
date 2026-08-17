@@ -1,0 +1,44 @@
+code_name: NBISIM
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/nbisim/browse
+code_version: develop (b7c332de5a56d29be985763f3bb88cd4ccebc05f)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - distributions/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distributions/distribution/gyro_type:
+      allowed_values: [1]
+  - distributions/distribution/species/type:
+      allowed_values: [2]
+  - distributions/distribution/species/ion/z_ion
+  - distributions/distribution/species/ion/element/a
+  - distributions/distribution/species/ion/element/z_n
+  - distributions/distribution/is_delta_f:
+      allowed_values: [1]
+  - distributions/distribution/profiles_1d/grid/rho_tor
+  - distributions/distribution/profiles_1d/grid/volume
+  - distributions/distribution/profiles_1d/grid/area
+  - distributions/distribution/profiles_1d/grid/psi
+  - distributions/distribution/profiles_1d/psi_magnetic_axis
+  - distributions/distribution/profiles_1d/psi_boundary
+  - distributions/distribution/profiles_1d/density_fast
+  - distributions/distribution/profiles_1d/pressure_fast
+  - distributions/distribution/profiles_1d/torque_tor_j_radial
+  - distributions/distribution/profiles_1d/collisions/electrons/power_thermal
+  - distributions/distribution/profiles_1d/collisions/ion/element/a
+  - distributions/distribution/profiles_1d/collisions/ion/element/z_n
+  - distributions/distribution/profiles_1d/collisions/ion/element/atoms_n:
+      allowed_values: [1]
+  - distributions/distribution/profiles_1d/collisions/ion/multiple_states_flag:
+      allowed_values: [0]
+  - distributions/distribution/profiles_1d/collisions/ion/z_ion
+  - distributions/distribution/profiles_1d/collisions/ion/label
+  - distributions/distribution/profiles_1d/collisions/ion/power_thermal
+  - distributions/distribution/global_quantities/particles_fast_n
+  - distributions/distribution/global_quantities/energy_fast
+  - distributions/distribution/global_quantities/collisions/electrons/power_thermal
+  - distributions/distribution/global_quantities/collisions/ion/power_thermal # Ion composition not filled in global_quantities, indices correspond to the profiles_1d ion structure

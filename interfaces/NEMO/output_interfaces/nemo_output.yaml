@@ -1,0 +1,43 @@
+code_name: NEMO
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/nemo/browse
+code_version: develop (af1e15d497bf843356bb167938001250e23729f5)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - distribution_sources/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - distribution_sources/vacuum_toroidal_field/r0 # Copied from equililbrium input
+  - distribution_sources/vacuum_toroidal_field/b0 # Copied from equililbrium input
+  - distribution_sources/source/ggd/grid # Multiple output modes available:
+# - SPOT-like output: 4D structured grid: R, Z, pitch, energy
+# - RISK output: 3D structured grid: rho_tor, pitch, energy
+# - PION output: 2D structured grid: rho_tor, energy
+  - distribution_sources/source/ggd/particles
+  - distribution_sources/source/profiles_1d/grid/rho_tor_norm # All sources output the same grid
+  - distribution_sources/source/profiles_1d/grid/rho_tor
+  - distribution_sources/source/profiles_1d/grid/psi
+  - distribution_sources/source/profiles_1d/grid/volume
+  - distribution_sources/source/profiles_1d/grid/area
+  - distribution_sources/source/profiles_1d/energy
+  - distribution_sources/source/profiles_1d/momentum_tor
+  - distribution_sources/source/profiles_1d/particles
+  - distribution_sources/source/global_quantities/power
+  - distribution_sources/source/global_quantities/particles
+  - distribution_sources/source/global_quantities/shinethrough/power
+  - distribution_sources/source/global_quantities/shinethrough/particles
+  - distribution_sources/source/gyro_type:
+      allowed_values: [2]
+  - distribution_sources/source/species/type:
+      allowed_values: [2]
+  - distribution_sources/source/species/ion/element/a
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/species/ion/z_ion
+  - distribution_sources/source/process/type:
+      allowed_values: [1]
+  - distribution_sources/source/process/nbi_unit
+  - distribution_sources/source/process/nbi_beamlets_group
+  - distribution_sources/source/process/nbi_energy # Always index=0 (sum_over_all_energies)

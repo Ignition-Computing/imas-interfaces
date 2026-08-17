@@ -1,0 +1,68 @@
+code_name: PION
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/pion/browse
+code_version: develop (3f526bd6d687bd978b3a5f585b9d3bd27d3871b5)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/profiles_1d/rho_pol_norm
+  - equilibrium/time_slice/profiles_1d/rho_tor_norm
+  - equilibrium/time_slice/profiles_1d/elongation
+  - equilibrium/time_slice/profiles_1d/triangularity_upper
+  - equilibrium/time_slice/profiles_1d/triangularity_lower
+  - equilibrium/time_slice/profiles_1d/dvolume_dpsi
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/dvolume_drho_tor
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r # Only used if r_inboard/r_outboard not filled
+  - equilibrium/time_slice/boundary/geometric_axis/r # Only used if r_inboard/r_outboard not filled
+  - equilibrium/time_slice/boundary/minor_radius # Only used if r_inboard/r_outboard not filled
+  - equilibrium/time_slice/profiles_1d/b_field_min
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor # Only used if b_field_min/b_field_max not filled
+  - equilibrium/time_slice/global_quantities/ip
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/density_thermal # Only used if density is not available
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/grid/rho_pol_norm
+  - core_profiles/profiles_1d/grid/psi # Only used if rho_pol_norm is not available
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/ion/density_thermal # Only used if density is not available
+  - core_profiles/profiles_1d/ion/temperature
+  - ic_antennas/antenna/frequency # Only reads first time slice of antenna data and assumes it stays constant
+  - ic_antennas/antenna/power_launched
+  - ic_antennas/antenna/module/strap/width_tor
+  - ic_antennas/antenna/module/strap/phase
+  - ic_antennas/antenna/module/strap/distance_to_conductor
+  - ic_antennas/antenna/module/strap/outline/r
+  - ic_antennas/antenna/module/strap/outline/phi
+  - distributions/distribution/wave/type # Looks for type=3 wave (ICRH related)
+  - distributions/distribution/species/type # Look for type=2 (ion distribution)
+  - distributions/distribution/ggd/grid # Expects GGD grid to be a 2D structured grid with psi/thermal velocity coordinates
+  - distributions/distribution/ggd/expansion/grid_subset
+  - nbi/unit/power_launched # All time points (in the data) arrays are summed, Fortran variable is not properly initialized
+  - nbi/unit/energy # All time points (in the data) arrays are summed, Fortran variable is not properly initialized
+  - nbi/unit/species/a
+  - nbi/unit/species/z_n
+  - nbi/unit/beam_power_fraction # Only reads first time index
+  - nbi/unit/beam_current_fraction # Optional, will be calculated from the beam_power_fraction if not available
+  - nbi/unit/beamlets_group/tangency_radius
+  - distribution_sources/source/process/type
+  - distribution_sources/source/process/nbi_energy
+  - distribution_sources/source/global_quantities/particles
+  - distribution_sources/source/species/ion/element/a
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/global_quantities/power
+  - distribution_sources/source/global_quantities/energy
+  - distribution_sources/source/global_quantities/shinethrough/power
+  - distribution_sources/source/profiles_1d/grid/rho_pol_norm
+  - distribution_sources/source/profiles_1d/grid/psi
+  - distribution_sources/source/profiles_1d/grid/volume
+  - distribution_sources/source/profiles_1d/particles

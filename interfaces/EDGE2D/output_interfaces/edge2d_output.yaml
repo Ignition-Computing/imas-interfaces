@@ -1,0 +1,115 @@
+code_name: EDGE2D
+executable_name:
+url: https://git.iter.org/projects/BND/repos/edge2d/browse
+code_version: 33.0.2
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - edge_profiles/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - edge_profiles/grid_ggd
+  - edge_profiles/ggd/ion/element/a
+  - edge_profiles/ggd/ion/element/z_n
+  - edge_profiles/ggd/ion/element/atoms_n:
+      allowed_values: [1]
+  - edge_profiles/ggd/ion/label
+  - edge_profiles/ggd/ion/multiple_states_flag
+  - edge_profiles/ggd/ion/neutral_index
+  - edge_profiles/ggd/ion/state/z_min
+  - edge_profiles/ggd/ion/state/z_max
+  - edge_profiles/ggd/ion/state/label
+  - edge_profiles/ggd/neutral/element/a
+  - edge_profiles/ggd/neutral/element/z_n
+  - edge_profiles/ggd/neutral/element/atoms_n
+  - edge_profiles/ggd/neutral/label
+  - edge_profiles/ggd/neutral/multiple_states_flag
+  - edge_profiles/ggd/neutral/ion_index
+  - edge_profiles/ggd_fast/ion/element/a # Copy of ggd/ion, except no states (and no neutrals in ggd_fast)
+  - edge_profiles/ggd_fast/ion/element/z_n
+  - edge_profiles/ggd_fast/ion/element/atoms_n:
+      allowed_values: [1]
+  - edge_profiles/ggd_fast/ion/label
+  - edge_profiles/midplane
+  - edge_profiles/ggd/zeff
+  - edge_profiles/ggd/e_field
+  - edge_profiles/ggd/phi_potential
+  - edge_profiles/ggd/ion/density
+  - edge_profiles/ggd/ion/velocity
+  - edge_profiles/ggd/t_i_average
+  - edge_profiles/ggd/ion/z_ion
+  - edge_profiles/ggd/ion/state/density
+  - edge_profiles/ggd/ion/state/velocity
+  - edge_profiles/ggd/ion/state/z_average
+  - edge_profiles/ggd/ion/state/z_square_average
+  - edge_profiles/ggd/electrons/density
+  - edge_profiles/ggd/electrons/velocity
+  - edge_profiles/ggd/electrons/temperature
+  - edge_profiles/ggd/n_i_total_over_n_e
+  - edge_profiles/ggd/neutral/density
+  - edge_profiles/ggd/neutral/velocity
+  - edge_profiles/ggd/neutral/temperature
+  - edge_profiles/ggd_fast/ion/density
+  - edge_profiles/ggd_fast/ion/temperature
+  - edge_profiles/ggd_fast/electrons/density
+  - edge_profiles/ggd_fast/electrons/temperature
+  - edge_profiles/ggd_fast/energy_thermal
+  - edge_sources/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - edge_sources/grid_ggd # Same grid as edge_profiles (?)
+  - edge_sources/source/identifier
+  - edge_sources/source/ggd/ion # Ion composition is duplicated for each source AoS
+Same ions as edge_profiles ggd/ion/
+  - edge_sources/source/ggd/neutral # Neutrals composition is duplicated for each source AoS
+Same neutrals composition as edge_profiles ggd/ion/
+  - edge_sources/source/ggd_fast/ion # Ion composition is duplicated for each source AoS
+Same ions as edge_profiles ggd_fast/ion/
+  - edge_sources/midplane
+  - edge_sources/source/ggd/ion/particles
+  - edge_sources/source/ggd/total_ion_energy
+  - edge_sources/source/ggd/electrons/energy
+  - edge_sources/source/ggd_fast/ion/power
+  - edge_transport/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - edge_transport/grid_ggd # Same grid as edge_profiles and edge_sources (?)
+  - edge_transport/model/identifier
+  - edge_transport/model/flux_multiplier # Fixed value of 2.5
+  - edge_transport/model/ggd/ion # Ion composition is duplicated for each model AoS
+Same ions as edge_profiles ggd/ion/
+  - edge_transport/model/ggd/neutral # Neutrals composition is duplicated for each model AoS
+Same neutrals composition as edge_profiles ggd/ion/
+  - edge_transport/model/ggd_fast/ion # Ion composition is duplicated for each model AoS
+Same ions as edge_profiles ggd_fast/ion/
+  - edge_transport/midplane
+  - edge_transport/model/ggd/ion/particles/d
+  - edge_transport/model/ggd/ion/particles/v
+  - edge_transport/model/ggd/ion/momentum/d
+  - edge_transport/ggd/total_ion_energy/d
+  - edge_transport/ggd/electrons/energy/d
+  - edge_transport/ggd_fast/ion/particle_flux_integrated
+  - edge_transport/ggd_fast/power_ion_total
+  - edge_transport/ggd_fast/electrons/power
+  - edge_transport/ggd_fast/neutral/particle_flux_integrated
+  - transport_solver_numerics/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - transport_solver_numerics/boundary_conditions_1d/energy_ion_total/identifier
+  - transport_solver_numerics/boundary_conditions_1d/energy_ion_total/value
+  - transport_solver_numerics/boundary_conditions_1d/electrons/energy/identifier
+  - transport_solver_numerics/boundary_conditions_1d/electrons/energy/value
+  - transport_solver_numerics/boundary_conditions_1d/ion/a
+  - transport_solver_numerics/boundary_conditions_1d/ion/z_n
+  - transport_solver_numerics/boundary_conditions_1d/ion/label
+  - transport_solver_numerics/boundary_conditions_1d/ion/multiple_states_flag
+  - transport_solver_numerics/boundary_conditions_1d/ion/state/is_neutral
+  - transport_solver_numerics/boundary_conditions_1d/ion/state/particles/identifier
+  - transport_solver_numerics/boundary_conditions_1d/ion/state/particles/value
+  - workflow/ids_properties/homogeneous_time:
+      allowed_values: [1]
+  - workflow/time_loop/component/name # Logic defined in JINTRAC repository: https://git.iter.org/projects/SCEN/repos/jintrac/browse/source/imas_common/jintrac_imas_control.f90
+  - workflow/time_loop/component/index
+  - workflow/time_loop/component/execution_mode
+  - workflow/time_loop/component/control_integer
+  - workflow/time_loop/component/control_float
+  - workflow/time_loop/component/time_interval

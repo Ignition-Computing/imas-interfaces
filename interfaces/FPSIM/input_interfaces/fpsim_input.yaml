@@ -1,0 +1,18 @@
+code_name: FPSIM
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/fpsim/browse
+code_version: develop (8464a2903541cd1dc758573fe8e35967e351ba48)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/profiles_1d/r_outboard # Maximum value only
+  - ic_antennas/antenna/name
+  - ic_antennas/antenna/frequency
+  - ic_antennas/antenna/power_launched
+  - ic_antennas/antenna/module/strap/outline/phi
+  - ic_antennas/antenna/module/strap/outline/r
+  - ic_antennas/antenna/module/strap/phase
+  - ic_antennas/antenna/module/strap/width_tor

@@ -1,0 +1,38 @@
+code_name: HAGIS
+executable_name:
+url: https://git.iter.org/projects/STAB/repos/hagis/browse
+code_version: 23.07
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/vacuum_toroidal_field/b0
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+  - equilibrium/time_slice/global_quantities/q_axis
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/geometric_axis/z
+  - equilibrium/time_slice/boundary/minor_radius
+  - equilibrium/time_slice/profiles_1d/pressure
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/mass_density
+  - equilibrium/time_slice/profiles_2d/grid_type # Only for display in program output, no logic attached
+  - equilibrium/time_slice/coordinate_system/grid/dim1 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/coordinate_system/grid/dim2 # Expected in HELENA coordinate grid
+  - equilibrium/time_slice/coordinate_system/tensor_contravariant
+  - equilibrium/time_slice/coordinate_system/r
+  - equilibrium/time_slice/coordinate_system/z
+  - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real
+  - mhd_linear/time_slice/toroidal_mode/n_tor
+  - mhd_linear/time_slice/toroidal_mode/frequency
+  - mhd_linear/time_slice/toroidal_mode/growth_rate
+  - mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1 # Expected in LIGKA coordinate grid
+  - mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2 # Expected in LIGKA coordinate grid
+  - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real # Expected in LIGKA format
+  - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary # Expected in LIGKA format
+  - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real # Expected in LIGKA format
+  - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary # Expected in LIGKA format
+  - equilibrium/ids_properties/provider # Must be "HAGIS1"

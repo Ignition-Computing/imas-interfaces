@@ -1,0 +1,16 @@
+code_name: GRAYSCALE
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/grayscale/browse
+code_version: develop (89b416c9819b54156c2a92624b0f6424e06f7eec)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - core_profiles/profiles_1d/grid/rho_tor_norm
+  - core_profiles/profiles_1d/grid/rho_tor
+  - core_profiles/profiles_1d/grid/volume
+  - core_profiles/profiles_1d/grid/area
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/electrons/density

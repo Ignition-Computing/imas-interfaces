@@ -1,0 +1,69 @@
+code_name: SPOT
+executable_name:
+url: https://git.iter.org/projects/HEAT/repos/spot/browse
+code_version: develop (3bcf549472e8666290c58619403aa75426a509a2)
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - core_profiles/profiles_1d/ion/element/a
+  - core_profiles/profiles_1d/ion/element/z_n
+  - distributions/distribution/distribution/markers/weights
+  - distribution_sources/source/ggd/grid # Expects 4D structured grid: R, Z, pitch, energy
+#Expects constant grid for all sources in the IDS!
+  - distribution_sources/source/ggd/particles
+  - distribution_sources/source/profiles_1d/particles
+  - distribution_sources/source/profiles_1d/markers/weights
+  - nbi/unit/power_launched
+  - distribution_sources/source/process/type/name
+  - equilibrium/time_slice/profiles_2d/grid_type:
+      allowed_values: [2]
+  - equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+  - equilibrium/time_slice/global_quantities/ip
+  - equilibrium/time_slice/global_quantities/beta_pol
+  - equilibrium/time_slice/global_quantities/li_3
+  - equilibrium/time_slice/profiles_2d/grid/dim1 # Assumes first profiles_2d uses R,Z grid
+  - equilibrium/time_slice/profiles_2d/grid/dim2 # Assumes first profiles_2d uses R,Z grid
+  - equilibrium/time_slice/global_quantities/magnetic_axis/r
+  - equilibrium/time_slice/global_quantities/magnetic_axis/z
+  - equilibrium/time_slice/boundary/geometric_axis/r
+  - equilibrium/time_slice/boundary/minor_radius
+  - distribution_sources/source/species/ion/element/a
+  - distribution_sources/source/species/ion/element/z_n
+  - distribution_sources/source/process_type # If type name = NBI, read energy from nbi IDS
+  - nbi/unit/energy
+  - distribution_sources/source/markers(1)/coordinate_identifier
+  - distribution_sources/source/markers/weights
+  - distribution_sources/source/markers/positions
+  - nbi/unit/name
+  - nbi/unit/beam_current_fraction
+  - nbi/unit/beam_power_fraction
+  - distribution_sources/source/global_quantities/power
+  - equilibrium/time_slice/profiles_1d/rho_tor
+  - equilibrium/time_slice/profiles_1d/volume
+  - equilibrium/time_slice/profiles_1d/psi
+  - equilibrium/time_slice/coordinate_system/grid/dim1 # Labeled as BOOZER COORDINATE STUFF, expecting boozer coordinates?
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/coordinate_system/g11_covariant
+  - equilibrium/time_slice/coordinate_system/g33_covariant
+  - equilibrium/time_slice/coordinate_system/jacobian
+  - equilibrium/time_slice/coordinate_system/r
+  - equilibrium/time_slice/coordinate_system/z
+  - equilibrium/time_slice/profiles_2d/psi
+  - equilibrium/time_slice/profiles_2d/theta
+  - equilibrium/time_slice/profiles_2d/b_field_r
+  - equilibrium/time_slice/profiles_2d/b_field_z
+  - equilibrium/time_slice/profiles_2d/b_field_psi
+  - equilibrium/time_slice/profiles_2d/phi
+  - core_profiles/profiles_1d/electrons/density
+  - core_profiles/profiles_1d/electrons/temperature
+  - core_profiles/profiles_1d/ion/temperature
+  - core_profiles/profiles_1d/ion/density
+  - core_profiles/profiles_1d/z_eff
+  - core_profiles/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/r_outboard
+  - equilibrium/time_slice/profiles_1d/r_inboard
+  - equilibrium/time_slice/profiles_1d/trapped_fraction

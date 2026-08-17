@@ -1,0 +1,43 @@
+code_name: HAGIS
+executable_name:
+url: https://git.iter.org/projects/STAB/repos/hagis/browse
+code_version: 23.07
+schema_version: "0.75"
+dd_version: 3.41.0
+
+
+paths:
+- all_of:
+  - equilibrium/time_slice/boundary/psi
+  - equilibrium/time_slice/profiles_1d/phi
+  - equilibrium/time_slice/profiles_1d/f
+  - equilibrium/time_slice/profiles_1d/j_tor
+  - equilibrium/time_slice/profiles_1d/q
+  - equilibrium/time_slice/profiles_1d/gm1
+  - equilibrium/time_slice/profiles_1d/gm2
+  - equilibrium/time_slice/profiles_1d/gm3
+  - equilibrium/time_slice/profiles_1d/gm4
+  - equilibrium/time_slice/profiles_1d/gm5
+  - equilibrium/time_slice/profiles_1d/gm6
+  - equilibrium/time_slice/profiles_2d/r # grid/dim1 and dim2 are not available (see coordinate_system/grid)
+  - equilibrium/time_slice/profiles_2d/z
+  - equilibrium/time_slice/profiles_2d/phi # Only filled in first 4 profiles_2d instances
+  - equilibrium/time_slice/profiles_2d/theta
+  - equilibrium/time_slice/profiles_2d/b_field_r
+  - equilibrium/time_slice/profiles_2d/b_field_z
+  - equilibrium/time_slice/coordinate_system/grid_type:
+      allowed_values: [-21]
+  - equilibrium/time_slice/coordinate_system/grid/dim1
+  - equilibrium/time_slice/coordinate_system/grid/dim2
+  - equilibrium/time_slice/coordinate_system/tensor_covariant
+  - mhd_linear/time_slice/toroidal_mode/plasma/grid_type:
+      allowed_values: [24]
+  - mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1
+  - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real
+  - mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary
+  - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real
+  - mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary
+  - mhd_linear/time_slice/toroidal_mode/amplitude_multiplier
+  - distributions/distribution/markers/coordinate_identifier # Only description component filled, using non-standard descriptions
+  - distributions/distribution/markers/positions
+  - distributions/distribution/markers/weights
