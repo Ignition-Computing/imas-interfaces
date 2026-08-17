@@ -1,5 +1,6 @@
 """Validate IMAS interface YAML files."""
 
+import difflib
 import fnmatch
 from functools import lru_cache
 import logging
@@ -61,7 +62,7 @@ def _get_valid_paths(dd_version: str, ids_name: str) -> set[str]:
     return set(util.find_paths(ids_instance, ""))
 
 
-def validate_file(path: Path) -> list[str]:
+def validate_file(path: Path, *, show_suggestions: bool = False) -> list[str]:
     """Validate an IMAS interface YAML file. Returns a list of error messages."""
     errors: list[str] = []
 
@@ -116,7 +117,10 @@ def validate_file(path: Path) -> list[str]:
     if dd_version:
         for key in ("input_paths", "output_paths"):
             if key in data and isinstance(data[key], list):
-                _check_ids_paths(data[key], key, dd_version, errors)
+                _check_ids_paths(
+                    data[key], key, dd_version, errors,
+                    show_suggestions=show_suggestions,
+                )
 
     return errors
 
@@ -140,7 +144,8 @@ def _resolve_dd_version(data: dict[str, Any], errors: list[str]) -> str | None:
 
 
 def _check_ids_paths(
-    paths: list[Any], key: str, dd_version: str, errors: list[str]
+    paths: list[Any], key: str, dd_version: str, errors: list[str],
+    *, show_suggestions: bool = False,
 ) -> None:
     """Check that each path refers to a valid IDS and a valid path within it."""
     ids_names = _get_ids_names(dd_version)
@@ -161,17 +166,62 @@ def _check_ids_paths(
 
         valid_paths = _get_valid_paths(dd_version, ids_name)
 
-        if _has_wildcard(ids_path):
-            if not _wildcard_matches_any(ids_path, valid_paths):
-                errors.append(
-                    f"'{key}[{i}]': path '{full_path}' does not match any path "
-                    f"in IDS '{ids_name}' for DD {dd_version}"
-                )
-        elif ids_path not in valid_paths:
-            errors.append(
-                f"'{key}[{i}]': path '{ids_path}' is not in "
-                f"IDS '{ids_name}' for DD {dd_version}"
-            )
+        is_wildcard = _has_wildcard(ids_path)
+        if is_wildcard:
+            path_valid = _wildcard_matches_any(ids_path, valid_paths)
+        else:
+            path_valid = ids_path in valid_paths
+
+        if path_valid:
+            continue
+
+        msg = (
+            f"'{key}[{i}]': path '{full_path}' does not match any path "
+            f"in IDS '{ids_name}' for DD {dd_version}"
+            if is_wildcard
+            else f"'{key}[{i}]': path '{ids_path}' is not in "
+            f"IDS '{ids_name}' for DD {dd_version}"
+        )
+
+        if show_suggestions:
+            hint = _path_hint(ids_name, ids_path, dd_version, is_wildcard)
+            if hint:
+                msg += f". {hint}"
+
+        errors.append(msg)
+
+
+def _path_hint(
+    ids_name: str, ids_path: str, dd_version: str, is_wildcard: bool
+) -> str:
+    """Build a hint string: either list DD versions where the path IS valid, or
+    suggest close matches if it is not valid in any version."""
+    valid_in_versions: list[str] = []
+    for other_version in VALID_DD_VERSIONS:
+        if other_version == dd_version:
+            continue
+        other_ids_names = _get_ids_names(other_version)
+        if ids_name not in other_ids_names:
+            continue
+        other_paths = _get_valid_paths(other_version, ids_name)
+        if is_wildcard:
+            if _wildcard_matches_any(ids_path, other_paths):
+                valid_in_versions.append(other_version)
+        elif ids_path in other_paths:
+            valid_in_versions.append(other_version)
+
+    if valid_in_versions:
+        return f"Path is valid in DD version(s): {', '.join(valid_in_versions)}"
+
+    if is_wildcard:
+        return ""
+
+    valid_paths = _get_valid_paths(dd_version, ids_name)
+    close = difflib.get_close_matches(ids_path, valid_paths, n=3, cutoff=0.6)
+    if close:
+        suggestions = ", ".join(close)
+        return f"Did you mean: {suggestions}?"
+    return ""
 
 
 def _has_wildcard(path: str) -> bool:

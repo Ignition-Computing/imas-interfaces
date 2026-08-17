@@ -14,7 +14,11 @@ def main():
 
 @main.command()
 @click.argument("files", nargs=-1, required=True, type=click.Path(exists=True))
-def validate(files: tuple[str, ...]):
+@click.option(
+    "--show-suggestions", is_flag=True, default=False,
+    help="Show which DD versions a path is valid in, or suggest similar paths.",
+)
+def validate(files: tuple[str, ...], show_suggestions: bool):
     """Validate one or more IMAS interface YAML files.
 
     Example: imas-interfaces validate interfaces/NICE.yaml
@@ -23,7 +27,7 @@ def validate(files: tuple[str, ...]):
 
     for filepath in files:
         path = Path(filepath)
-        errors = validate_file(path)
+        errors = validate_file(path, show_suggestions=show_suggestions)
 
         if errors:
             has_errors = True
