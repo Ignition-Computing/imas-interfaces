@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imas-interfaces"
+version = "0.1.0"
+description = "Validation tools for IMAS standard interface definitions"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+imas-interfaces = "imas_interfaces.cli:main"
