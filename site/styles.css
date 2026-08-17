@@ -695,3 +695,63 @@ code, .mono {
 }
 .extra-toggle summary::-webkit-details-marker { display: none; }
 .extra-toggle summary:hover { color: var(--text-muted); }
+
+/* ---------------------------------------------------------------
+   Validation: invalid paths & structural errors
+   --------------------------------------------------------------- */
+.path-list li.invalid-path {
+  color: var(--magenta);
+}
+
+.jack.invalid {
+  background: var(--magenta);
+  box-shadow: 0 0 4px var(--magenta-glow);
+}
+
+.invalid-label {
+  font-style: italic;
+  font-size: 11px;
+  color: var(--magenta);
+  opacity: 0.85;
+  margin-left: 6px;
+}
+
+.count-invalid {
+  color: var(--magenta);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.ids-group.has-invalid {
+  border-color: var(--magenta-soft);
+}
+
+.validation-issues {
+  background: var(--magenta-soft);
+  border: 1px solid var(--magenta);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.validation-issues-head {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.validation-issues ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.validation-issues li {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text);
+  margin-bottom: 4px;
+}

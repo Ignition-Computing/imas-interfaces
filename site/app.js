@@ -103,16 +103,21 @@
 
   /* ---------------- detail ---------------- */
 
-  function pathListHtml(paths, direction) {
+  function pathListHtml(paths, direction, invalidSet) {
     if (!paths.length) return `<p class="empty-note">none</p>`;
-    return groupByIds(paths).map(([ids, items]) => `
-      <details class="ids-group">
-        <summary><span>${escapeHtml(ids)}</span><span class="count">${items.length}</span></summary>
+    return groupByIds(paths).map(([ids, items]) => {
+      const badCount = invalidSet ? items.filter((p) => invalidSet.has(p)).length : 0;
+      return `
+      <details class="ids-group${badCount ? " has-invalid" : ""}">
+        <summary><span>${escapeHtml(ids)}</span><span class="count">${items.length}${badCount ? ` <span class="count-invalid">${badCount} invalid</span>` : ""}</span></summary>
         <ul class="path-list">
-          ${items.map((p) => `<li><span class="jack ${direction}"></span><span>${escapeHtml(restOf(p))}</span></li>`).join("")}
+          ${items.map((p) => {
+            const bad = invalidSet && invalidSet.has(p);
+            return `<li${bad ? ' class="invalid-path"' : ""}><span class="jack ${direction}${bad ? " invalid" : ""}"></span><span>${escapeHtml(restOf(p))}${bad ? ' <em class="invalid-label">incorrect path</em>' : ""}</span></li>`;
+          }).join("")}
         </ul>
       </details>
-    `).join("");
+    `}).join("");
   }
 
   function renderDetail(id) {
@@ -122,9 +127,19 @@
       return;
     }
 
+    const invalidSet = new Set(c.invalid_paths || []);
+    const structuralErrors = c.structural_errors || [];
+
     const sourceFiles = c.interface_source_files.length
       ? `<ul>${c.interface_source_files.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
       : "—";
+
+    const structuralHtml = structuralErrors.length ? `
+      <div class="validation-issues">
+        <div class="validation-issues-head">Validation issues</div>
+        <ul>${structuralErrors.map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+      </div>
+    ` : "";
 
     app.innerHTML = `
       <button class="back-link" data-nav="/overview">&#9668; overview</button>
@@ -135,6 +150,8 @@
           <button class="pill-btn cyan" data-nav="/compare//${encodeURIComponent(c.id)}">Compare as source (output)</button>
         </div>
       </div>
+
+      ${structuralHtml}
 
       <dl class="spec-plate">
         <dt>Repository</dt><dd>${c.url ? `<a href="${escapeHtml(c.url.trim())}" target="_blank" rel="noopener">${escapeHtml(c.url.trim())}</a>` : "—"}</dd>
@@ -147,11 +164,11 @@
       <div class="io-columns">
         <div>
           <div class="io-col-head in"><span>Input</span><span>${c.input_paths.length}</span></div>
-          ${pathListHtml(c.input_paths, "in")}
+          ${pathListHtml(c.input_paths, "in", invalidSet)}
         </div>
         <div>
           <div class="io-col-head out"><span>Output</span><span>${c.output_paths.length}</span></div>
-          ${pathListHtml(c.output_paths, "out")}
+          ${pathListHtml(c.output_paths, "out", invalidSet)}
         </div>
       </div>
     `;
