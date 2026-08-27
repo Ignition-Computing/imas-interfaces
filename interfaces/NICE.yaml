@@ -207,7 +207,7 @@ output_paths:
 - equilibrium/time_slice/profiles_1d/b_field_average
 - equilibrium/time_slice/profiles_1d/b_field_min
 - equilibrium/time_slice/profiles_1d/b_field_max
-- equilibrium/time_slice/grids_ggd/grid
+- equilibrium/grids_ggd/grid/*
 - equilibrium/time_slice/ggd/*
 - equilibrium/time_slice/ggd/r
 - equilibrium/time_slice/ggd/z

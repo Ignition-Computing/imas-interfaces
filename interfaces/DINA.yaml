@@ -1,7 +1,7 @@
 name: DINA
 url: https://git.iter.org/projects/SCEN/repos/dina/browse
 version: develop (07a042802cb828710f6cc38f49883903243e7fef)
-data_dictionary_version: '3.41'
+data_dictionary_version: '3.39'
 interface_source_files:
 - imas/interface/dina_imas.f90 (input)
 - imas/interface/params_imas.f90 (pulse_schedule input)
@@ -54,7 +54,7 @@ input_paths:
 - pulse_schedule/pf_active/coil/current/reference
 - pulse_schedule/ec/launcher/power/reference
 - pulse_schedule/density_control/ion/n_i_volume_average/reference
-- pulse_schedule/density_control/ion/z_n
+- pulse_schedule/density_control/ion/element/z_n
 - pulse_schedule/ec/power/reference
 - pulse_schedule/ic/power/reference
 output_paths:
@@ -211,7 +211,7 @@ output_paths:
 - summary/global_quantities/fusion_fluence/value
 - summary/global_quantities/volume/value
 - summary/global_quantities/h_mode/value
-- summary/global_quantities/r0/value = rs0
+- summary/global_quantities/r0/value # = rs0
 - summary/global_quantities/b0/value
 - summary/global_quantities/q_95/value
 - summary/global_quantities/power_ohm/value
