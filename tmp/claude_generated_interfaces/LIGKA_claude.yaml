@@ -1,0 +1,174 @@
+name: LIGKA
+url: https://git.iter.org/projects/STAB/repos/ligka/browse
+version: develop (b1233752fca87b8e51af22adcdbc20fbac260625)
+data_dictionary_version: '3.42'
+interface_source_files:
+- src/ligka.F90 (LIGKA main program, IMAS I/O orchestration)
+- src/imas_mod.F90 (IMAS module declarations)
+- src/genhel.F90 (equilibrium input)
+- src/create_eq.F90 (core_profiles input)
+- src/ligka_m.F90 (equilibrium input)
+- src/read_kin_imas.F90 (distributions input)
+- src/sub_imas_out.F90 (mhd_linear output)
+- orbit_finder/src/finder9.F90 (orbit finder main program, IMAS I/O)
+- orbit_finder/src/imas_modf.F90 (orbit finder IMAS module declarations)
+- orbit_finder/src/store_results.F90 (distributions output)
+- orbit_finder/src/collectd.F90 (distributions output)
+- orbit_finder/src/allocate_collect.F90 (distributions output)
+- orbit_finder/src/findmod.F90 (distributions grid setup)
+input_paths:
+# equilibrium IDS
+- equilibrium/vacuum_toroidal_field/b0
+- equilibrium/vacuum_toroidal_field/r0
+- equilibrium/time
+- equilibrium/time_slice/global_quantities/magnetic_axis/r
+- equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi
+- equilibrium/time_slice/boundary/minor_radius
+- equilibrium/time_slice/boundary/geometric_axis/r
+- equilibrium/time_slice/boundary/geometric_axis/z
+- equilibrium/time_slice/global_quantities/area
+- equilibrium/time_slice/global_quantities/volume
+- equilibrium/time_slice/global_quantities/psi_boundary
+- equilibrium/time_slice/global_quantities/psi_axis
+- equilibrium/time_slice/global_quantities/beta_pol
+- equilibrium/time_slice/global_quantities/beta_tor
+- equilibrium/time_slice/global_quantities/ip
+- equilibrium/time_slice/global_quantities/q_axis
+- equilibrium/time_slice/profiles_1d/q
+- equilibrium/time_slice/profiles_1d/pressure
+- equilibrium/time_slice/profiles_1d/f
+- equilibrium/time_slice/profiles_1d/dpressure_dpsi
+- equilibrium/time_slice/profiles_2d/grid_type/index
+- equilibrium/time_slice/profiles_2d/grid/dim1
+- equilibrium/time_slice/profiles_2d/grid/dim2
+- equilibrium/time_slice/coordinate_system/grid/dim1
+- equilibrium/time_slice/coordinate_system/grid/dim2
+- equilibrium/time_slice/coordinate_system/r
+- equilibrium/time_slice/coordinate_system/z
+- equilibrium/time_slice/coordinate_system/tensor_contravariant
+- equilibrium/code/name
+- equilibrium/ids_properties/homogeneous_time
+# core_profiles IDS
+- core_profiles/time
+- core_profiles/profiles_1d/grid/rho_pol_norm
+- core_profiles/profiles_1d/grid/psi
+- core_profiles/profiles_1d/grid/rho_tor_norm
+- core_profiles/profiles_1d/electrons/temperature
+- core_profiles/profiles_1d/electrons/pressure_thermal
+- core_profiles/profiles_1d/electrons/pressure
+- core_profiles/profiles_1d/electrons/density_thermal
+- core_profiles/profiles_1d/electrons/density
+- core_profiles/profiles_1d/ion/element/a
+- core_profiles/profiles_1d/ion/element/z_n
+- core_profiles/profiles_1d/ion/label
+- core_profiles/profiles_1d/ion/temperature
+- core_profiles/profiles_1d/t_i_average
+- core_profiles/profiles_1d/ion/density_thermal
+- core_profiles/profiles_1d/ion/density
+- core_profiles/profiles_1d/ion/density_fast
+- core_profiles/profiles_1d/ion/pressure_fast_perpendicular
+- core_profiles/profiles_1d/ion/pressure_fast_parallel
+# mhd_linear IDS (restart/continuation input)
+- mhd_linear/ids_properties/homogeneous_time
+- mhd_linear/ids_properties/provider
+- mhd_linear/time_slice/toroidal_mode/perturbation_type/index
+- mhd_linear/time_slice/toroidal_mode/ballooning_type/index
+- mhd_linear/time_slice/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real
+# distributions IDS (occurrences 1 and 2)
+- distributions/distribution/species/type/name
+- distributions/distribution/profiles_1d/grid/rho_tor
+- distributions/distribution/profiles_1d/grid/rho_tor_norm
+- distributions/distribution/profiles_1d/grid/rho_pol_norm
+- distributions/distribution/markers/positions
+- distributions/distribution/markers/orbit_integrals_instant/time_orbit
+- distributions/distribution/markers/orbit_integrals_instant/values
+- distributions/distribution/markers/orbit_integrals_instant/expressions
+- distributions/distribution/markers/orbit_integrals/m_pol
+- distributions/distribution/markers/orbit_integrals/n_tor
+- distributions/distribution/markers/orbit_integrals/bounce_harmonics
+- distributions/distribution/markers/orbit_integrals/values
+- distributions/distribution/markers/orbit_integrals/expressions
+output_paths:
+# mhd_linear IDS (LIGKA computed output)
+- mhd_linear/time
+- mhd_linear/ids_properties/creation_date
+- mhd_linear/ids_properties/provider
+- mhd_linear/ids_properties/homogeneous_time
+- mhd_linear/code/name
+- mhd_linear/code/commit
+- mhd_linear/model_type/index
+- mhd_linear/model_type/description
+- mhd_linear/time_slice/toroidal_mode/n_phi
+- mhd_linear/time_slice/toroidal_mode/m_pol_dominant
+- mhd_linear/time_slice/toroidal_mode/perturbation_type/index
+- mhd_linear/time_slice/toroidal_mode/ballooning_type/index
+- mhd_linear/time_slice/toroidal_mode/radial_mode_number
+- mhd_linear/time_slice/toroidal_mode/frequency
+- mhd_linear/time_slice/toroidal_mode/growthrate
+- mhd_linear/time_slice/toroidal_mode/plasma/grid_type/index
+- mhd_linear/time_slice/toroidal_mode/plasma/grid_type/description
+- mhd_linear/time_slice/toroidal_mode/plasma/grid/dim1
+- mhd_linear/time_slice/toroidal_mode/plasma/grid/dim2
+- mhd_linear/time_slice/toroidal_mode/plasma/tau_alfven
+- mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/r
+- mhd_linear/time_slice/toroidal_mode/plasma/coordinate_system/z
+- mhd_linear/time_slice/toroidal_mode/plasma/velocity_perturbed/coordinate1/coefficients_real
+- mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/real
+- mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/imaginary
+- mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_real
+- mhd_linear/time_slice/toroidal_mode/plasma/phi_potential_perturbed/coefficients_imaginary
+- mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/real
+- mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/imaginary
+- mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_real
+- mhd_linear/time_slice/toroidal_mode/plasma/psi_potential_perturbed/coefficients_imaginary
+- mhd_linear/time_slice/toroidal_mode/plasma/alfven_frequency_spectrum/real
+# equilibrium IDS (pass-through)
+- equilibrium/vacuum_toroidal_field/b0
+- equilibrium/vacuum_toroidal_field/r0
+- equilibrium/time
+- equilibrium/time_slice/global_quantities/magnetic_axis/r
+- equilibrium/time_slice/global_quantities/magnetic_axis/b_field_phi
+- equilibrium/time_slice/boundary/minor_radius
+- equilibrium/time_slice/boundary/geometric_axis/r
+- equilibrium/time_slice/boundary/geometric_axis/z
+- equilibrium/time_slice/global_quantities/psi_boundary
+- equilibrium/time_slice/global_quantities/psi_axis
+- equilibrium/time_slice/global_quantities/ip
+- equilibrium/time_slice/profiles_1d/q
+- equilibrium/time_slice/profiles_1d/pressure
+- equilibrium/time_slice/profiles_1d/f
+- equilibrium/time_slice/coordinate_system/r
+- equilibrium/time_slice/coordinate_system/z
+# core_profiles IDS (pass-through)
+- core_profiles/time
+- core_profiles/profiles_1d/grid/rho_pol_norm
+- core_profiles/profiles_1d/grid/psi
+- core_profiles/profiles_1d/grid/rho_tor_norm
+- core_profiles/profiles_1d/electrons/temperature
+- core_profiles/profiles_1d/electrons/density_thermal
+- core_profiles/profiles_1d/electrons/density
+- core_profiles/profiles_1d/ion/element/a
+- core_profiles/profiles_1d/ion/element/z_n
+- core_profiles/profiles_1d/ion/temperature
+- core_profiles/profiles_1d/t_i_average
+- core_profiles/profiles_1d/ion/density_thermal
+- core_profiles/profiles_1d/ion/density
+# distributions IDS (finder9 computed output)
+- distributions/time
+- distributions/ids_properties/homogeneous_time
+- distributions/distribution/species/type/name
+- distributions/distribution/global_quantities/source/power
+- distributions/distribution/profiles_1d/grid/rho_pol_norm
+- distributions/distribution/profiles_1d/grid/rho_tor
+- distributions/distribution/profiles_1d/grid/rho_tor_norm
+- distributions/distribution/markers/positions
+- distributions/distribution/markers/coordinate_identifier/description
+- distributions/distribution/markers/weights
+- distributions/distribution/markers/orbit_integrals/n_tor
+- distributions/distribution/markers/orbit_integrals/m_pol
+- distributions/distribution/markers/orbit_integrals/bounce_harmonics
+- distributions/distribution/markers/orbit_integrals/expressions
+- distributions/distribution/markers/orbit_integrals/values
+- distributions/distribution/markers/orbit_integrals_instant/expressions
+- distributions/distribution/markers/orbit_integrals_instant/time_orbit
+- distributions/distribution/markers/orbit_integrals_instant/values

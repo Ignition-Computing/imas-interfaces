@@ -1,0 +1,298 @@
+name: EFIT++
+url: https://git.iter.org/eq/efitpp.git
+version: feature/fill_timeTrace (b310c482)
+data_dictionary_version: '3.42.0'
+interface_source_files:
+- "src/imas.cpp (IMAS interface implementation: all IDS get/put methods)"
+- src/imas.h (IMAS interface class declaration)
+- src/imasStub.cpp (stub IMAS implementation for non-IMAS builds)
+- src/efit_driver.cpp (efit++IMAS.exe entry point)
+- src/efit_netcdf_driver.cpp (efit++IMAS_NETCDF.exe entry point)
+- src/magneticProbes.cpp (magnetic probes input, IMAS and NetCDF)
+- src/magneticDiagnostics.cpp (magnetic diagnostics input dispatch)
+- src/fluxLoops.cpp (flux loops input)
+- src/pfCoils.cpp (PF coils input)
+- src/pfCircuits.cpp (PF circuits input)
+- src/pfSupplies.cpp (PF supplies input)
+- src/pfSystems.cpp (PF systems input dispatch)
+- src/passiveStructures.cpp (passive structures input)
+- src/bVacRadiusProduct.cpp (vacuum toroidal field input)
+- src/limiters.cpp (wall/limiter input)
+- "src/tokamakData.cpp (top-level input dispatch: readImas/readNetcdf)"
+- src/timeTrace.cpp (time trace data reading, IMAS and NetCDF)
+- utilities/machine/iter/data_prep.py (ITER data preparation script)
+- utilities/machine/iter/efit_prep.py (ITER EFIT preparation script)
+- utilities/machine/iter/fillDataErrorUpper.py (error bar population script)
+input_paths:
+# --- magnetics IDS ---
+- magnetics/ids_properties/homogeneous_time
+- magnetics/time
+# magnetic probes
+- magnetics/b_field_pol_probe/name
+- magnetics/b_field_pol_probe/identifier
+- magnetics/b_field_pol_probe/position/r
+- magnetics/b_field_pol_probe/position/z
+- magnetics/b_field_pol_probe/position/phi
+- magnetics/b_field_pol_probe/poloidal_angle
+- magnetics/b_field_pol_probe/area
+- magnetics/b_field_pol_probe/length
+- magnetics/b_field_pol_probe/turns
+- magnetics/b_field_pol_probe/field/data
+- magnetics/b_field_pol_probe/field/time
+- magnetics/b_field_pol_probe/field/data_error_upper
+# flux loops
+- magnetics/flux_loop/name
+- magnetics/flux_loop/identifier
+- magnetics/flux_loop/position/r
+- magnetics/flux_loop/position/z
+- magnetics/flux_loop/position/phi
+- magnetics/flux_loop/flux/data
+- magnetics/flux_loop/flux/time
+- magnetics/flux_loop/flux/data_error_upper
+# plasma current
+- magnetics/ip/data
+- magnetics/ip/time
+- magnetics/ip/data_error_upper
+# diamagnetic flux
+- magnetics/diamagnetic_flux/data
+- magnetics/diamagnetic_flux/time
+- magnetics/diamagnetic_flux/data_error_upper
+# --- pf_active IDS ---
+- pf_active/ids_properties/homogeneous_time
+- pf_active/time
+# coils
+- pf_active/coil/name
+- pf_active/coil/identifier
+- pf_active/coil/element/turns_with_sign
+- pf_active/coil/element/geometry/geometry_type
+- pf_active/coil/element/geometry/rectangle/r
+- pf_active/coil/element/geometry/rectangle/z
+- pf_active/coil/element/geometry/rectangle/width
+- pf_active/coil/element/geometry/rectangle/height
+- pf_active/coil/element/geometry/oblique/r
+- pf_active/coil/element/geometry/oblique/z
+- pf_active/coil/element/geometry/oblique/length_alpha
+- pf_active/coil/element/geometry/oblique/length_beta
+- pf_active/coil/element/geometry/oblique/alpha
+- pf_active/coil/element/geometry/oblique/beta
+- pf_active/coil/element/geometry/annulus/r
+- pf_active/coil/element/geometry/annulus/z
+- pf_active/coil/element/geometry/annulus/radius_inner
+- pf_active/coil/element/geometry/annulus/radius_outer
+- pf_active/coil/element/geometry/thick_line/first_point/r
+- pf_active/coil/element/geometry/thick_line/first_point/z
+- pf_active/coil/element/geometry/thick_line/second_point/r
+- pf_active/coil/element/geometry/thick_line/second_point/z
+- pf_active/coil/element/geometry/thick_line/thickness
+- pf_active/coil/current/data
+- pf_active/coil/current/time
+- pf_active/coil/current/data_error_upper
+# supplies
+- pf_active/supply/identifier
+- pf_active/supply/name
+- pf_active/supply/current/data
+- pf_active/supply/current/time
+# circuits
+- pf_active/circuit/connections
+- pf_active/circuit/current/data
+- pf_active/circuit/current/time
+- pf_active/circuit/name
+- pf_active/circuit/identifier
+# --- pf_passive IDS ---
+- pf_passive/ids_properties/homogeneous_time
+- pf_passive/time
+- pf_passive/loop/name
+- pf_passive/loop/element/turns_with_sign
+- pf_passive/loop/element/geometry/geometry_type
+- pf_passive/loop/element/geometry/rectangle/r
+- pf_passive/loop/element/geometry/rectangle/z
+- pf_passive/loop/element/geometry/rectangle/width
+- pf_passive/loop/element/geometry/rectangle/height
+- pf_passive/loop/element/geometry/oblique/r
+- pf_passive/loop/element/geometry/oblique/z
+- pf_passive/loop/element/geometry/oblique/length_alpha
+- pf_passive/loop/element/geometry/oblique/length_beta
+- pf_passive/loop/element/geometry/oblique/alpha
+- pf_passive/loop/element/geometry/oblique/beta
+- pf_passive/loop/element/geometry/annulus/r
+- pf_passive/loop/element/geometry/annulus/z
+- pf_passive/loop/element/geometry/annulus/radius_inner
+- pf_passive/loop/element/geometry/annulus/radius_outer
+- pf_passive/loop/element/geometry/thick_line/first_point/r
+- pf_passive/loop/element/geometry/thick_line/first_point/z
+- pf_passive/loop/element/geometry/thick_line/second_point/r
+- pf_passive/loop/element/geometry/thick_line/second_point/z
+- pf_passive/loop/element/geometry/thick_line/thickness
+- pf_passive/loop/current
+- pf_passive/loop/current_error_upper
+- pf_passive/loop/time
+# --- tf IDS ---
+- tf/ids_properties/homogeneous_time
+- tf/time
+- tf/b_field_tor_vacuum_r/data
+- tf/b_field_tor_vacuum_r/time
+# --- wall IDS ---
+- wall/description_2d/limiter/unit/outline/r
+- wall/description_2d/limiter/unit/outline/z
+output_paths:
+# --- equilibrium IDS ---
+# ids properties and code info
+- equilibrium/ids_properties/homogeneous_time
+- equilibrium/time
+- equilibrium/vacuum_toroidal_field/r0
+- equilibrium/vacuum_toroidal_field/b0
+- equilibrium/code/name
+- equilibrium/code/output_flag
+# 1D profiles
+- equilibrium/time_slice/profiles_1d/psi
+- equilibrium/time_slice/profiles_1d/phi
+- equilibrium/time_slice/profiles_1d/pressure
+- equilibrium/time_slice/profiles_1d/f
+- equilibrium/time_slice/profiles_1d/dpressure_dpsi
+- equilibrium/time_slice/profiles_1d/f_df_dpsi
+- equilibrium/time_slice/profiles_1d/j_tor
+- equilibrium/time_slice/profiles_1d/q
+- equilibrium/time_slice/profiles_1d/r_inboard
+- equilibrium/time_slice/profiles_1d/r_outboard
+- equilibrium/time_slice/profiles_1d/elongation
+- equilibrium/time_slice/profiles_1d/triangularity_upper
+- equilibrium/time_slice/profiles_1d/triangularity_lower
+- equilibrium/time_slice/profiles_1d/volume
+- equilibrium/time_slice/profiles_1d/rho_volume_norm
+# 2D profiles
+- equilibrium/time_slice/profiles_2d/grid_type/name
+- equilibrium/time_slice/profiles_2d/grid_type/index
+- equilibrium/time_slice/profiles_2d/grid_type/description
+- equilibrium/time_slice/profiles_2d/grid/dim1
+- equilibrium/time_slice/profiles_2d/grid/dim2
+- equilibrium/time_slice/profiles_2d/psi
+- equilibrium/time_slice/profiles_2d/j_tor
+# boundary / separatrix geometry
+- equilibrium/time_slice/boundary/type
+- equilibrium/time_slice/boundary/outline/r
+- equilibrium/time_slice/boundary/outline/z
+- equilibrium/time_slice/boundary/psi_norm
+- equilibrium/time_slice/boundary/geometric_axis/r
+- equilibrium/time_slice/boundary/geometric_axis/z
+- equilibrium/time_slice/boundary/minor_radius
+- equilibrium/time_slice/boundary/elongation
+- equilibrium/time_slice/boundary/triangularity
+- equilibrium/time_slice/boundary/triangularity_upper
+- equilibrium/time_slice/boundary/triangularity_lower
+- equilibrium/time_slice/boundary/x_point/r
+- equilibrium/time_slice/boundary/x_point/z
+- equilibrium/time_slice/boundary/strike_point/r
+- equilibrium/time_slice/boundary/strike_point/z
+- equilibrium/time_slice/boundary/active_limiter_point/r
+- equilibrium/time_slice/boundary/active_limiter_point/z
+# global quantities
+- equilibrium/time_slice/global_quantities/beta_pol
+- equilibrium/time_slice/global_quantities/beta_tor
+- equilibrium/time_slice/global_quantities/beta_normal
+- equilibrium/time_slice/global_quantities/ip
+- equilibrium/time_slice/global_quantities/li_3
+- equilibrium/time_slice/global_quantities/volume
+- equilibrium/time_slice/global_quantities/area
+- equilibrium/time_slice/global_quantities/psi_axis
+- equilibrium/time_slice/global_quantities/psi_boundary
+- equilibrium/time_slice/global_quantities/magnetic_axis/r
+- equilibrium/time_slice/global_quantities/magnetic_axis/z
+- equilibrium/time_slice/global_quantities/magnetic_axis/b_field_tor
+- equilibrium/time_slice/global_quantities/q_axis
+- equilibrium/time_slice/global_quantities/q_95
+- equilibrium/time_slice/global_quantities/q_min/value
+- equilibrium/time_slice/global_quantities/energy_mhd
+# convergence
+- equilibrium/time_slice/convergence/grad_shafranov_deviation_expression/index
+- equilibrium/time_slice/convergence/iterations_n
+- equilibrium/time_slice/convergence/grad_shafranov_deviation_value
+# constraints - targets
+- equilibrium/time_slice/constraints/diamagnetic_flux/measured
+- equilibrium/time_slice/constraints/ip/measured
+- equilibrium/time_slice/constraints/pf_current/measured
+- equilibrium/time_slice/constraints/pf_passive_current/measured
+- equilibrium/time_slice/constraints/bpol_probe/measured
+- equilibrium/time_slice/constraints/flux_loop/measured
+# constraints - fit results
+- equilibrium/time_slice/constraints/diamagnetic_flux/weight
+- equilibrium/time_slice/constraints/diamagnetic_flux/reconstructed
+- equilibrium/time_slice/constraints/diamagnetic_flux/chi_squared
+- equilibrium/time_slice/constraints/ip/weight
+- equilibrium/time_slice/constraints/ip/reconstructed
+- equilibrium/time_slice/constraints/ip/chi_squared
+- equilibrium/time_slice/constraints/bpol_probe/weight
+- equilibrium/time_slice/constraints/bpol_probe/reconstructed
+- equilibrium/time_slice/constraints/bpol_probe/chi_squared
+- equilibrium/time_slice/constraints/flux_loop/weight
+- equilibrium/time_slice/constraints/flux_loop/reconstructed
+- equilibrium/time_slice/constraints/flux_loop/chi_squared
+- equilibrium/time_slice/constraints/pf_current/weight
+- equilibrium/time_slice/constraints/pf_current/reconstructed
+- equilibrium/time_slice/constraints/pf_current/chi_squared
+- equilibrium/time_slice/constraints/pf_passive_current/weight
+- equilibrium/time_slice/constraints/pf_passive_current/reconstructed
+- equilibrium/time_slice/constraints/pf_passive_current/chi_squared
+# --- copied input IDS (put to output as-is) ---
+# magnetics IDS (copied from input)
+- magnetics/ids_properties/homogeneous_time
+- magnetics/time
+- magnetics/b_field_pol_probe/name
+- magnetics/b_field_pol_probe/identifier
+- magnetics/b_field_pol_probe/position/r
+- magnetics/b_field_pol_probe/position/z
+- magnetics/b_field_pol_probe/position/phi
+- magnetics/b_field_pol_probe/poloidal_angle
+- magnetics/b_field_pol_probe/area
+- magnetics/b_field_pol_probe/length
+- magnetics/b_field_pol_probe/turns
+- magnetics/b_field_pol_probe/field/data
+- magnetics/b_field_pol_probe/field/time
+- magnetics/b_field_pol_probe/field/data_error_upper
+- magnetics/flux_loop/name
+- magnetics/flux_loop/identifier
+- magnetics/flux_loop/position/r
+- magnetics/flux_loop/position/z
+- magnetics/flux_loop/position/phi
+- magnetics/flux_loop/flux/data
+- magnetics/flux_loop/flux/time
+- magnetics/flux_loop/flux/data_error_upper
+- magnetics/ip/data
+- magnetics/ip/time
+- magnetics/ip/data_error_upper
+- magnetics/diamagnetic_flux/data
+- magnetics/diamagnetic_flux/time
+- magnetics/diamagnetic_flux/data_error_upper
+# pf_active IDS (copied from input)
+- pf_active/coil/name
+- pf_active/coil/identifier
+- pf_active/coil/element/turns_with_sign
+- pf_active/coil/element/geometry/geometry_type
+- pf_active/coil/element/geometry/rectangle/r
+- pf_active/coil/element/geometry/rectangle/z
+- pf_active/coil/element/geometry/rectangle/width
+- pf_active/coil/element/geometry/rectangle/height
+- pf_active/coil/current/data
+- pf_active/coil/current/time
+- pf_active/supply/identifier
+- pf_active/supply/name
+- pf_active/supply/current/data
+- pf_active/circuit/connections
+- pf_active/circuit/current/data
+- pf_active/circuit/name
+- pf_active/circuit/identifier
+# pf_passive IDS (copied from input, if present)
+- pf_passive/loop/name
+- pf_passive/loop/element/turns_with_sign
+- pf_passive/loop/element/geometry/geometry_type
+- pf_passive/loop/element/geometry/rectangle/r
+- pf_passive/loop/element/geometry/rectangle/z
+- pf_passive/loop/element/geometry/rectangle/width
+- pf_passive/loop/element/geometry/rectangle/height
+- pf_passive/loop/current
+- pf_passive/loop/current_error_upper
+# tf IDS (copied from input)
+- tf/b_field_tor_vacuum_r/data
+- tf/b_field_tor_vacuum_r/time
+# wall IDS (copied from input)
+- wall/description_2d/limiter/unit/outline/r
+- wall/description_2d/limiter/unit/outline/z
