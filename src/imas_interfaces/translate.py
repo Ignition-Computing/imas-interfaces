@@ -40,7 +40,9 @@ def _get_version_map(ids_name: str, source_version: str, target_version: str):
     return vmap.new_to_old
 
 
-def translate_interface(interface_path: Path, target_version: str) -> tuple[str, list[str]]:
+def translate_interface(
+    interface_path: Path, target_version: str
+) -> tuple[str, list[str]]:
     """Translate an interface YAML file to a target DD version.
 
     Returns (yaml_output, untranslated_paths).
@@ -63,6 +65,12 @@ def translate_interface(interface_path: Path, target_version: str) -> tuple[str,
         raise ValueError(
             f"Source DD version '{raw_source}' (resolved to {source_normalized}) "
             f"is not an available Data Dictionary version"
+        )
+
+    if source_normalized == target_normalized:
+        raise ValueError(
+            f"Source DD version '{raw_source}' (resolved to {source_normalized}) "
+            f"equals the target DD version '{target_version}'"
         )
 
     untranslated: list[str] = []
@@ -106,7 +114,7 @@ def _translate_path(
         return full_path
 
     ids_name = full_path.split("/")[0]
-    ids_path = full_path[len(ids_name) + 1:]
+    ids_path = full_path[len(ids_name) + 1 :]
 
     target_ids_names = _get_ids_names(target_version)
     if ids_name not in target_ids_names:
