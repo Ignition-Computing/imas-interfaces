@@ -4,6 +4,14 @@ import click
 from imas import IDSFactory, util
 
 
+def _normalize_dd_version(version_str: str) -> str:
+    """Normalize a DD version like '3.41' to '3.41.0'."""
+    parts = version_str.split(".")
+    while len(parts) < 3:
+        parts.append("0")
+    return ".".join(parts)
+
+
 def _compute_missing_paths(path_list_1, path_list_2):
     missing_paths = []
 
@@ -69,8 +77,8 @@ def compare(interf_1_path: Path, interf_2_path: Path):
         interf_dict_2 = yaml.safe_load(file)
 
     # Get DD version
-    dd_version_1 = interf_dict_1["data_dictionary_version"]
-    dd_version_2 = interf_dict_1["data_dictionary_version"]
+    dd_version_1 = _normalize_dd_version(interf_dict_1["data_dictionary_version"])
+    dd_version_2 = _normalize_dd_version(interf_dict_2["data_dictionary_version"])
 
     # Get list of all input / output child paths.
     inpaths_1 = _get_all_child_paths(interf_dict_1["input_paths"], dd_version_1)
