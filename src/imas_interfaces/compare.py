@@ -95,16 +95,16 @@ def compare(interf_1_path: Path, interf_2_path: Path):
     print(tabs + interf_dict_2["data_dictionary_version"])
     print("DIFFERENCE")
     print(
-        f"Input interface 1 ({len(inpaths_in_1_missing_in_2)})"
+        f"Input interface 1 ({len(inpaths_in_1_missing_in_2)} / {len(inpaths_1)})"
         + tabs
-        + f"Input interface 2 ({len(inpaths_in_2_missing_in_1)})"
+        + f"Input interface 2 ({len(inpaths_in_2_missing_in_1)} / {len(inpaths_2)} )"
     )
     print("\n".join(inpaths_in_1_missing_in_2))
     print(f"\n{tabs}" + f"\n{tabs}".join(inpaths_in_2_missing_in_1))
     print(
-        f"Output interface 1 ({len(outpaths_in_1_missing_in_2)})"
+        f"Output interface 1 ({len(outpaths_in_1_missing_in_2)} / {len(outpaths_1)})"
         + tabs
-        + f"Output interface 2 ({len(outpaths_in_2_missing_in_1)})"
+        + f"Output interface 2 ({len(outpaths_in_2_missing_in_1)} / {len(outpaths_2)})"
     )
     print("\n".join(outpaths_in_1_missing_in_2))
     print(f"\n{tabs}" + f"\n{tabs}".join(outpaths_in_2_missing_in_1))
