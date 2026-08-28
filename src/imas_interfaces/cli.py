@@ -5,6 +5,7 @@ from pathlib import Path
 import click
 
 from imas_interfaces.check_dataset import check_dataset
+from imas_interfaces.translate import translate_interface
 from imas_interfaces.validate import validate_file
 
 
@@ -39,6 +40,38 @@ def validate(files: tuple[str, ...], show_suggestions: bool):
             click.secho(f"{path.name}: OK", fg="green")
 
     raise SystemExit(1 if has_errors else 0)
+
+
+@main.command()
+@click.argument("file", type=click.Path(exists=True, path_type=Path))
+@click.argument("target_version", type=str)
+@click.option(
+    "-o", "--output", type=click.Path(path_type=Path), default=None,
+    help="Write output to a file instead of stdout.",
+)
+def translate(file: Path, target_version: str, output: Path | None):
+    """Translate an interface YAML file to a different DD version.
+
+    Example: imas-interfaces translate interfaces/CHEASE.yaml 3.42.0
+    """
+    try:
+        yaml_output, untranslated = translate_interface(file, target_version)
+    except ValueError as exc:
+        click.secho(str(exc), fg="red")
+        raise SystemExit(1)
+
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(yaml_output, encoding="utf-8")
+        click.secho(f"Written to {output}", fg="green")
+    else:
+        click.echo(yaml_output, nl=False)
+
+    if untranslated:
+        click.secho(
+            f"{len(untranslated)} path(s) could not be translated.",
+            fg="yellow", err=True,
+        )
 
 
 @main.command("check_dataset")
